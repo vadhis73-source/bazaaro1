@@ -3,264 +3,402 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BAZAARO — India's All-in-One Super App</title>
+  <title>BAZAARO — India's Number 1 Super App</title>
+  <!-- PINNED ORIGINAL BAZAARO APP ICON (FAVICON) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230b1936'/%3E%3Cpath d='M32 22 H68 C82 22 88 30 88 40 C88 48 82 54 74 56 C85 58 92 66 92 77 C92 90 82 98 66 98 H32 V76 H64 C71 76 75 72 75 67 C75 62 71 58 64 58 H46 V43 H63 C69 43 72 40 72 36 C72 32 69 29 63 29 H46 V52 L32 62 Z' fill='%230ea5e9'/%3E%3Cpath d='M22 76 L54 48 L67 60 L93 36 L83 28 L106 24 L102 47 L95 40 L67 69 L54 57 L28 81 Z' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #060a13;
-      --card: #0e1628;
-      --card2: #16223b;
+      --bg: #050811;
+      --card: #0c1324;
+      --card2: #131d36;
       --cyan: #00f0ff;
       --pink: #ff0055;
       --gold: #fbbf24;
       --green: #10b981;
-      --purple: #a855f7;
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.12);
+
+      /* EXACT VIDEO KOMBAN BUS LED EYE VARIABLES */
+      --eye-outer: #ff0818;
+      --eye-sclera: #ffffff;
+      --eye-pupil: #050505;
+      --eye-anim: exactVideoEyeSequence 7.2s ease-in-out infinite;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 82px; overflow-x: hidden; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; overflow-x: hidden; }
 
-    /* HEADER & COLORFUL 3D CLOCK */
-    .header {
-      background: linear-gradient(135deg, #090e1d 0%, #151f38 50%, #090e1d 100%);
-      padding: 12px 14px 10px;
-      border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+    /* TOP HEADER */
+    .header-shell {
+      background: linear-gradient(135deg, #080d1c 0%, #141e38 50%, #080d1c 100%);
+      border-bottom: 1.5px solid rgba(0, 240, 255, 0.3);
+      padding: 8px 12px;
       position: sticky;
       top: 0;
-      z-index: 150;
+      z-index: 200;
     }
-    .header-top {
+    .brand-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
-    .brand-title {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 1.2px;
-      background: linear-gradient(90deg, #00f0ff, #a855f7, #fbbf24);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .boss-subtitle {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.4px;
-    }
+    .brand-left { display: flex; align-items: center; gap: 9px; }
 
-    /* ORIGINAL COLORFUL 3D DIGITAL CLOCK & DATE */
-    .clock-box-3d {
-      background: linear-gradient(145deg, #0b132b, #1c1033);
-      border: 1.5px solid #00f0ff;
-      box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3), inset 0 0 10px rgba(168, 85, 247, 0.4);
-      border-radius: 12px;
-      padding: 6px 11px;
-      text-align: right;
-    }
-    .time-3d {
-      font-size: 15px;
-      font-weight: 900;
-      background: linear-gradient(90deg, #00f0ff, #fbbf24, #ff4d8d);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 10px rgba(0, 240, 255, 0.35);
-    }
-    .date-3d {
-      font-size: 10px;
-      font-weight: 700;
-      color: #38bdf8;
-      margin-top: 1px;
-    }
-
-    /* ORIGINAL KERALA TOURIST BUS SCARY 3D HEADLIGHT EYES */
-    .tourist-bus-grille {
-      margin-top: 10px;
-      background: linear-gradient(180deg, #050508 0%, #14050a 50%, #050508 100%);
-      border: 1.5px solid rgba(255, 0, 51, 0.55);
-      border-radius: 16px;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 0 25px rgba(255, 0, 40, 0.35), inset 0 0 18px rgba(0, 0, 0, 0.95);
-      position: relative;
-      overflow: hidden;
-    }
-    .bus-headlight-housing {
-      width: 96px;
+    /* PINNED ORIGINAL BAZAARO LOGO BADGE */
+    .pinned-bazaaro-logo {
+      width: 44px;
       height: 44px;
-      background: radial-gradient(circle at center, #1a0308 10%, #030305 90%);
-      position: relative;
-      border: 2.5px solid #ff1133;
-      box-shadow: 0 0 18px #ff002b, inset 0 0 14px #ff002b;
+      border-radius: 12px;
+      background: #0b1936;
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 14px rgba(14, 165, 233, 0.45);
+      padding: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-    }
-    /* Scary Slanted Bus Headlight Cut */
-    .bus-headlight-housing.left-eye {
-      border-radius: 14px 48px 18px 36px;
-      transform: skewX(10deg);
-    }
-    .bus-headlight-housing.right-eye {
-      border-radius: 48px 14px 36px 18px;
-      transform: skewX(-10deg);
-    }
-    /* Fierce Angry Eyelid Cover */
-    .bus-headlight-housing.left-eye::after {
-      content: "";
-      position: absolute;
-      top: -15px;
-      left: -8px;
-      width: 125%;
-      height: 25px;
-      background: #040407;
-      transform: rotate(19deg);
-      border-bottom: 3px solid #ff1e42;
-      box-shadow: 0 3px 12px #ff002b;
-      z-index: 5;
-    }
-    .bus-headlight-housing.right-eye::after {
-      content: "";
-      position: absolute;
-      top: -15px;
-      right: -8px;
-      width: 125%;
-      height: 25px;
-      background: #040407;
-      transform: rotate(-19deg);
-      border-bottom: 3px solid #ff1e42;
-      box-shadow: 0 3px 12px #ff002b;
-      z-index: 5;
-    }
-    /* Scary 3D Devil Projector Lens Moving Left & Right */
-    .devil-projector-ball {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 40% 40%, #fff700 0%, #ff3300 28%, #990000 65%, #000000 100%);
-      border: 2px solid #ff0033;
-      box-shadow: 0 0 16px #ff1100, 0 0 30px #ff002b, inset 0 0 8px #000;
-      position: relative;
-      animation: busScaryLook 3s ease-in-out infinite alternate;
-    }
-    /* Sharp Cat/Demon Vertical Slit Pupil */
-    .devil-projector-ball::before {
-      content: "";
-      position: absolute;
-      top: 4px;
-      left: 11px;
-      width: 3.5px;
-      height: 17px;
-      background: #000;
-      border-radius: 50%;
-      box-shadow: 0 0 4px #ff0000;
-    }
-    /* Bright LED Glint */
-    .devil-projector-ball::after {
-      content: "";
-      position: absolute;
-      top: 5px;
-      left: 6px;
-      width: 5px;
-      height: 5px;
-      background: #ffffff;
-      border-radius: 50%;
-    }
-    @keyframes busScaryLook {
-      0%   { transform: translateX(-22px) scale(0.95); }
-      30%  { transform: translateX(0px) scale(1.1); }
-      70%  { transform: translateX(22px) scale(0.95); }
-      100% { transform: translateX(-18px) scale(1.05); }
-    }
-    .bus-center-emblem {
-      text-align: center;
-      z-index: 2;
-    }
-    .bus-center-emblem .emblem-top {
-      font-size: 11px;
-      font-weight: 900;
-      color: #ff1e42;
-      letter-spacing: 1.5px;
-      text-shadow: 0 0 8px rgba(255, 30, 66, 0.8);
-    }
-    .bus-center-emblem .emblem-sub {
-      font-size: 9px;
-      font-weight: 700;
-      color: #00f0ff;
+      flex-shrink: 0;
     }
 
-    /* SLOW-MOTION SCROLLING SERVICES TICKER */
-    .ticker-wrap {
+    .brand-name {
+      font-size: 19px; font-weight: 900; letter-spacing: 1px;
+      background: linear-gradient(90deg, #00f0ff, #fbbf24, #ff2a5f);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .boss-badge { font-size: 8.5px; font-weight: 800; color: var(--gold); }
+
+    /* 3D DIGITAL CLOCK & DATE */
+    .clock-3d-panel {
+      background: linear-gradient(145deg, #0b132b, #1d1035);
+      border: 1.5px solid #00f0ff;
+      box-shadow: 0 4px 12px rgba(0, 240, 255, 0.25);
+      border-radius: 10px;
+      padding: 4px 8px;
+      text-align: right;
+    }
+    .clock-3d-time {
+      font-size: 13px; font-weight: 900;
+      background: linear-gradient(90deg, #00f0ff, #fbbf24, #ff4d8d);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .clock-3d-date { font-size: 9px; font-weight: 700; color: #38bdf8; }
+
+    /* CINEMATIC ACTION INTRO STAGE: BLACK SCREEN -> EYES -> GUN -> WHITE BULLET -> BAZAARO -> MILESTONE */
+    .cinema-action-box {
+      margin: 6px auto 0;
+      max-width: 360px;
+      height: 48px;
+      background: #000000;
+      border: 1.5px solid rgba(251, 191, 36, 0.6);
+      border-radius: 11px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.22);
+    }
+    .intro-eyes-pair {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      z-index: 3;
+      animation: eyesOpenThenVanish 8s ease-in-out infinite;
+    }
+    .intro-eye-dot {
+      width: 28px;
+      height: 14px;
+      background: #ffffff;
+      border: 2px solid #ff0022;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #ff0022;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .intro-eye-dot::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background: #050505;
+      border-radius: 50%;
+    }
+    @keyframes eyesOpenThenVanish {
+      0%, 4%    { opacity: 0; transform: scaleY(0.05); }
+      10%, 30%  { opacity: 1; transform: scaleY(1); }
+      33%, 100% { opacity: 0; transform: scale(0.7); }
+    }
+    .intro-gun-wrap {
+      position: absolute;
+      z-index: 4;
+      width: 40px;
+      height: 40px;
+      animation: gunAimThenVanish 8s ease-in-out infinite;
+    }
+    @keyframes gunAimThenVanish {
+      0%, 12%   { opacity: 0; transform: scale(0.4); }
+      18%, 30%  { opacity: 1; transform: scale(1.05); }
+      33%, 100% { opacity: 0; transform: scale(1.4); }
+    }
+    .intro-white-bullet {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 30%, #e0f2fe 75%, #00f0ff 100%);
+      box-shadow: 0 0 16px #ffffff, 0 0 28px #00f0ff;
+      z-index: 5;
+      animation: bulletSpinMorph 8s ease-in-out infinite;
+    }
+    @keyframes bulletSpinMorph {
+      0%, 28%   { opacity: 0; transform: scale(0.2) rotate(0deg); }
+      32%       { opacity: 1; transform: scale(1.1) rotate(180deg); }
+      40%       { opacity: 1; transform: scale(2.4) rotate(720deg); }
+      45%, 100% { opacity: 0; transform: scale(3.5) rotate(1080deg); }
+    }
+    .intro-bazaaro-reveal {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #111c3d 0%, #050811 100%);
+      z-index: 6;
+      animation: bazaaroShowCycle 8s ease-in-out infinite;
+    }
+    @keyframes bazaaroShowCycle {
+      0%, 40%   { opacity: 0; transform: scale(0.3) rotate(-12deg); }
+      47%, 72%  { opacity: 1; transform: scale(1) rotate(0deg); }
+      77%, 100% { opacity: 0; transform: scale(1.08); }
+    }
+    .bazaaro-3d-main {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #00f0ff, #ffffff, #fbbf24, #ff0055);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.7));
+      line-height: 1.1;
+    }
+    .bazaaro-3d-sub {
+      font-size: 8px;
+      font-weight: 800;
+      color: #fde047;
+      letter-spacing: 1px;
+    }
+    .intro-milestone-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #090d1c, #1a1033, #090d1c);
+      z-index: 7;
+      animation: milestoneShowCycle 8s ease-in-out infinite;
+    }
+    @keyframes milestoneShowCycle {
+      0%, 73%   { opacity: 0; transform: translateY(12px); }
+      78%, 96%  { opacity: 1; transform: translateY(0px); }
+      100%      { opacity: 0; transform: translateY(-10px); }
+    }
+    .neon-letters-row {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+    .nl-char { animation: multiColorStroke 2.4s linear infinite; }
+    .nl-char:nth-child(2) { animation-delay: 0.3s; }
+    .nl-char:nth-child(3) { animation-delay: 0.6s; }
+    .nl-char:nth-child(4) { animation-delay: 0.9s; }
+    .nl-char:nth-child(5) { animation-delay: 1.2s; }
+    .nl-char:nth-child(6) { animation-delay: 1.5s; }
+    .nl-char:nth-child(7) { animation-delay: 1.8s; }
+    @keyframes multiColorStroke {
+      0%, 100% { color: #00f0ff; text-shadow: 0 0 6px #00f0ff; }
+      33%      { color: #ff0055; text-shadow: 0 0 6px #ff0055; }
+      66%      { color: #fbbf24; text-shadow: 0 0 6px #fbbf24; }
+    }
+    .milestone-strip {
+      margin-top: 2px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 99px;
+      padding: 1px 9px;
+      font-size: 8px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    /* 100% EXACT VIDEO KOMBAN BUS WINDSHIELD EYES DISPLAY */
+    .komban-video-windshield {
+      margin-top: 6px;
+      background: #000000;
+      border: 1.5px solid rgba(255, 8, 24, 0.55);
+      border-radius: 16px;
+      padding: 6px 8px 6px;
+      box-shadow: 0 0 24px rgba(255, 8, 24, 0.45), inset 0 0 24px #000;
+      position: relative;
+      overflow: hidden;
+    }
+    /* 7 Roof Lights Chasing Left-to-Right & Glowing Warm Orange-White just like Video */
+    .bus-roof-lights {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 3px;
+    }
+    .roof-bulb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid #ff1e2d;
+      background: #1a0305;
+      animation: roofChaseVideo 2.8s ease-in-out infinite;
+    }
+    .roof-bulb:nth-child(1) { animation-delay: 0.0s; }
+    .roof-bulb:nth-child(2) { animation-delay: 0.2s; }
+    .roof-bulb:nth-child(3) { animation-delay: 0.4s; }
+    .roof-bulb:nth-child(4) { animation-delay: 0.6s; }
+    .roof-bulb:nth-child(5) { animation-delay: 0.8s; }
+    .roof-bulb:nth-child(6) { animation-delay: 1.0s; }
+    .roof-bulb:nth-child(7) { animation-delay: 1.2s; }
+
+    @keyframes roofChaseVideo {
+      0%, 20% {
+        background: #1a0305;
+        box-shadow: none;
+      }
+      45%, 85% {
+        background: radial-gradient(circle, #ffffff 20%, #ffaa00 65%, #ff2200 100%);
+        box-shadow: 0 0 8px #ffaa00, 0 0 14px #ff2200;
+      }
+      100% {
+        background: #1a0305;
+        box-shadow: none;
+      }
+    }
+
+    /* Full Twin Komban Bus Eyes SVG Container */
+    .komban-full-eyes-box {
+      width: 100%;
+      max-width: 350px;
+      height: 68px;
+      margin: 0 auto;
+      display: block;
+      filter: drop-shadow(0 0 12px var(--eye-outer));
+    }
+
+    /* Exact Blink Timing from Video (at ~65% of 7.2s cycle) */
+    .video-eyelid-blink-group {
+      transform-origin: center 42px;
+      animation: exactVideoBlink 7.2s ease-in-out infinite;
+    }
+    @keyframes exactVideoBlink {
+      0%, 62%, 70%, 100% { transform: scaleY(1); }
+      66%                { transform: scaleY(0.05); }
+    }
+
+    /* Exact Pupil Look Sequence from Video: Look Left -> Sweep Right -> Blink -> Sweep Left */
+    .video-iris-track {
+      animation: var(--eye-anim);
+    }
+    @keyframes exactVideoEyeSequence {
+      0%   { transform: translateX(-14px); }
+      22%  { transform: translateX(-14px); }
+      45%  { transform: translateX(13px); }
+      72%  { transform: translateX(13px); }
+      90%  { transform: translateX(-12px); }
+      100% { transform: translateX(-14px); }
+    }
+    @keyframes videoCenterHold {
+      0%, 100% { transform: translateX(0px); }
+    }
+
+    /* BOSS ONLY EYE EDITOR PANEL */
+    .boss-eye-editor {
+      margin-top: 6px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px dashed var(--gold);
+      border-radius: 9px;
+      padding: 6px 8px;
+    }
+    .editor-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+    }
+    .mini-btn {
+      background: #111827;
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .color-pick-wrap {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 9.5px;
+      color: #e2e8f0;
+      background: #0b1120;
+      padding: 2px 5px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .color-pick-wrap input[type="color"] {
+      width: 16px; height: 16px;
+      border: none; padding: 0; margin: 0;
+      background: transparent; cursor: pointer;
+    }
+
+    /* SLOW MOTION SCROLLING SERVICES NEWS BAR */
+    .news-ticker {
       background: linear-gradient(90deg, #450a0a, #991b1b, #450a0a);
       border-top: 1px solid var(--gold);
       border-bottom: 1px solid var(--gold);
-      height: 32px;
+      height: 28px;
       display: flex;
       align-items: center;
       overflow: hidden;
     }
-    .ticker-label {
+    .news-tag {
       background: var(--gold);
       color: #090d16;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 900;
-      padding: 0 10px;
+      padding: 0 8px;
       height: 100%;
       display: flex;
       align-items: center;
       white-space: nowrap;
-      z-index: 5;
+      z-index: 4;
     }
-    .ticker-move {
+    .news-scroll {
       display: flex;
       white-space: nowrap;
-      animation: slowNewsScroll 32s linear infinite;
+      animation: slowTickerRun 34s linear infinite;
     }
-    .ticker-move span {
-      font-size: 12px;
-      font-weight: 700;
-      color: #ffffff;
-      padding-left: 28px;
-    }
-    @keyframes slowNewsScroll {
-      0%   { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* LANGUAGE & SECURED BAR */
-    .sub-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 14px;
-      background: #0a1020;
-      border-bottom: 1px solid var(--border);
-      gap: 8px;
-    }
-    .secured-pill {
-      font-size: 10px;
-      font-weight: 800;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      padding: 4px 8px;
-      border-radius: 99px;
-    }
-    .lang-select {
-      background: #111b33;
-      color: var(--cyan);
-      border: 1px solid var(--cyan);
-      border-radius: 8px;
-      padding: 4px 8px;
+    .news-scroll span {
       font-size: 11px;
       font-weight: 700;
-      width: auto;
-      margin: 0;
+      color: #fff;
+      padding-left: 24px;
+    }
+    @keyframes slowTickerRun {
+      0%   { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
     }
 
     /* CONTAINERS & CARDS */
@@ -269,10 +407,10 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
       margin-bottom: 12px;
     }
-    .section-title {
+    .sec-head {
       font-size: 15px;
       font-weight: 800;
       color: var(--cyan);
@@ -282,43 +420,46 @@
       align-items: center;
     }
 
-    /* SUPER APP CATEGORY GRID */
-    .hub-grid {
+    /* CATEGORY TILES (ALL 10 CATEGORIES) */
+    .cat-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
       margin-bottom: 12px;
     }
-    .hub-tile {
-      background: linear-gradient(145deg, #101b33, #0b1224);
-      border: 1px solid rgba(0, 240, 255, 0.2);
-      border-radius: 12px;
-      padding: 10px 4px;
+    .cat-box {
+      background: linear-gradient(145deg, #0f1930, #0a1020);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: 11px;
+      padding: 8px 2px;
       text-align: center;
       cursor: pointer;
     }
-    .hub-tile:active { transform: scale(0.96); }
-    .hub-icon { font-size: 20px; margin-bottom: 4px; }
-    .hub-name { font-size: 10px; font-weight: 700; color: #e2e8f0; }
+    .cat-box.active-cat {
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.28);
+    }
+    .cat-ico { font-size: 18px; margin-bottom: 2px; }
+    .cat-lbl { font-size: 9px; font-weight: 700; color: #e2e8f0; }
 
     /* BUTTONS & INPUTS */
     .btn {
       background: linear-gradient(90deg, #0284c7, #00f0ff);
-      color: #050914;
+      color: #040812;
       border: none;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 9px;
       font-weight: 800;
       font-size: 12px;
       cursor: pointer;
     }
-    .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 7px; }
+    .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 7px; }
     .btn-gold { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #090d16; }
     .btn-outline { background: transparent; border: 1px solid var(--cyan); color: var(--cyan); }
     .btn-success { background: #10b981; color: #04130d; }
     .btn-danger { background: #ef4444; color: #fff; }
 
-    input, textarea, select {
+    input[type="text"], input[type="tel"], input[type="number"], textarea, select {
       width: 100%;
       background: #060a14;
       border: 1px solid var(--border);
@@ -330,49 +471,106 @@
       font-size: 13px;
     }
 
-    /* ITEMS & LISTINGS */
-    .item-row {
-      background: #080d1a;
+    /* MEDIA UPLOAD PICKER BOX */
+    .media-upload-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #060b17;
+      border: 1px dashed rgba(0, 240, 255, 0.4);
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-bottom: 9px;
+    }
+    .upload-label-btn {
+      background: #16223b;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .post-media-preview {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 9px;
+      margin-top: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .row-card {
+      background: #070c18;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
       margin-bottom: 8px;
     }
-    .price-tag { color: var(--gold); font-weight: 900; font-size: 13px; }
 
-    /* KIDS A-Z GRID */
-    .az-grid {
+    /* KIDS AUDIO BOARD */
+    .kids-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 6px;
       margin-top: 8px;
     }
-    .az-btn {
+    .letter-key {
       background: #16223b;
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      color: #fde047;
       font-weight: 900;
-      padding: 8px 0;
-      border-radius: 8px;
-      font-size: 13px;
+      font-size: 15px;
+      padding: 10px 0;
+      border-radius: 9px;
       cursor: pointer;
+      text-align: center;
     }
+    .letter-key:active { background: var(--gold); color: #000; }
 
-    /* PROFILE STATS */
-    .stats-grid {
+    /* ONLINE DOT & PROFILE AVATAR + STATS */
+    .online-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #10b981;
+      margin-right: 4px;
+    }
+    .avatar-circle {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: #16223b;
+      border: 2px solid var(--cyan);
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--cyan);
+      font-size: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       text-align: center;
-      margin: 10px 0;
       background: var(--card2);
       padding: 10px;
       border-radius: 10px;
+      margin: 10px 0;
     }
-    .stat-num { font-size: 18px; font-weight: 900; color: var(--cyan); }
-    .stat-lbl { font-size: 11px; color: var(--muted); }
+    .s-val { font-size: 18px; font-weight: 900; color: var(--cyan); }
+    .s-lbl { font-size: 11px; color: var(--muted); }
 
-    .privacy-lock {
+    .lock-panel {
       background: rgba(255, 0, 85, 0.1);
       border: 1px dashed #ff0055;
       border-radius: 10px;
@@ -381,18 +579,18 @@
       margin-top: 8px;
     }
 
-    /* BOTTOM NAVIGATION */
-    .bottom-nav {
+    /* BOTTOM NAV */
+    .bottom-bar {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: #090f1e;
+      background: #080e1d;
       border-top: 1px solid rgba(0, 240, 255, 0.25);
       display: flex;
       justify-content: space-around;
       padding: 7px 2px;
-      z-index: 200;
+      z-index: 250;
     }
-    .nav-btn {
+    .tab-btn {
       background: none;
       border: none;
       color: var(--muted);
@@ -404,8 +602,8 @@
       gap: 2px;
       cursor: pointer;
     }
-    .nav-btn.active { color: var(--cyan); }
-    .badge {
+    .tab-btn.active { color: var(--cyan); }
+    .pill-cnt {
       background: #ef4444;
       color: #fff;
       font-size: 10px;
@@ -417,557 +615,915 @@
 </head>
 <body>
 
-  <!-- TOP HEADER WITH ORIGINAL COLORFUL 3D CLOCK & SCARY TOURIST BUS EYES -->
-  <div class="header">
-    <div class="header-top">
-      <div>
-        <div class="brand-title">BAZAARO</div>
-        <div class="boss-subtitle">MY BOSS: MUHAMMED ADHIL • SUPER HUB</div>
+  <!-- TOP HEADER -->
+  <div class="header-shell">
+    <div class="brand-bar">
+      <div class="brand-left">
+        <!-- PINNED ORIGINAL BAZAARO BLUE & GOLD ARROW 'B' LOGO -->
+        <div class="pinned-bazaaro-logo" title="BAZAARO Official Icon">
+          <svg viewBox="0 0 120 125" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bzBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+              <linearGradient id="bzGoldGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#d97706"/>
+                <stop offset="50%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#fde047"/>
+              </linearGradient>
+            </defs>
+            <path d="M30 14 H68 C83 14 90 22 90 33 C90 42 84 48 75 50 C87 52 94 60 94 72 C94 86 83 94 66 94 H30 V72 H64 C71 72 75 68 75 62 C75 56 71 52 64 52 H45 V37 H63 C69 37 73 34 73 29 C73 25 69 22 63 22 H45 V48 L30 59 Z" fill="url(#bzBlueGrad)"/>
+            <path d="M30 78 H66 C78 78 85 72 85 63 C85 57 82 53 77 50 C88 53 94 61 94 72 C94 86 83 94 66 94 H30 Z" fill="url(#bzGoldGrad)"/>
+            <path d="M18 74 L53 43 L66 55 L93 29 L84 21 L109 16 L104 41 L97 34 L66 65 L53 53 L24 79 Z" fill="url(#bzGoldGrad)" stroke="#0b1936" stroke-width="2"/>
+            <text x="60" y="116" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="1" fill="#fbbf24">BAZAARO</text>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">BAZAARO</div>
+          <div class="boss-badge">MY BOSS: MUHAMMED ADHIL • 100% SECURED</div>
+        </div>
       </div>
-      <div class="clock-box-3d">
-        <div class="time-3d" id="clockTime">00:00:00 AM</div>
-        <div class="date-3d" id="clockDate">Loading Date...</div>
+      <div class="clock-3d-panel">
+        <div class="clock-3d-time" id="uiTime">00:00:00 AM</div>
+        <div class="clock-3d-date" id="uiDate">Loading...</div>
       </div>
     </div>
 
-    <!-- ORIGINAL KERALA TOURIST BUS SCARY 3D HEADLIGHT EYES -->
-    <div class="tourist-bus-grille">
-      <div class="bus-headlight-housing left-eye">
-        <div class="devil-projector-ball"></div>
+    <!-- CINEMATIC ACTION STAGE: BLACK SCREEN -> TWO EYES -> GUN -> WHITE BULLET -> SPINNING BAZAARO -> MILESTONE -->
+    <div class="cinema-action-box">
+      <div class="intro-eyes-pair">
+        <div class="intro-eye-dot"></div>
+        <div class="intro-eye-dot"></div>
       </div>
-      <div class="bus-center-emblem">
-        <div class="emblem-top">AETHER AI</div>
-        <div class="emblem-sub">ALL-IN-ONE HUB</div>
+      <div class="intro-gun-wrap">
+        <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="26" y="12" width="12" height="10" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+          <rect x="30" y="8" width="4" height="5" fill="#fbbf24"/>
+          <circle cx="32" cy="30" r="14" fill="#1e293b" stroke="#cbd5e1" stroke-width="3"/>
+          <circle cx="32" cy="30" r="8" fill="#020617" stroke="#64748b" stroke-width="2"/>
+          <path d="M25 43 L39 43 L37 58 L27 58 Z" fill="#334155"/>
+        </svg>
       </div>
-      <div class="bus-headlight-housing right-eye">
-        <div class="devil-projector-ball"></div>
+      <div class="intro-white-bullet"></div>
+      <div class="intro-bazaaro-reveal">
+        <div class="bazaaro-3d-main">BAZAARO</div>
+        <div class="bazaaro-3d-sub">★ INDIA'S NUMBER 1 SUPER APP ★</div>
+      </div>
+      <div class="intro-milestone-stage">
+        <div class="neon-letters-row">
+          <span class="nl-char">B</span>
+          <span class="nl-char">A</span>
+          <span class="nl-char">Z</span>
+          <span class="nl-char">A</span>
+          <span class="nl-char">A</span>
+          <span class="nl-char">R</span>
+          <span class="nl-char">O</span>
+        </div>
+        <div class="milestone-strip" id="milestoneCelebrationText">
+          🎉 BAZAARO LAUNCH • INDIA'S #1 SUPER APP 🎉
+        </div>
+      </div>
+    </div>
+
+    <!-- 100% EXACT VIDEO KOMBAN BUS WINDSHIELD LED EYES -->
+    <div class="komban-video-windshield">
+      <!-- 7 Bus Roof Lights Chasing Just Like in Video -->
+      <div class="bus-roof-lights">
+        <span class="roof-bulb"></span>
+        <span class="roof-bulb"></span>
+        <span class="roof-bulb"></span>
+        <span class="roof-bulb"></span>
+        <span class="roof-bulb"></span>
+        <span class="roof-bulb"></span>
+        <span class="roof-bulb"></span>
+      </div>
+
+      <!-- Exact Komban Bus Windshield Eyes SVG (Sharp Winged Brow + V-Inner Slant + Curved White Glint) -->
+      <svg class="komban-full-eyes-box" viewBox="0 0 380 78" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Exact Sharp Winged Eye Opening Shape from Video -->
+          <clipPath id="exactKombanClipL">
+            <path d="M 32,20 Q 108,22 178,44 Q 152,66 94,65 Q 52,62 32,20 Z" />
+          </clipPath>
+          <clipPath id="exactKombanClipR">
+            <path d="M 348,20 Q 272,22 202,44 Q 228,66 286,65 Q 328,62 348,20 Z" />
+          </clipPath>
+          <radialGradient id="videoRedIris" cx="48%" cy="45%" r="54%">
+            <stop offset="0%" stop-color="#ff3b47"/>
+            <stop offset="68%" stop-color="var(--eye-outer)"/>
+            <stop offset="100%" stop-color="#590006"/>
+          </radialGradient>
+        </defs>
+
+        <g class="video-eyelid-blink-group">
+          <!-- LEFT EYE (EXACT KOMBAN BUS SHAPE) -->
+          <!-- Outer Winged Red LED Eyebrow -->
+          <path d="M 10,12 Q 106,14 184,41 L 178,47 Q 106,24 22,22 Z" fill="var(--eye-outer)" />
+          <!-- Lower Outer Red Eyeliner Wing -->
+          <path d="M 24,25 Q 48,64 96,67 L 94,63 Q 54,59 32,22 Z" fill="var(--eye-outer)" />
+          <!-- White Eye Sclera -->
+          <path d="M 32,20 Q 108,22 178,44 Q 152,66 94,65 Q 52,62 32,20 Z" fill="var(--eye-sclera)" stroke="var(--eye-outer)" stroke-width="2.5" />
+          <!-- Moving Red & Black Pupil with Exact Curved Top-Left Glint -->
+          <g clip-path="url(#exactKombanClipL)">
+            <g class="video-iris-track">
+              <circle cx="114" cy="43" r="24" fill="url(#videoRedIris)" />
+              <circle cx="114" cy="43" r="11" fill="var(--eye-pupil)" />
+              <!-- Signature Curved White LED Reflection Arc from Video -->
+              <path d="M 97,36 Q 103,26 114,26 Q 106,31 101,39 Z" fill="#ffffff" opacity="0.96" />
+              <text id="eyeSvgTextL" x="114" y="46" text-anchor="middle" fill="#ffffff" font-size="6.5" font-weight="900"></text>
+            </g>
+          </g>
+
+          <!-- RIGHT EYE (EXACT KOMBAN BUS SHAPE - MIRRORED) -->
+          <path d="M 370,12 Q 274,14 196,41 L 202,47 Q 274,24 358,22 Z" fill="var(--eye-outer)" />
+          <path d="M 356,25 Q 332,64 284,67 L 286,63 Q 326,59 348,22 Z" fill="var(--eye-outer)" />
+          <path d="M 348,20 Q 272,22 202,44 Q 228,66 286,65 Q 328,62 348,20 Z" fill="var(--eye-sclera)" stroke="var(--eye-outer)" stroke-width="2.5" />
+          <g clip-path="url(#exactKombanClipR)">
+            <g class="video-iris-track">
+              <circle cx="266" cy="43" r="24" fill="url(#videoRedIris)" />
+              <circle cx="266" cy="43" r="11" fill="var(--eye-pupil)" />
+              <path d="M 249,36 Q 255,26 266,26 Q 258,31 253,39 Z" fill="#ffffff" opacity="0.96" />
+              <text id="eyeSvgTextR" x="266" y="46" text-anchor="middle" fill="#ffffff" font-size="6.5" font-weight="900"></text>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- BOSS ONLY EYE EDITOR -->
+    <div id="bossEyeEditor" class="boss-eye-editor hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:9.5px;font-weight:900;color:var(--gold);">👑 BOSS KOMBAN EYE EDITOR:</span>
+        <button class="mini-btn" onclick="resetEyeDefaults()">Reset Video Original</button>
+      </div>
+      <div class="editor-row">
+        <label class="color-pick-wrap">Red LED <input type="color" id="pickOuter" value="#ff0818" onchange="applyEyeCustom()" /></label>
+        <label class="color-pick-wrap">White Eye <input type="color" id="pickSclera" value="#ffffff" onchange="applyEyeCustom()" /></label>
+        <label class="color-pick-wrap">Black Pupil <input type="color" id="pickPupil" value="#050505" onchange="applyEyeCustom()" /></label>
+        <button class="mini-btn" onclick="setKombanMotion('video')">Video Motion</button>
+        <button class="mini-btn" onclick="setKombanMotion('center')">Center Hold</button>
+      </div>
+      <div class="editor-row">
+        <input type="text" id="eyeTextInput" placeholder="കണ്ണിനുള്ളിൽ എഴുതേണ്ട പേര് (വേണമെങ്കിൽ മാത്രം)" style="margin:0;padding:4px 8px;font-size:11px;flex:1;" />
+        <button class="mini-btn" style="background:var(--gold);color:#000;" onclick="applyEyeCustom()">Save Eye</button>
       </div>
     </div>
   </div>
 
-  <!-- SLOW-MOTION SCROLLING NEWS BAR FOR SERVICES -->
-  <div class="ticker-wrap">
-    <div class="ticker-label">AETHER AI SERVICES</div>
-    <div class="ticker-move">
+  <!-- SLOW MOTION SERVICES NEWS TICKER -->
+  <div class="news-ticker">
+    <div class="news-tag">AETHER AI SERVICES</div>
+    <div class="news-scroll">
       <span>
-        ⚡ ഞങ്ങളുടെ AI സേവനങ്ങൾ: വെബ്‌സൈറ്റ് ബിൽഡ് (Website Build) • ആപ്സ് ബിൽഡ് (Apps Build) • AI വീഡിയോ ജനറേഷൻ • ഫോട്ടോ & പോസ്റ്റർ ജനറേഷൻ • AI മ്യൂസിക് ജനറേഷൻ • പ്രോംപ്റ്റ് & സിനിമ സ്ക്രിപ്റ്റ് റൈറ്റിംഗ് • ആവശ്യമുള്ളവർ ബന്ധപ്പെടുക: +91 9778197726 (Aether AI Creative) ⚡
+        ⚡ ഞങ്ങളുടെ AI സേവനങ്ങൾ: വെബ്‌സൈറ്റ് ബിൽഡ് (Website Build) • ആപ്സ് ബിൽഡ് (Apps Build) • AI വീഡിയോ ജനറേഷൻ • ഫോട്ടോ & പോസ്റ്റർ ജനറേഷൻ • AI മ്യൂസിക് & ഗാനങ്ങൾ • പ്രോംപ്റ്റ് & സിനിമ സ്ക്രിപ്റ്റ് റൈറ്റിംഗ് • ആവശ്യമുള്ളവർ ബന്ധപ്പെടുക: +91 9778197726 (Aether AI Creative) ⚡
       </span>
       <span>
-        ⚡ ഞങ്ങളുടെ AI സേവനങ്ങൾ: വെബ്‌സൈറ്റ് ബിൽഡ് (Website Build) • ആപ്സ് ബിൽഡ് (Apps Build) • AI വീഡിയോ ജനറേഷൻ • ഫോട്ടോ & പോസ്റ്റർ ജനറേഷൻ • AI മ്യൂസിക് ജനറേഷൻ • പ്രോംപ്റ്റ് & സിനിമ സ്ക്രിപ്റ്റ് റൈറ്റിംഗ് • ആവശ്യമുള്ളവർ ബന്ധപ്പെടുക: +91 9778197726 (Aether AI Creative) ⚡
+        ⚡ ഞങ്ങളുടെ AI സേവനങ്ങൾ: വെബ്‌സൈറ്റ് ബിൽഡ് (Website Build) • ആപ്സ് ബിൽഡ് (Apps Build) • AI വീഡിയോ ജനറേഷൻ • ഫോട്ടോ & പോസ്റ്റർ ജനറേഷൻ • AI മ്യൂസിക് & ഗാനങ്ങൾ • പ്രോംപ്റ്റ് & സിനിമ സ്ക്രിപ്റ്റ് റൈറ്റിംഗ് • ആവശ്യമുള്ളവർ ബന്ധപ്പെടുക: +91 9778197726 (Aether AI Creative) ⚡
       </span>
     </div>
-  </div>
-
-  <!-- SECURITY & LANGUAGE BAR -->
-  <div class="sub-bar">
-    <div class="secured-pill">🛡️ 100% SECURED • 3-MONTH FREE TRIAL</div>
-    <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)">
-      <option value="ml">മലയാളം (ML)</option>
-      <option value="en">English (EN)</option>
-      <option value="hi">हिन्दी (HI)</option>
-      <option value="ta">தமிழ் (TA)</option>
-      <option value="kn">ಕನ್ನಡ (KN)</option>
-      <option value="ar">العربية (AR)</option>
-    </select>
   </div>
 
   <!-- LOGIN / REGISTER -->
-  <div id="authView" class="container">
+  <div id="loginBox" class="container">
     <div class="card">
-      <div class="section-title">BAZAARO ലോഗിൻ / രജിസ്റ്റർ</div>
+      <div class="sec-head">BAZAARO അക്കൗണ്ട് ലോഗിൻ / രജിസ്റ്റർ</div>
       <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-        ആദ്യ 3 മാസം സൗജന്യമായി ഉപയോഗിക്കാം (Free Trial). ശേഷം പ്രതിമാസം ₹1 മാത്രം.
+        ആദ്യ 3 മാസം സൗജന്യം (Free Trial). ശേഷം പ്രതിമാസം ₹1 മാത്രം.
       </p>
       <label style="font-size:12px;">നിങ്ങളുടെ പേര് (Full Name)</label>
-      <input type="text" id="inName" placeholder="ഉദാ: Muhammed Adhil" />
+      <input type="text" id="regName" placeholder="ഉദാ: Muhammed Adhil" />
       <label style="font-size:12px;">മൊബൈൽ നമ്പർ (10 അക്കം)</label>
-      <input type="tel" id="inPhone" placeholder="ഉദാ: 9778197726" maxlength="10" />
-      <button class="btn" style="width:100%;" onclick="handleLogin()">BAZAARO തുറക്കുക</button>
+      <input type="tel" id="regPhone" placeholder="ഉദാ: 9778197726" maxlength="10" />
+      <button class="btn" style="width:100%;" onclick="doLogin()">BAZAARO തുറക്കുക</button>
     </div>
   </div>
 
-  <!-- MAIN APP -->
-  <div id="mainView" class="container hidden">
+  <!-- MAIN APPLICATION -->
+  <div id="appBody" class="container hidden">
 
-    <!-- 1. SUPER HUB TAB (ALL ORIGINAL BAZAARO FEATURES) -->
-    <div id="viewHub">
-      <div class="hub-grid">
-        <div class="hub-tile" onclick="openHubSection('secShopping')"><div class="hub-icon">🛍️</div><div class="hub-name">Shopping</div></div>
-        <div class="hub-tile" onclick="openHubSection('secVehicles')"><div class="hub-icon">🚛</div><div class="hub-name">Vehicles</div></div>
-        <div class="hub-tile" onclick="openHubSection('secFood')"><div class="hub-icon">🍛</div><div class="hub-name">Food & Recipes</div></div>
-        <div class="hub-tile" onclick="openHubSection('secKids')"><div class="hub-icon">🔤</div><div class="hub-name">Kids A-Z</div></div>
-        <div class="hub-tile" onclick="openHubSection('secBooks')"><div class="hub-icon">📚</div><div class="hub-name">₹1 Books</div></div>
-        <div class="hub-tile" onclick="openHubSection('secReels')"><div class="hub-icon">🎬</div><div class="hub-name">Reels & AI</div></div>
-        <div class="hub-tile" onclick="openHubSection('secPay')"><div class="hub-icon">💳</div><div class="hub-name">Pay & QR</div></div>
-        <div class="hub-tile" onclick="openHubSection('secJobs')"><div class="hub-icon">💼</div><div class="hub-name">Jobs & Health</div></div>
+    <!-- 1. HOME / SUPER HUB -->
+    <div id="pageHome">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:11px;color:#34d399;font-weight:800;">🛡️ 3-Month Free Trial • 100% Secured</span>
+        <select id="langPicker" style="width:auto;margin:0;padding:4px 8px;font-size:11px;" onchange="alert('Language changed to: ' + this.options[this.selectedIndex].text)">
+          <option value="ml">മലയാളം</option>
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="ar">العربية</option>
+        </select>
       </div>
 
-      <!-- SHOPPING & AFFILIATE DEALS -->
-      <div id="secShopping" class="card hub-sec">
-        <div class="section-title">🛍️ Shopping & Trending Deals <span style="font-size:11px;color:var(--gold);">Verified</span></div>
-        <div class="item-row">
-          <strong>Smart BLDC Ceiling Fan & Home Electronics</strong>
-          <div style="font-size:12px;color:var(--muted);">Top Rated • Cash on Delivery Available</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-            <span class="price-tag">₹2,499</span>
-            <button class="btn btn-sm" onclick="alert('Shopping Cart-ലേക്ക് ചേർത്തു!')">+ Add to Cart</button>
-          </div>
-        </div>
-        <div class="item-row">
-          <strong>Premium Men's Arabic Attar Combo (Blue Lady & White Oudh)</strong>
-          <div style="font-size:12px;color:var(--muted);">Long-lasting 24hr Projection</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-            <span class="price-tag">₹399</span>
-            <button class="btn btn-sm" onclick="alert('Shopping Cart-ലേക്ക് ചേർത്തു!')">+ Add to Cart</button>
-          </div>
-        </div>
+      <!-- ALL 10 CATEGORIES GRID -->
+      <div class="cat-grid">
+        <div class="cat-box active-cat" onclick="selectCategory('catFeedHome', this)"><div class="cat-ico">🏠</div><div class="cat-lbl">Home Feed</div></div>
+        <div class="cat-box" onclick="selectCategory('catShopping', this)"><div class="cat-ico">🛍️</div><div class="cat-lbl">Shopping</div></div>
+        <div class="cat-box" onclick="selectCategory('catVehicles', this)"><div class="cat-ico">🚛</div><div class="cat-lbl">Vehicles</div></div>
+        <div class="cat-box" onclick="selectCategory('catFood', this)"><div class="cat-ico">🍛</div><div class="cat-lbl">Food & Recipes</div></div>
+        <div class="cat-box" onclick="selectCategory('catReels', this)"><div class="cat-ico">🎬</div><div class="cat-lbl">Reels & Videos</div></div>
+        <div class="cat-box" onclick="selectCategory('catKids', this)"><div class="cat-ico">🔤</div><div class="cat-lbl">Kids A-Z Audio</div></div>
+        <div class="cat-box" onclick="selectCategory('catBooks', this)"><div class="cat-ico">📚</div><div class="cat-lbl">₹1 Books</div></div>
+        <div class="cat-box" onclick="selectCategory('catRecharge', this)"><div class="cat-ico">📱</div><div class="cat-lbl">Recharge</div></div>
+        <div class="cat-box" onclick="selectCategory('catJobs', this)"><div class="cat-ico">💼</div><div class="cat-lbl">Jobs & Health</div></div>
+        <div class="cat-box" onclick="selectCategory('catPay', this)"><div class="cat-ico">💳</div><div class="cat-lbl">Pay & QR</div></div>
       </div>
 
-      <!-- VEHICLES & HEAVY TRUCKS -->
-      <div id="secVehicles" class="card hub-sec hidden">
-        <div class="section-title">🚛 Vehicles & Heavy Trucks</div>
-        <div class="item-row">
-          <strong>Toyota Fortuner 4x4 Diesel (KL-44 Kothamangalam)</strong>
-          <div style="font-size:12px;color:var(--muted);">Single Owner • Showroom Condition • Verified</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-            <span class="price-tag">₹28,50,000</span>
-            <button class="btn btn-sm btn-gold" onclick="alert('Owner Contact: +91 9778197726')">Contact Seller</button>
+      <!-- HOME FEED CATEGORY (WITH PHOTO & VIDEO UPLOAD) -->
+      <div id="catFeedHome" class="cat-panel">
+        <div class="card">
+          <div class="sec-head">✍️ പുതിയ ഫോട്ടോ / വീഡിയോ / പോസ്റ്റ് ഇടുക</div>
+          <textarea id="newPostText" rows="2" placeholder="നിങ്ങളുടെ പോസ്റ്റ്, പരസ്യം അല്ലെങ്കിൽ വിശേഷങ്ങൾ എഴുതുക..."></textarea>
+
+          <!-- PHOTO & VIDEO FILE UPLOADER -->
+          <div class="media-upload-bar">
+            <label class="upload-label-btn">
+              📷 Photo / 🎬 Video ചേർക്കുക
+              <input type="file" id="postMediaInput" accept="image/*,video/*" style="display:none;" onchange="handlePostMediaSelect(this)" />
+            </label>
+            <span id="selectedMediaName" style="font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px;">ഫയൽ തിരഞ്ഞെടുത്തിട്ടില്ല</span>
+            <button type="button" id="clearMediaBtn" class="btn btn-sm btn-danger hidden" onclick="clearSelectedMedia()">✕</button>
           </div>
+          <div id="liveMediaPreviewWrap" class="hidden" style="margin-bottom:9px;"></div>
+
+          <select id="newPostCat">
+            <option value="General">General / News</option>
+            <option value="Shopping">Shopping & Deals</option>
+            <option value="Vehicles">Vehicles & Heavy Trucks</option>
+            <option value="Food">Food & Catering</option>
+            <option value="Reels">Reels & AI Videos</option>
+            <option value="Jobs">Jobs & Services</option>
+          </select>
+          <button class="btn" style="width:100%;" onclick="addPost()">പ്രസിദ്ധീകരിക്കുക (Publish Post)</button>
         </div>
-        <div class="item-row">
-          <strong>BharatBenz 1617R Heavy Commercial Truck</strong>
-          <div style="font-size:12px;color:var(--muted);">All India Permit • New Tyres</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-            <span class="price-tag">₹14,20,000</span>
-            <button class="btn btn-sm btn-gold" onclick="alert('Owner Contact: +91 9778197726')">Contact Seller</button>
-          </div>
-        </div>
+
+        <div class="sec-head" style="color:var(--gold);">📰 ലൈവ് ഫോട്ടോ & വീഡിയോ പോസ്റ്റുകൾ (ഉടമയ്ക്ക് മാത്രം Edit/Delete)</div>
+        <div id="homePostsList"></div>
       </div>
 
-      <!-- FOOD & 5 SPECIAL RECIPES WITH READ ALOUD -->
-      <div id="secFood" class="card hub-sec hidden">
-        <div class="section-title">🍛 Kerala Food & 5 Special Recipes</div>
-        <div id="recipesList"></div>
+      <!-- SHOPPING & CART CATEGORY -->
+      <div id="catShopping" class="cat-panel hidden card">
+        <div class="sec-head">
+          <span>🛍️ Shopping & Local Stores</span>
+          <span style="font-size:11px;background:var(--gold);color:#000;padding:2px 8px;border-radius:99px;">🛒 Cart: <b id="cartCount">0</b></span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">യൂസർമാർ ഫോട്ടോ സഹിതം പോസ്റ്റ് ചെയ്ത ഷോപ്പിംഗ് വിവരങ്ങൾ:</p>
+        <div id="shoppingList"></div>
+      </div>
+
+      <!-- VEHICLES & HEAVY TRUCKS CATEGORY -->
+      <div id="catVehicles" class="cat-panel hidden card">
+        <div class="sec-head">🚛 Vehicles & Heavy Trucks</div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">വാഹനങ്ങളുടെ ഫോട്ടോയും വിവരങ്ങളും Home Feed വഴി Vehicles വിഭാഗത്തിൽ പോസ്റ്റ് ചെയ്യാം:</p>
+        <div id="vehiclesList"></div>
+      </div>
+
+      <!-- FOOD & 5 KERALA RECIPES -->
+      <div id="catFood" class="cat-panel hidden card">
+        <div class="sec-head">🍛 Kerala Food & 5 Special Recipes</div>
+        <div id="foodRecipesBox"></div>
+      </div>
+
+      <!-- REELS & VIDEOS CATEGORY -->
+      <div id="catReels" class="cat-panel hidden card">
+        <div class="sec-head">🎬 Reels & AI Videos</div>
+        <div id="reelsList"></div>
       </div>
 
       <!-- KIDS A-Z MULTI-LANGUAGE AUDIO LEARNING -->
-      <div id="secKids" class="card hub-sec hidden">
-        <div class="section-title">🔤 Kids A–Z Audio Alphabet Board</div>
-        <p style="font-size:12px;color:var(--muted);">ഏതെങ്കിലും അക്ഷരത്തിൽ തൊട്ടാൽ ശബ്ദത്തിൽ വായിച്ചു കേൾപ്പിക്കും:</p>
-        <div class="az-grid" id="azBoard"></div>
+      <div id="catKids" class="cat-panel hidden card">
+        <div class="sec-head">🔤 Kids A–Z Multi-Language Audio Learning</div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:6px;">
+          അക്ഷരത്തിൽ തൊട്ടാൽ ശബ്ദത്തിൽ ("A", "B", "C"...) വ്യക്തമായി പറഞ്ഞു തരും:
+        </p>
+        <select id="kidsLangSelect" onchange="renderKidsBoard()">
+          <option value="en">English (A - Z)</option>
+          <option value="ml">മലയാളം (അക്ഷരമാല)</option>
+          <option value="hi">हिन्दी (वर्णमाला)</option>
+          <option value="ta">தமிழ் (எழுத்துக்கள்)</option>
+          <option value="ar">العربية (الحروف)</option>
+        </select>
+        <div class="kids-grid" id="kidsLetterGrid"></div>
       </div>
 
       <!-- 31-DAY ₹1 BOOKS & LIVE CLASSES -->
-      <div id="secBooks" class="card hub-sec hidden">
-        <div class="section-title">📚 31-Day ₹1 Books & Live Classes</div>
-        <div class="item-row">
-          <strong>AI Video, Music & Website Creation Masterclass (31 Days)</strong>
-          <div style="font-size:12px;color:var(--muted);">മലയാളത്തിൽ പഠിക്കാം • Daily Live & Notes</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-            <span class="price-tag">₹1 / 31 Days</span>
-            <button class="btn btn-sm btn-gold" onclick="openHubSection('secPay')">Subscribe ₹1</button>
-          </div>
+      <div id="catBooks" class="cat-panel hidden card">
+        <div class="sec-head">📚 31-Day ₹1 Books & Live Classes</div>
+        <div class="row-card">
+          <strong>AI Video, Music & Website Creation Course (31 Days)</strong>
+          <p style="font-size:12px;color:var(--muted);margin:4px 0;">മലയാളത്തിൽ പഠിക്കാം • Daily Live & Notes • ₹1 മാത്രം</p>
+          <button class="btn btn-sm btn-gold" onclick="selectCategory('catPay', document.querySelectorAll('.cat-box')[9])">Subscribe ₹1</button>
         </div>
       </div>
 
-      <!-- REELS & AI ENTERTAINMENT -->
-      <div id="secReels" class="card hub-sec hidden">
-        <div class="section-title">🎬 Reels, AI Songs & Moral Stories</div>
-        <div class="item-row">
-          <strong>Zeban Bhai & Sheru Bhai — Malayalam AI Action Series</strong>
-          <div style="font-size:12px;color:var(--muted);">MADEENA VLOGE Original • HD Vertical Reel</div>
-        </div>
-        <div class="item-row">
-          <strong>Kerala Chenda Fusion & Festival AI Anthem</strong>
-          <div style="font-size:12px;color:var(--muted);">Produced by Aether AI Creative</div>
-        </div>
+      <!-- MOBILE RECHARGE & BILL PAY HUB -->
+      <div id="catRecharge" class="cat-panel hidden card">
+        <div class="sec-head">📱 Mobile Recharge & Bill Pay Hub</div>
+        <input type="tel" id="rechNum" placeholder="മൊബൈൽ നമ്പർ നൽകുക (10 അക്കം)" maxlength="10" />
+        <select id="rechOp">
+          <option>Jio Prepaid</option>
+          <option>Airtel Prepaid</option>
+          <option>Vi (Vodafone Idea)</option>
+          <option>BSNL Prepaid</option>
+        </select>
+        <input type="number" id="rechAmt" placeholder="തുക നൽകുക (ഉദാ: ₹299)" />
+        <button class="btn" style="width:100%;" onclick="alert('റീചാർജ് അപേക്ഷ സ്വീകരിച്ചു! UPI വഴി പണമടയ്ക്കാം.')">Proceed to Recharge</button>
       </div>
 
-      <!-- RECHARGE, ₹1 SUBSCRIPTION & SAVED QR -->
-      <div id="secPay" class="card hub-sec hidden">
-        <div class="section-title">💳 Recharge, ₹1 Subscription & UPI QR</div>
+      <!-- LOCAL JOBS & HEALTH TRACKER -->
+      <div id="catJobs" class="cat-panel hidden card">
+        <div class="sec-head">💼 Local Jobs & Health Tracker</div>
+        <div class="row-card">
+          <strong>💧 Daily Health & Water Reminder</strong>
+          <p style="font-size:12px;color:#34d399;margin-top:4px;">ഇന്നത്തെ ലക്ഷ്യം: 8 ഗ്ലാസ് വെള്ളം കുടിക്കുക & 30 മിനിറ്റ് നടക്കുക.</p>
+        </div>
+        <div id="jobsList"></div>
+      </div>
+
+      <!-- PAY, ₹1 SUBSCRIPTION & SAVED QR -->
+      <div id="catPay" class="cat-panel hidden card">
+        <div class="sec-head">💳 ₹1 Subscription & Official UPI QR</div>
         <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
           3 മാസത്തെ സൗജന്യ ട്രയലിന് ശേഷമുള്ള ₹1 സബ്‌സ്ക്രിപ്ഷനും ബുക്കുകൾക്കും താഴെ കാണുന്ന UPI ID-യിലേക്ക് പണമടയ്ക്കാം:
         </p>
-        <div style="background:#060a14;border:1px solid var(--gold);border-radius:10px;padding:12px;text-align:center;">
-          <div style="font-size:12px;color:var(--gold);font-weight:800;">OFFICIAL UPI ID (MUHAMMED ADHIL)</div>
+        <div style="background:#050811;border:1px solid var(--gold);border-radius:10px;padding:12px;text-align:center;">
+          <div style="font-size:11px;color:var(--gold);font-weight:800;">OFFICIAL UPI ID (MUHAMMED ADHIL)</div>
           <div style="font-size:15px;font-weight:900;color:#fff;margin:6px 0;">muhammedadhilca2007-1@okaxis</div>
           <button class="btn btn-sm btn-gold" onclick="navigator.clipboard.writeText('muhammedadhilca2007-1@okaxis');alert('UPI ID കോപ്പി ചെയ്തു!')">Copy UPI ID</button>
         </div>
       </div>
-
-      <!-- JOBS & HEALTH TRACKER -->
-      <div id="secJobs" class="card hub-sec hidden">
-        <div class="section-title">💼 Local Jobs & Health Water/Step Tracker</div>
-        <div class="item-row">
-          <strong>Ernakulam / Kothamangalam Retail & Delivery Openings</strong>
-          <div style="font-size:12px;color:var(--muted);">Apply directly via BAZAARO Hub</div>
-        </div>
-        <div class="item-row">
-          <strong>Daily Health Hydration Reminder</strong>
-          <div style="font-size:12px;color:var(--green);">✅ ഇന്നത്തെ ലക്ഷ്യം: 8 ഗ്ലാസ് വെള്ളം കുടിക്കുക.</div>
-        </div>
-      </div>
     </div>
 
-    <!-- 2. PUBLIC & ACCEPTED FEED TAB -->
-    <div id="viewFeed" class="hidden">
+    <!-- 2. ONLINE USERS, FOLLOW REQUESTS & ACCEPT -->
+    <div id="pageFollow" class="hidden">
       <div class="card">
-        <div class="section-title">✍️ പുതിയ പോസ്റ്റ് ഇടുക (നിങ്ങളുടെ അക്കൗണ്ടിൽ മാത്രം)</div>
-        <textarea id="postInputText" rows="2" placeholder="നിങ്ങളുടെ പോസ്റ്റ്, പരസ്യം അല്ലെങ്കിൽ വിശേഷങ്ങൾ എഴുതുക..."></textarea>
-        <input type="text" id="postInputCat" placeholder="വിഭാഗം (ഉദാ: Vehicles, Shopping, News, Reels)" />
-        <button class="btn" style="width:100%;" onclick="submitUserPost()">പോസ്റ്റ് പ്രസിദ്ധീകരിക്കുക</button>
-      </div>
-      <div class="section-title" style="color:var(--gold);">📰 ഫീഡ് (നിങ്ങളുടെയും Accept ചെയ്തവരുടെയും പോസ്റ്റുകൾ)</div>
-      <div id="feedContainer"></div>
-    </div>
-
-    <!-- 3. FOLLOW REQUESTS, ACCEPT & PRIVATE ACCOUNTS TAB -->
-    <div id="viewFollow" class="hidden">
-      <div class="card">
-        <div class="section-title">🔔 Follow Requests <span id="reqBadge" class="badge">0</span></div>
+        <div class="sec-head">🔔 Follow Requests <span id="reqCounter" class="pill-cnt">0</span></div>
         <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">
-          നിങ്ങൾ Accept ചെയ്താൽ മാത്രമേ മറ്റുള്ളവർക്ക് നിങ്ങളുടെ Followers എണ്ണവും Posts എണ്ണവും കാണാനും Message അയക്കാനും സാധിക്കുകയുള്ളൂ.
+          നിങ്ങൾ Accept ചെയ്താൽ മാത്രമേ മറ്റുള്ളവർക്ക് നിങ്ങളുടെ Followers എണ്ണം, Posts എണ്ണം, ഫോട്ടോ/വീഡിയോ പോസ്റ്റുകൾ, Message എന്നിവ കാണാൻ സാധിക്കുകയുള്ളൂ.
         </p>
-        <div id="requestsBox"></div>
+        <div id="incomingReqBox"></div>
       </div>
 
       <div class="card">
-        <div class="section-title" style="color:var(--gold);">👥 BAZAARO യൂസർമാർ (Follow & Profile)</div>
-        <div id="usersDirectory"></div>
+        <div class="sec-head" style="color:var(--gold);">🟢 Online & Registered Users</div>
+        <div id="usersListContainer"></div>
       </div>
 
-      <div id="otherProfileCard" class="card hidden" style="border-color:var(--cyan);"></div>
+      <div id="inspectProfileCard" class="card hidden" style="border-color:var(--cyan);"></div>
     </div>
 
-    <!-- 4. PRIVATE MESSAGES TAB -->
-    <div id="viewChat" class="hidden">
+    <!-- 3. PRIVATE MESSAGES -->
+    <div id="pageMessages" class="hidden">
       <div class="card">
-        <div class="section-title">💬 പ്രൈവറ്റ് മെസ്സേജുകൾ (Accepted Friends)</div>
-        <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">
-          Follow Request Accept ചെയ്ത അക്കൗണ്ടുകളുമായി മാത്രമേ ഇവിടെ മെസ്സേജ് അയക്കാൻ കഴിയുകയുള്ളൂ.
-        </p>
-        <select id="chatUserSelect" onchange="loadChatHistory()"></select>
-        <div id="chatMessagesArea" style="background:#050811;border:1px solid var(--border);border-radius:10px;padding:10px;height:210px;overflow-y:auto;margin-bottom:8px;"></div>
+        <div class="sec-head">💬 പ്രൈവറ്റ് മെസ്സേജുകൾ (Accepted Connections)</div>
+        <select id="msgRecipient" onchange="renderMessages()"></select>
+        <div id="msgHistoryBox" style="background:#040710;border:1px solid var(--border);border-radius:10px;padding:10px;height:210px;overflow-y:auto;margin-bottom:8px;"></div>
         <div style="display:flex;gap:6px;">
-          <input type="text" id="chatMsgInput" placeholder="മെസ്സേജ് എഴുതുക..." style="margin:0;" />
-          <button class="btn" onclick="sendPrivateMsg()">Send</button>
+          <input type="text" id="msgTextInput" placeholder="മെസ്സേജ് എഴുതുക..." style="margin:0;" />
+          <button class="btn" onclick="sendMsg()">Send</button>
         </div>
       </div>
     </div>
 
-    <!-- 5. MY PROFILE TAB (STRICTLY USER-SPECIFIC POST COUNT) -->
-    <div id="viewProfile" class="hidden">
+    <!-- 4. MY PROFILE (PROFILE PHOTO UPLOAD + STRICT USER-ONLY POSTS & OWNER-ONLY EDIT/DELETE) -->
+    <div id="pageProfile" class="hidden">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <h3 id="profName" style="color:var(--cyan);">Name</h3>
-            <div id="profPhone" style="font-size:12px;color:var(--muted);">Phone</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div id="myAvatarBox" class="avatar-circle">U</div>
+            <div>
+              <h3 id="myProfName" style="color:var(--cyan);">User</h3>
+              <div id="myProfPhone" style="font-size:12px;color:var(--muted);">Phone</div>
+              <label style="font-size:10px;color:var(--gold);font-weight:800;cursor:pointer;display:inline-block;margin-top:3px;">
+                📷 പ്രൊഫൈൽ ഫോട്ടോ മാറ്റുക
+                <input type="file" accept="image/*" style="display:none;" onchange="updateProfileAvatar(this)" />
+              </label>
+            </div>
           </div>
-          <button class="btn btn-sm btn-danger" onclick="logoutAccount()">Logout</button>
+          <button class="btn btn-sm btn-danger" onclick="doLogout()">Logout</button>
         </div>
 
-        <div class="stats-grid">
-          <div>
-            <div class="stat-num" id="profPostCount">0</div>
-            <div class="stat-lbl">My Posts</div>
-          </div>
-          <div>
-            <div class="stat-num" id="profFollowerCount">0</div>
-            <div class="stat-lbl">Followers</div>
-          </div>
-          <div>
-            <div class="stat-num" id="profFollowingCount">0</div>
-            <div class="stat-lbl">Following</div>
-          </div>
+        <div class="stats-row">
+          <div><div class="s-val" id="statMyPosts">0</div><div class="s-lbl">My Posts</div></div>
+          <div><div class="s-val" id="statMyFollowers">0</div><div class="s-lbl">Followers</div></div>
+          <div><div class="s-val" id="statMyFollowing">0</div><div class="s-lbl">Following</div></div>
         </div>
 
-        <div id="trialBanner" style="font-size:12px;background:rgba(16,185,129,0.12);border:1px solid #10b981;padding:8px;border-radius:8px;color:#6ee7b7;margin-bottom:10px;"></div>
+        <div id="myPlanNote" style="font-size:12px;background:rgba(16,185,129,0.12);border:1px solid #10b981;padding:8px;border-radius:8px;color:#6ee7b7;margin-bottom:10px;"></div>
 
-        <div class="section-title" style="font-size:13px;color:var(--gold);">📌 ഞാൻ പോസ്റ്റ് ചെയ്തവ മാത്രം (My Own Posts)</div>
-        <div id="myPostsContainer"></div>
+        <div class="sec-head" style="font-size:13px;color:var(--gold);">📌 ഞാൻ പോസ്റ്റ് ചെയ്തവ മാത്രം (Edit / Delete നിങ്ങൾക്ക് മാത്രം)</div>
+        <div id="myProfilePostsList"></div>
       </div>
     </div>
 
   </div>
 
   <!-- BOTTOM NAVIGATION -->
-  <div id="navBar" class="bottom-nav hidden">
-    <button class="nav-btn active" onclick="switchMainView('Hub', this)">🏪<span>Super Hub</span></button>
-    <button class="nav-btn" onclick="switchMainView('Feed', this)">📰<span>Feed</span></button>
-    <button class="nav-btn" onclick="switchMainView('Follow', this)">👥<span>Follow</span></button>
-    <button class="nav-btn" onclick="switchMainView('Chat', this)">💬<span>Messages</span></button>
-    <button class="nav-btn" onclick="switchMainView('Profile', this)">👤<span>My Profile</span></button>
+  <div id="bottomBar" class="bottom-bar hidden">
+    <button class="tab-btn active" onclick="switchPage('Home', this)">🏠<span>Home & Categories</span></button>
+    <button class="tab-btn" onclick="switchPage('Follow', this)">👥<span>Online & Follow</span></button>
+    <button class="tab-btn" onclick="switchPage('Messages', this)">💬<span>Messages</span></button>
+    <button class="tab-btn" onclick="switchPage('Profile', this)">👤<span>My Profile</span></button>
   </div>
 
   <script>
-    // 1. LIVE COLORFUL 3D CLOCK & DATE
-    function runClock() {
-      const d = new Date();
-      document.getElementById('clockTime').innerText = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      document.getElementById('clockDate').innerText = d.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
-    }
-    setInterval(runClock, 1000);
-    runClock();
+    // 1. LIVE CLOCK & AUTO MILESTONE CELEBRATION (WEEKS / MONTHS / YEARS)
+    const BAZAARO_LAUNCH_DATE = new Date('2026-11-28T00:00:00');
 
-    // 2. RECIPES & KIDS A-Z DATA
-    const RECIPES = [
-      { title: '1. Malabar Chicken Biryani (ചിക്കൻ ബിരിയാണി)', desc: 'കൈമ അരി, മസാലയിൽ വേവിച്ച ചിക്കൻ, നെയ്യ്, വറുത്ത ഉള്ളി എന്നിവ ചേർത്ത തനത് മലബാർ ബിരിയാണി.' },
-      { title: '2. Arabian Kuzhi Mandi (കുഴി മന്തി)', desc: 'ബസ്മതി റൈസും സ്മോക്കി ചിക്കനും മയോണൈസും തക്കാളി ചട്ണിയും ചേർന്ന സ്പെഷ്യൽ മന്തി.' },
-      { title: '3. Charcoal Alfaham Chicken (അൽഫാം ചിക്കൻ)', desc: 'പ്രത്യേക അറബിക് മസാല പുരട്ടി കനലിൽ ചുട്ടെടുത്ത രുചികരമായ അൽഫാം.' },
-      { title: '4. Kerala Chicken Pollichathu (ചിക്കൻ പൊള്ളിച്ചത്)', desc: 'വാഴയിലയിൽ തേങ്ങാപ്പാലും കുരുമുളകും ചേർത്ത് പൊള്ളിച്ചെടുത്ത നാടൻ വിഭവം.' },
-      { title: '5. Fresh Fruit Juices & Shakes (ജ്യൂസ് & ഷേക്ക്)', desc: 'പൈനാപ്പിൾ, മാംഗോ, ഷാർജ ഷേക്ക് എന്നിവ തണുപ്പോടെ തയ്യാറാക്കാം.' }
+    function updateClockAndMilestone() {
+      const now = new Date();
+      document.getElementById('uiTime').innerText = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('uiDate').innerText = now.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+
+      const diffMs = Math.max(0, now - BAZAARO_LAUNCH_DATE);
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const years = Math.floor(totalDays / 365);
+      const months = Math.floor(totalDays / 30);
+      const weeks = Math.floor(totalDays / 7);
+
+      let badgeText = "🎉 BAZAARO LAUNCH • INDIA'S #1 SUPER APP 🎉";
+      if (years >= 1) {
+        badgeText = `🏆 ${years} YEAR${years > 1 ? 'S' : ''} ANNIVERSARY CELEBRATION • BAZAARO 🏆`;
+      } else if (months >= 1) {
+        badgeText = `🎊 ${months} MONTH${months > 1 ? 'S' : ''} COMPLETE CELEBRATION • BAZAARO 🎊`;
+      } else if (weeks >= 1) {
+        badgeText = `✨ ${weeks} WEEK${weeks > 1 ? 'S' : ''} COMPLETE • BAZAARO MILESTONE ✨`;
+      } else if (totalDays >= 1) {
+        badgeText = `🚀 DAY ${totalDays} LIVE • INDIA'S #1 SUPER APP 🚀`;
+      }
+      document.getElementById('milestoneCelebrationText').innerText = badgeText;
+    }
+    setInterval(updateClockAndMilestone, 1000);
+    updateClockAndMilestone();
+
+    // 2. BOSS EYE CUSTOMIZER (SAVED IN LOCALSTORAGE)
+    function loadSavedEyeConfig() {
+      const cfg = JSON.parse(localStorage.getItem('bz_exact_video_eye_cfg') || 'null');
+      if (cfg) {
+        document.documentElement.style.setProperty('--eye-outer', cfg.outer);
+        document.documentElement.style.setProperty('--eye-sclera', cfg.sclera);
+        document.documentElement.style.setProperty('--eye-pupil', cfg.pupil);
+        document.documentElement.style.setProperty('--eye-anim', cfg.anim);
+        document.getElementById('pickOuter').value = cfg.outer;
+        document.getElementById('pickSclera').value = cfg.sclera;
+        document.getElementById('pickPupil').value = cfg.pupil;
+        document.getElementById('eyeTextInput').value = cfg.label || '';
+        document.getElementById('eyeSvgTextL').textContent = cfg.label || '';
+        document.getElementById('eyeSvgTextR').textContent = cfg.label || '';
+      }
+    }
+    loadSavedEyeConfig();
+
+    function applyEyeCustom() {
+      const outer = document.getElementById('pickOuter').value;
+      const sclera = document.getElementById('pickSclera').value;
+      const pupil = document.getElementById('pickPupil').value;
+      const label = document.getElementById('eyeTextInput').value.trim().toUpperCase();
+      const anim = getComputedStyle(document.documentElement).getPropertyValue('--eye-anim') || 'exactVideoEyeSequence 7.2s ease-in-out infinite';
+
+      document.documentElement.style.setProperty('--eye-outer', outer);
+      document.documentElement.style.setProperty('--eye-sclera', sclera);
+      document.documentElement.style.setProperty('--eye-pupil', pupil);
+      document.getElementById('eyeSvgTextL').textContent = label;
+      document.getElementById('eyeSvgTextR').textContent = label;
+
+      localStorage.setItem('bz_exact_video_eye_cfg', JSON.stringify({ outer, sclera, pupil, label, anim }));
+    }
+
+    function setKombanMotion(mode) {
+      let anim = 'exactVideoEyeSequence 7.2s ease-in-out infinite';
+      if (mode === 'center') anim = 'videoCenterHold 2s infinite';
+      document.documentElement.style.setProperty('--eye-anim', anim);
+      applyEyeCustom();
+    }
+
+    function resetEyeDefaults() {
+      localStorage.removeItem('bz_exact_video_eye_cfg');
+      document.documentElement.style.setProperty('--eye-outer', '#ff0818');
+      document.documentElement.style.setProperty('--eye-sclera', '#ffffff');
+      document.documentElement.style.setProperty('--eye-pupil', '#050505');
+      document.documentElement.style.setProperty('--eye-anim', 'exactVideoEyeSequence 7.2s ease-in-out infinite');
+      document.getElementById('pickOuter').value = '#ff0818';
+      document.getElementById('pickSclera').value = '#ffffff';
+      document.getElementById('pickPupil').value = '#050505';
+      document.getElementById('eyeTextInput').value = '';
+      document.getElementById('eyeSvgTextL').textContent = '';
+      document.getElementById('eyeSvgTextR').textContent = '';
+    }
+
+    // 3. PHOTO & VIDEO UPLOAD HANDLER
+    let pendingMediaData = null;
+    let pendingMediaType = null;
+
+    function handlePostMediaSelect(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      document.getElementById('selectedMediaName').innerText = file.name;
+      document.getElementById('clearMediaBtn').classList.remove('hidden');
+
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement('canvas');
+            const maxW = 720;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            pendingMediaData = canvas.toDataURL('image/jpeg', 0.78);
+            pendingMediaType = 'image';
+            const wrap = document.getElementById('liveMediaPreviewWrap');
+            wrap.classList.remove('hidden');
+            wrap.innerHTML = `<img src="${pendingMediaData}" class="post-media-preview" />`;
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      } else if (file.type.startsWith('video/')) {
+        if (file.size > 4 * 1024 * 1024) {
+          alert('വീഡിയോ 4MB-യിൽ താഴെയുള്ള ഷോർട്ട് ക്ലിപ്പ് തിരഞ്ഞെടുക്കുക.');
+          clearSelectedMedia();
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          pendingMediaData = e.target.result;
+          pendingMediaType = 'video';
+          const wrap = document.getElementById('liveMediaPreviewWrap');
+          wrap.classList.remove('hidden');
+          wrap.innerHTML = `<video src="${pendingMediaData}" class="post-media-preview" controls></video>`;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function clearSelectedMedia() {
+      pendingMediaData = null;
+      pendingMediaType = null;
+      document.getElementById('postMediaInput').value = '';
+      document.getElementById('selectedMediaName').innerText = 'ഫയൽ തിരഞ്ഞെടുത്തിട്ടില്ല';
+      document.getElementById('clearMediaBtn').classList.add('hidden');
+      document.getElementById('liveMediaPreviewWrap').classList.add('hidden');
+      document.getElementById('liveMediaPreviewWrap').innerHTML = '';
+    }
+
+    function updateProfileAvatar(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          canvas.width = 160;
+          canvas.height = 160;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, 160, 160);
+          const avatarUrl = canvas.toDataURL('image/jpeg', 0.8);
+          let users = getUsers();
+          let u = users.find(x => x.phone === me.phone);
+          if (u) { u.avatar = avatarUrl; setUsers(users); }
+          me.avatar = avatarUrl;
+          localStorage.setItem('bz3_me', JSON.stringify(me));
+          renderAll();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 4. FOOD RECIPES & KIDS MULTI-LANGUAGE AUDIO BOARD
+    const KERALA_RECIPES = [
+      { name: '1. Malabar Chicken Biryani (ചിക്കൻ ബിരിയാണി)', info: 'കൈമ അരി, മസാലയിൽ വേവിച്ച ചിക്കൻ, നെയ്യ്, വറുത്ത ഉള്ളി എന്നിവ ചേർത്ത തനത് മലബാർ ബിരിയാണി.' },
+      { name: '2. Arabian Kuzhi Mandi (കുഴി മന്തി)', info: 'ബസ്മതി റൈസും സ്മോക്കി ചിക്കനും മയോണൈസും തക്കാളി ചട്ണിയും ചേർന്ന സ്പെഷ്യൽ മന്തി.' },
+      { name: '3. Charcoal Alfaham Chicken (അൽഫാം ചിക്കൻ)', info: 'പ്രത്യേക അറബിക് മസാല പുരട്ടി കനലിൽ ചുട്ടെടുത്ത രുചികരമായ അൽഫാം.' },
+      { name: '4. Kerala Chicken Pollichathu (ചിക്കൻ പൊള്ളിച്ചത്)', info: 'വാഴയിലയിൽ തേങ്ങാപ്പാലും കുരുമുളകും ചേർത്ത് പൊള്ളിച്ചെടുത്ത നാടൻ വിഭവം.' },
+      { name: '5. Fresh Fruit Juices & Shakes (ജ്യൂസ് & ഷേക്ക്)', info: 'പൈനാപ്പിൾ, മാംഗോ, ഷാർജ ഷേക്ക് എന്നിവ തണുപ്പോടെ തയ്യാറാക്കാം.' }
     ];
 
-    function renderHubExtras() {
-      document.getElementById('recipesList').innerHTML = RECIPES.map((r, i) => `
-        <div class="item-row">
-          <strong>${r.title}</strong>
-          <p style="font-size:12px;color:var(--muted);margin:4px 0;">${r.desc}</p>
-          <button class="btn btn-sm btn-outline" onclick="speakText('${r.title}. ${r.desc}')">🔊 Read Aloud</button>
+    function renderFoodSection() {
+      document.getElementById('foodRecipesBox').innerHTML = KERALA_RECIPES.map(r => `
+        <div class="row-card">
+          <strong>${r.name}</strong>
+          <p style="font-size:12px;color:var(--muted);margin:4px 0;">${r.info}</p>
+          <button class="btn btn-sm btn-outline" onclick="speakOut('${r.name}. ${r.info}', 'ml-IN')">🔊 വായിച്ചു കേൾക്കുക</button>
         </div>
       `).join('');
+    }
+    renderFoodSection();
 
-      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-      document.getElementById('azBoard').innerHTML = letters.map(l =>
-        `<button class="az-btn" onclick="speakText('${l}')">${l}</button>`
+    const ALPHABETS = {
+      en: { lang: 'en-US', chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('') },
+      ml: { lang: 'ml-IN', chars: ['അ','ആ','ഇ','ഈ','ഉ','ഊ','എ','ഏ','ഐ','ഒ','ഓ','ക','ഖ','ഗ','ഘ','ച','ഛ','ജ','ട','ഠ','ഡ','ത','ഥ','ദ','ധ','ന','പ','ഫ','ബ','ഭ','മ','യ','ര','ല','വ','ശ','ഷ','സ','ഹ','ള','ഴ','റ'] },
+      hi: { lang: 'hi-IN', chars: ['अ','आ','इ','ई','उ','ऊ','ए','ऐ','ओ','औ','क','ख','ग','घ','च','छ','ज','झ','ट','ठ','ड','त','थ','द','ध','न','प','फ','ब','भ','म','य','र','ल','व','श','ष','स','ह'] },
+      ta: { lang: 'ta-IN', chars: ['அ','ஆ','இ','ஈ','உ','ஊ','எ','ஏ','ஐ','ஒ','ஓ','க','ங','ச','ஞ','ட','ண','த','ந','ப','ம','ய','ர','ல','வ','ழ','ள','ற','ன'] },
+      ar: { lang: 'ar-SA', chars: ['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','هـ','و','ي'] }
+    };
+
+    function renderKidsBoard() {
+      const sel = document.getElementById('kidsLangSelect').value;
+      const pack = ALPHABETS[sel];
+      document.getElementById('kidsLetterGrid').innerHTML = pack.chars.map(ch =>
+        `<div class="letter-key" onclick="speakOut('${ch}', '${pack.lang}')">${ch}</div>`
       ).join('');
     }
-    renderHubExtras();
+    renderKidsBoard();
 
-    function speakText(txt) {
+    function speakOut(text, langCode) {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(txt);
-        window.speechSynthesis.speak(u);
-      }
-    }
-
-    function openHubSection(secId) {
-      document.querySelectorAll('.hub-sec').forEach(el => el.classList.add('hidden'));
-      document.getElementById(secId).classList.remove('hidden');
-    }
-
-    function changeLanguage(lang) {
-      const names = { ml: 'മലയാളം', en: 'English', hi: 'हिन्दी', ta: 'தமிழ்', kn: 'ಕನ್ನಡ', ar: 'العربية' };
-      alert('Language switched to: ' + names[lang]);
-    }
-
-    // 3. DATABASE WITH STRICT PER-USER POST SEPARATION
-    const EXEMPT_BOSS = ['9778197726', '7012253516'];
-
-    function setupStorage() {
-      if (!localStorage.getItem('bz_users_v2')) {
-        localStorage.setItem('bz_users_v2', JSON.stringify([
-          { phone: '9778197726', name: 'MUHAMMED ADHIL (Boss)', joined: Date.now() },
-          { phone: '9847000011', name: 'Kothamangalam Motors', joined: Date.now() },
-          { phone: '9847000022', name: 'Nellikuzhi Super Store', joined: Date.now() }
-        ]));
-      }
-      if (!localStorage.getItem('bz_posts_v2')) {
-        // Boss Adhil's 5 posts belong strictly to ownerPhone '9778197726' ONLY
-        localStorage.setItem('bz_posts_v2', JSON.stringify([
-          { id: 101, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Super App', text: 'BAZAARO സൂപ്പർ ആപ്പിലേക്ക് സ്വാഗതം! ആദ്യ 3 മാസം സൗജന്യ ട്രയൽ.', time: 'Today' },
-          { id: 102, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Aether AI', text: 'വെബ്‌സൈറ്റ്, ആപ്പ്, AI വീഡിയോ, പോസ്റ്റർ, മ്യൂസിക് എന്നിവയ്ക്കായി ബന്ധപ്പെടുക.', time: 'Today' },
-          { id: 103, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Vehicles', text: 'യൂസ്ഡ് കാറുകളും ഹെവി ട്രക്കുകളും BAZAARO Vehicles വിഭാഗത്തിൽ ലഭ്യമാണ്.', time: 'Today' },
-          { id: 104, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Books', text: '₹1 രൂപയ്ക്ക് 31 ദിവസത്തെ ബുക്കുകളും ലൈവ് ക്ലാസുകളും സ്വന്തമാക്കൂ.', time: 'Today' },
-          { id: 105, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Privacy', text: 'Follow Request അയച്ച് Accept ചെയ്താൽ മാത്രമേ പ്രൊഫൈലും മെസ്സേജും തുറക്കുകയുള്ളൂ.', time: 'Today' }
-        ]));
-      }
-      if (!localStorage.getItem('bz_follows_v2')) {
-        localStorage.setItem('bz_follows_v2', JSON.stringify([]));
-      }
-      if (!localStorage.getItem('bz_chats_v2')) {
-        localStorage.setItem('bz_chats_v2', JSON.stringify([]));
-      }
-    }
-    setupStorage();
-
-    let activeUser = JSON.parse(localStorage.getItem('bz_active_user_v2') || 'null');
-
-    const getUsers = () => JSON.parse(localStorage.getItem('bz_users_v2') || '[]');
-    const setUsers = (v) => localStorage.setItem('bz_users_v2', JSON.stringify(v));
-    const getPosts = () => JSON.parse(localStorage.getItem('bz_posts_v2') || '[]');
-    const setPosts = (v) => localStorage.setItem('bz_posts_v2', JSON.stringify(v));
-    const getFollows = () => JSON.parse(localStorage.getItem('bz_follows_v2') || '[]');
-    const setFollows = (v) => localStorage.setItem('bz_follows_v2', JSON.stringify(v));
-    const getChats = () => JSON.parse(localStorage.getItem('bz_chats_v2') || '[]');
-    const setChats = (v) => localStorage.setItem('bz_chats_v2', JSON.stringify(v));
-
-    function handleLogin() {
-      const name = document.getElementById('inName').value.trim();
-      const phone = document.getElementById('inPhone').value.trim();
-      if (!name || phone.length < 10) {
-        alert('ശരിയായ പേരും 10 അക്ക മൊബൈൽ നമ്പറും നൽകുക.');
-        return;
-      }
-      let users = getUsers();
-      let found = users.find(u => u.phone === phone);
-      if (!found) {
-        found = { phone, name, joined: Date.now() };
-        users.push(found);
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = langCode || 'en-US';
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
       } else {
-        found.name = name;
+        alert('Letter: ' + text);
+      }
+    }
+
+    function selectCategory(panelId, el) {
+      document.querySelectorAll('.cat-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(panelId).classList.remove('hidden');
+      document.querySelectorAll('.cat-box').forEach(b => b.classList.remove('active-cat'));
+      if (el) el.classList.add('active-cat');
+    }
+
+    // 5. STORAGE (STRICT PER-USER POSTS & OWNER-ONLY EDIT)
+    const BOSS_NUMBERS = ['9778197726', '7012253516'];
+    let shoppingCartCount = 0;
+
+    function addToCart() {
+      shoppingCartCount++;
+      document.getElementById('cartCount').innerText = shoppingCartCount;
+      alert('ഉൽപ്പന്നം Shopping Cart-ലേക്ക് ചേർത്തു!');
+    }
+
+    function initAppStorage() {
+      if (!localStorage.getItem('bz3_users')) {
+        localStorage.setItem('bz3_users', JSON.stringify([
+          { phone: '9778197726', name: 'MUHAMMED ADHIL (Boss)', online: true }
+        ]));
+      }
+      if (!localStorage.getItem('bz3_posts')) {
+        localStorage.setItem('bz3_posts', JSON.stringify([
+          { id: 1, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'General', text: 'BAZAARO സൂപ്പർ ആപ്പിലേക്ക് സ്വാഗതം! ആദ്യ 3 മാസം സൗജന്യം.', time: 'Today' },
+          { id: 2, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Reels', text: 'Aether AI Creative വഴി വെബ്‌സൈറ്റ്, ആപ്പ്, AI വീഡിയോ, പോസ്റ്റർ, മ്യൂസിക് എന്നിവ ചെയ്തു നൽകുന്നു.', time: 'Today' },
+          { id: 3, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Vehicles', text: 'BAZAARO Vehicles വിഭാഗത്തിൽ നിങ്ങളുടെ വാഹനങ്ങളുടെ വിവരങ്ങളും ഫോട്ടോകളും പോസ്റ്റ് ചെയ്യാം.', time: 'Today' },
+          { id: 4, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Shopping', text: 'ലോക്കൽ കടകളുടെയും ഉൽപ്പന്നങ്ങളുടെയും ഫോട്ടോകളും പരസ്യങ്ങളും സൗജന്യമായി പോസ്റ്റ് ചെയ്യാം.', time: 'Today' },
+          { id: 5, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'General', text: 'Follow Request Accept ചെയ്താൽ മാത്രമേ പ്രൊഫൈലും മെസ്സേജും തുറക്കുകയുള്ളൂ.', time: 'Today' }
+        ]));
+      }
+      if (!localStorage.getItem('bz3_follows')) localStorage.setItem('bz3_follows', JSON.stringify([]));
+      if (!localStorage.getItem('bz3_chats')) localStorage.setItem('bz3_chats', JSON.stringify([]));
+    }
+    initAppStorage();
+
+    let me = JSON.parse(localStorage.getItem('bz3_me') || 'null');
+
+    const getUsers = () => JSON.parse(localStorage.getItem('bz3_users') || '[]');
+    const setUsers = (v) => localStorage.setItem('bz3_users', JSON.stringify(v));
+    const getPosts = () => JSON.parse(localStorage.getItem('bz3_posts') || '[]');
+    const setPosts = (v) => localStorage.setItem('bz3_posts', JSON.stringify(v));
+    const getFollows = () => JSON.parse(localStorage.getItem('bz3_follows') || '[]');
+    const setFollows = (v) => localStorage.setItem('bz3_follows', JSON.stringify(v));
+    const getChats = () => JSON.parse(localStorage.getItem('bz3_chats') || '[]');
+    const setChats = (v) => localStorage.setItem('bz3_chats', JSON.stringify(v));
+
+    function doLogin() {
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      if (!name || phone.length < 10) return alert('ശരിയായ പേരും 10 അക്ക മൊബൈൽ നമ്പറും നൽകുക.');
+      let users = getUsers();
+      let u = users.find(x => x.phone === phone);
+      if (!u) {
+        u = { phone, name, online: true };
+        users.push(u);
+      } else {
+        u.name = name;
+        u.online = true;
       }
       setUsers(users);
-      activeUser = found;
-      localStorage.setItem('bz_active_user_v2', JSON.stringify(activeUser));
-      refreshUI();
+      me = u;
+      localStorage.setItem('bz3_me', JSON.stringify(me));
+      renderAll();
     }
 
-    function logoutAccount() {
-      localStorage.removeItem('bz_active_user_v2');
-      activeUser = null;
-      document.getElementById('authView').classList.remove('hidden');
-      document.getElementById('mainView').classList.add('hidden');
-      document.getElementById('navBar').classList.add('hidden');
+    function doLogout() {
+      if (me) {
+        let users = getUsers();
+        let u = users.find(x => x.phone === me.phone);
+        if (u) { u.online = false; setUsers(users); }
+      }
+      localStorage.removeItem('bz3_me');
+      me = null;
+      document.getElementById('loginBox').classList.remove('hidden');
+      document.getElementById('appBody').classList.add('hidden');
+      document.getElementById('bottomBar').classList.add('hidden');
+      document.getElementById('bossEyeEditor').classList.add('hidden');
     }
 
-    function submitUserPost() {
-      const text = document.getElementById('postInputText').value.trim();
-      const cat = document.getElementById('postInputCat').value.trim() || 'General';
-      if (!text) return alert('പോസ്റ്റ് വിവരങ്ങൾ എഴുതുക!');
+    // 6. CREATE (WITH PHOTO/VIDEO), OWNER-ONLY EDIT & OWNER-ONLY DELETE POSTS
+    function addPost() {
+      const text = document.getElementById('newPostText').value.trim();
+      const cat = document.getElementById('newPostCat').value;
+      if (!text && !pendingMediaData) return alert('പോസ്റ്റ് വിവരങ്ങളോ ഫോട്ടോയോ വീഡിയോയോ ചേർക്കുക!');
       const posts = getPosts();
       posts.unshift({
         id: Date.now(),
-        ownerPhone: activeUser.phone,
-        ownerName: activeUser.name,
+        ownerPhone: me.phone,
+        ownerName: me.name,
         cat,
-        text,
+        text: text || '',
+        mediaData: pendingMediaData,
+        mediaType: pendingMediaType,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
-      setPosts(posts);
-      document.getElementById('postInputText').value = '';
-      document.getElementById('postInputCat').value = '';
-      refreshUI();
+      try {
+        setPosts(posts);
+      } catch (err) {
+        alert('ഫയൽ വലിപ്പം കൂടുതലാണ്. ചെറിയ ഫോട്ടോ തിരഞ്ഞെടുക്കുക.');
+        return;
+      }
+      document.getElementById('newPostText').value = '';
+      clearSelectedMedia();
+      renderAll();
     }
 
-    // FOLLOW / ACCEPT / PROFILE PRIVACY
-    function requestFollow(targetPhone) {
-      let follows = getFollows();
-      if (!follows.some(f => f.from === activeUser.phone && f.to === targetPhone)) {
-        follows.push({ from: activeUser.phone, to: targetPhone, status: 'pending' });
-        setFollows(follows);
-        refreshUI();
+    function editMyPost(postId) {
+      const posts = getPosts();
+      const post = posts.find(p => p.id === postId);
+      if (!post || post.ownerPhone !== me.phone) {
+        return alert('നിങ്ങൾ പോസ്റ്റ് ചെയ്തവ മാത്രമേ നിങ്ങൾക്ക് എഡിറ്റ് ചെയ്യാൻ സാധിക്കുകയുള്ളൂ!');
+      }
+      const updated = prompt('നിങ്ങളുടെ പോസ്റ്റ് എഡിറ്റ് ചെയ്യുക:', post.text);
+      if (updated !== null) {
+        post.text = updated.trim();
+        post.time = 'Edited ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        setPosts(posts);
+        renderAll();
       }
     }
 
-    function acceptReq(fromPhone) {
-      let follows = getFollows();
-      const item = follows.find(f => f.from === fromPhone && f.to === activeUser.phone);
-      if (item) {
-        item.status = 'accepted';
-        setFollows(follows);
-        refreshUI();
+    function deleteMyPost(postId) {
+      const posts = getPosts();
+      const post = posts.find(p => p.id === postId);
+      if (!post || post.ownerPhone !== me.phone) {
+        return alert('നിങ്ങൾ പോസ്റ്റ് ചെയ്തവ മാത്രമേ ഡിലീറ്റ് ചെയ്യാൻ സാധിക്കുകയുള്ളൂ!');
+      }
+      if (confirm('ഈ പോസ്റ്റ് ഡിലീറ്റ് ചെയ്യണോ?')) {
+        setPosts(posts.filter(p => p.id !== postId));
+        renderAll();
       }
     }
 
-    function declineReq(fromPhone) {
-      setFollows(getFollows().filter(f => !(f.from === fromPhone && f.to === activeUser.phone)));
-      refreshUI();
+    function buildPostCardHTML(p, showCartBtn = false) {
+      const isOwner = (me && p.ownerPhone === me.phone);
+      let mediaHTML = '';
+      if (p.mediaData && p.mediaType === 'image') {
+        mediaHTML = `<img src="${p.mediaData}" class="post-media-preview" alt="Post Photo" />`;
+      } else if (p.mediaData && p.mediaType === 'video') {
+        mediaHTML = `<video src="${p.mediaData}" class="post-media-preview" controls></video>`;
+      }
+
+      return `
+        <div class="row-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong style="font-size:13px;color:var(--cyan);">${p.ownerName}</strong>
+            <span style="font-size:10px;color:var(--gold);background:var(--card2);padding:2px 6px;border-radius:5px;">${p.cat}</span>
+          </div>
+          ${p.text ? `<p style="font-size:13px;line-height:1.45;">${p.text}</p>` : ''}
+          ${mediaHTML}
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+            <span style="font-size:10px;color:var(--muted);">${p.time}</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              ${showCartBtn ? `<button class="btn btn-sm btn-gold" onclick="addToCart()">+ Add to Cart</button>` : ''}
+              ${isOwner ? `
+                <button class="btn btn-sm btn-outline" onclick="editMyPost(${p.id})">✏️ Edit</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteMyPost(${p.id})">🗑️ Delete</button>
+              ` : `<span style="font-size:10px;color:var(--muted);">🔒 Read Only</span>`}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
-    function openOtherProfile(targetPhone) {
+    // 7. FOLLOW, ACCEPT & PRIVATE PROFILE VIEW
+    function sendFollow(targetPhone) {
+      let follows = getFollows();
+      if (!follows.some(f => f.from === me.phone && f.to === targetPhone)) {
+        follows.push({ from: me.phone, to: targetPhone, status: 'pending' });
+        setFollows(follows);
+        renderAll();
+      }
+    }
+
+    function acceptFollow(fromPhone) {
+      let follows = getFollows();
+      const f = follows.find(x => x.from === fromPhone && x.to === me.phone);
+      if (f) { f.status = 'accepted'; setFollows(follows); renderAll(); }
+    }
+
+    function declineFollow(fromPhone) {
+      setFollows(getFollows().filter(x => !(x.from === fromPhone && x.to === me.phone)));
+      renderAll();
+    }
+
+    function viewProfile(targetPhone) {
       const target = getUsers().find(u => u.phone === targetPhone);
       if (!target) return;
       const follows = getFollows();
-      const rel = follows.find(f => f.from === activeUser.phone && f.to === targetPhone);
-      const allowed = (targetPhone === activeUser.phone) || (rel && rel.status === 'accepted');
+      const rel = follows.find(f => f.from === me.phone && f.to === targetPhone);
+      const unlocked = (targetPhone === me.phone) || (rel && rel.status === 'accepted');
 
-      const userPosts = getPosts().filter(p => p.ownerPhone === targetPhone);
+      const theirPosts = getPosts().filter(p => p.ownerPhone === targetPhone);
       const followers = follows.filter(f => f.to === targetPhone && f.status === 'accepted').length;
       const following = follows.filter(f => f.from === targetPhone && f.status === 'accepted').length;
 
-      const card = document.getElementById('otherProfileCard');
-      card.classList.remove('hidden');
+      const box = document.getElementById('inspectProfileCard');
+      box.classList.remove('hidden');
 
-      if (!allowed) {
-        card.innerHTML = `
+      if (!unlocked) {
+        box.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong style="color:var(--cyan);">${target.name}</strong>
-            <button class="btn btn-sm btn-outline" onclick="document.getElementById('otherProfileCard').classList.add('hidden')">Close</button>
+            <button class="btn btn-sm btn-outline" onclick="document.getElementById('inspectProfileCard').classList.add('hidden')">Close</button>
           </div>
-          <div class="privacy-lock">
+          <div class="lock-panel">
             <div style="font-size:22px;">🔒</div>
-            <div style="font-weight:800;margin-top:4px;">ഈ പ്രൊഫൈൽ ലോക്ക് ചെയ്തിരിക്കുകയാണ്</div>
+            <div style="font-weight:800;margin-top:4px;">പ്രൈവറ്റ് അക്കൗണ്ട്</div>
             <p style="font-size:12px;color:var(--muted);margin:6px 0 10px;">
-              ${target.name} നിങ്ങളുടെ Follow Request Accept ചെയ്താൽ മാത്രമേ Followers എണ്ണം, Posts എണ്ണം, പോസ്റ്റുകൾ, Message എന്നിവ കാണാൻ സാധിക്കുകയുള്ളൂ.
+              ${target.name} നിങ്ങളുടെ Follow Request Accept ചെയ്താൽ മാത്രമേ Followers എണ്ണം, Posts എണ്ണം, ഫോട്ടോ/വീഡിയോ പോസ്റ്റുകൾ, Message എന്നിവ കാണാൻ സാധിക്കുകയുള്ളൂ.
             </p>
             ${rel && rel.status === 'pending'
               ? `<button class="btn btn-sm btn-outline" disabled>Requested (Accept കാത്തിരിക്കുന്നു)</button>`
-              : `<button class="btn btn-sm" onclick="requestFollow('${targetPhone}');openOtherProfile('${targetPhone}')">+ Follow Request അയക്കുക</button>`
+              : `<button class="btn btn-sm" onclick="sendFollow('${targetPhone}');viewProfile('${targetPhone}')">+ Follow Request അയക്കുക</button>`
             }
           </div>
         `;
       } else {
-        card.innerHTML = `
+        box.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div>
               <strong style="color:var(--cyan);">${target.name} ✅</strong>
-              <div style="font-size:11px;color:#10b981;">Accepted Connection</div>
+              <div style="font-size:11px;color:#10b981;">Accepted Friend</div>
             </div>
             <div style="display:flex;gap:6px;">
-              <button class="btn btn-sm" onclick="startChatWith('${targetPhone}')">💬 Message</button>
-              <button class="btn btn-sm btn-outline" onclick="document.getElementById('otherProfileCard').classList.add('hidden')">Close</button>
+              <button class="btn btn-sm" onclick="openChat('${targetPhone}')">💬 Message</button>
+              <button class="btn btn-sm btn-outline" onclick="document.getElementById('inspectProfileCard').classList.add('hidden')">Close</button>
             </div>
           </div>
-          <div class="stats-grid">
-            <div><div class="stat-num">${userPosts.length}</div><div class="stat-lbl">Posts</div></div>
-            <div><div class="stat-num">${followers}</div><div class="stat-lbl">Followers</div></div>
-            <div><div class="stat-num">${following}</div><div class="stat-lbl">Following</div></div>
+          <div class="stats-row">
+            <div><div class="s-val">${theirPosts.length}</div><div class="s-lbl">Posts</div></div>
+            <div><div class="s-val">${followers}</div><div class="s-lbl">Followers</div></div>
+            <div><div class="s-val">${following}</div><div class="s-lbl">Following</div></div>
           </div>
-          <div style="font-size:12px;font-weight:700;color:var(--gold);margin-bottom:6px;">${target.name}-ന്റെ പോസ്റ്റുകൾ (${userPosts.length})</div>
-          ${userPosts.length === 0
+          ${theirPosts.length === 0
             ? `<p style="font-size:12px;color:var(--muted);">ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ചെയ്തിട്ടില്ല.</p>`
-            : userPosts.map(p => `
-              <div class="item-row">
-                <div style="font-size:10px;color:var(--cyan);">${p.cat} • ${p.time}</div>
-                <div style="font-size:13px;">${p.text}</div>
-              </div>
-            `).join('')
+            : theirPosts.map(p => buildPostCardHTML(p)).join('')
           }
         `;
       }
     }
 
-    function startChatWith(phone) {
-      switchMainView('Chat', document.querySelectorAll('.nav-btn')[3]);
-      document.getElementById('chatUserSelect').value = phone;
-      loadChatHistory();
+    // 8. PRIVATE MESSAGES
+    function openChat(phone) {
+      switchPage('Messages', document.querySelectorAll('.tab-btn')[2]);
+      document.getElementById('msgRecipient').value = phone;
+      renderMessages();
     }
 
-    function sendPrivateMsg() {
-      const to = document.getElementById('chatUserSelect').value;
-      const text = document.getElementById('chatMsgInput').value.trim();
+    function sendMsg() {
+      const to = document.getElementById('msgRecipient').value;
+      const text = document.getElementById('msgTextInput').value.trim();
       if (!to) return alert('ചാറ്റ് ചെയ്യാൻ ഒരു സുഹൃത്തിനെ തിരഞ്ഞെടുക്കുക!');
       if (!text) return;
       const chats = getChats();
       chats.push({
-        from: activeUser.phone,
-        to,
-        text,
+        from: me.phone, to, text,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
       setChats(chats);
-      document.getElementById('chatMsgInput').value = '';
-      loadChatHistory();
+      document.getElementById('msgTextInput').value = '';
+      renderMessages();
     }
 
-    function loadChatHistory() {
-      const to = document.getElementById('chatUserSelect').value;
-      const box = document.getElementById('chatMessagesArea');
+    function renderMessages() {
+      const to = document.getElementById('msgRecipient').value;
+      const box = document.getElementById('msgHistoryBox');
       if (!to) {
         box.innerHTML = `<div style="font-size:12px;color:var(--muted);text-align:center;margin-top:75px;">മുകളിൽ നിന്ന് Accept ചെയ്ത അക്കൗണ്ട് തിരഞ്ഞെടുക്കുക.</div>`;
         return;
       }
-      const msgs = getChats().filter(c =>
-        (c.from === activeUser.phone && c.to === to) || (c.from === to && c.to === activeUser.phone)
-      );
-      box.innerHTML = msgs.length === 0
+      const list = getChats().filter(c => (c.from === me.phone && c.to === to) || (c.from === to && c.to === me.phone));
+      box.innerHTML = list.length === 0
         ? `<div style="font-size:12px;color:var(--muted);text-align:center;margin-top:75px;">മെസ്സേജുകൾ ഒന്നും ഇല്ല. സംസാരിച്ചു തുടങ്ങൂ!</div>`
-        : msgs.map(m => `
-          <div style="margin-bottom:7px;text-align:${m.from === activeUser.phone ? 'right' : 'left'};">
-            <span style="display:inline-block;background:${m.from === activeUser.phone ? '#0284c7' : '#1e293b'};padding:6px 10px;border-radius:10px;font-size:12px;">
+        : list.map(m => `
+          <div style="margin-bottom:7px;text-align:${m.from === me.phone ? 'right' : 'left'};">
+            <span style="display:inline-block;background:${m.from === me.phone ? '#0284c7' : '#1e293b'};padding:6px 10px;border-radius:10px;font-size:12px;">
               ${m.text} <sub style="font-size:9px;opacity:0.7;">${m.time}</sub>
             </span>
           </div>
@@ -975,117 +1531,128 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    function refreshUI() {
-      if (!activeUser) return;
-      document.getElementById('authView').classList.add('hidden');
-      document.getElementById('mainView').classList.remove('hidden');
-      document.getElementById('navBar').classList.remove('hidden');
+    // 9. RENDER ALL SECTIONS
+    function renderAll() {
+      if (!me) return;
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('appBody').classList.remove('hidden');
+      document.getElementById('bottomBar').classList.remove('hidden');
+
+      if (BOSS_NUMBERS.includes(me.phone)) {
+        document.getElementById('bossEyeEditor').classList.remove('hidden');
+      } else {
+        document.getElementById('bossEyeEditor').classList.add('hidden');
+      }
 
       const posts = getPosts();
       const users = getUsers();
       const follows = getFollows();
 
-      // STRICTLY CURRENT USER'S OWN POSTS ONLY
-      const myPosts = posts.filter(p => p.ownerPhone === activeUser.phone);
-      const myFollowers = follows.filter(f => f.to === activeUser.phone && f.status === 'accepted');
-      const myFollowing = follows.filter(f => f.from === activeUser.phone && f.status === 'accepted');
+      const avatarBox = document.getElementById('myAvatarBox');
+      if (me.avatar) {
+        avatarBox.innerHTML = `<img src="${me.avatar}" style="width:100%;height:100%;object-fit:cover;" />`;
+      } else {
+        avatarBox.innerText = me.name.charAt(0).toUpperCase();
+      }
 
-      document.getElementById('profName').innerText = activeUser.name;
-      document.getElementById('profPhone').innerText = '+91 ' + activeUser.phone;
-      document.getElementById('profPostCount').innerText = myPosts.length;
-      document.getElementById('profFollowerCount').innerText = myFollowers.length;
-      document.getElementById('profFollowingCount').innerText = myFollowing.length;
+      const myPosts = posts.filter(p => p.ownerPhone === me.phone);
+      const myFollowers = follows.filter(f => f.to === me.phone && f.status === 'accepted');
+      const myFollowing = follows.filter(f => f.from === me.phone && f.status === 'accepted');
 
-      document.getElementById('trialBanner').innerText = EXEMPT_BOSS.includes(activeUser.phone)
-        ? '👑 Boss Account (Muhammed Adhil): സൗജന്യ ആജീവനാന്ത ആക്‌സസ്'
+      document.getElementById('myProfName').innerText = me.name;
+      document.getElementById('myProfPhone').innerText = '+91 ' + me.phone;
+      document.getElementById('statMyPosts').innerText = myPosts.length;
+      document.getElementById('statMyFollowers').innerText = myFollowers.length;
+      document.getElementById('statMyFollowing').innerText = myFollowing.length;
+
+      document.getElementById('myPlanNote').innerText = BOSS_NUMBERS.includes(me.phone)
+        ? '👑 Boss Account (Muhammed Adhil): സൗജന്യ ആജീവനാന്ത ആക്‌സസ് & Komban Eye Editor'
         : '✅ 3 മാസത്തെ സൗജന്യ ട്രയൽ ആക്റ്റീവ് ആണ് (ശേഷം ₹1/മാസം)';
 
-      document.getElementById('myPostsContainer').innerHTML = myPosts.length === 0
+      document.getElementById('myProfilePostsList').innerHTML = myPosts.length === 0
         ? `<p style="font-size:12px;color:var(--muted);">നിങ്ങൾ ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ചെയ്തിട്ടില്ല (0 Posts).</p>`
-        : myPosts.map(p => `
-          <div class="item-row">
-            <div style="font-size:10px;color:var(--cyan);">${p.cat} • ${p.time}</div>
-            <div style="font-size:13px;">${p.text}</div>
-          </div>
-        `).join('');
+        : myPosts.map(p => buildPostCardHTML(p)).join('');
 
-      // Feed shows own posts + accepted users' posts
-      const allowedOwners = [activeUser.phone, ...myFollowing.map(f => f.to)];
-      const feedPosts = posts.filter(p => allowedOwners.includes(p.ownerPhone));
-      document.getElementById('feedContainer').innerHTML = feedPosts.length === 0
-        ? `<div class="card" style="font-size:12px;color:var(--muted);">ഫീഡിൽ പോസ്റ്റുകൾ കാണാൻ പുതിയ പോസ്റ്റ് ഇടുകയോ മറ്റുള്ളവരെ Follow ചെയ്ത് Accept നേടുകയോ ചെയ്യുക.</div>`
-        : feedPosts.map(p => `
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-              <strong style="font-size:13px;color:var(--cyan);">${p.ownerName}</strong>
-              <span style="font-size:10px;color:var(--gold);">${p.cat}</span>
-            </div>
-            <p style="font-size:13px;">${p.text}</p>
-            <div style="font-size:10px;color:var(--muted);margin-top:5px;">${p.time}</div>
-          </div>
-        `).join('');
+      const visibleOwners = [me.phone, ...myFollowing.map(f => f.to)];
+      const visiblePosts = posts.filter(p => visibleOwners.includes(p.ownerPhone));
 
-      // Incoming follow requests
-      const reqs = follows.filter(f => f.to === activeUser.phone && f.status === 'pending');
-      document.getElementById('reqBadge').innerText = reqs.length;
-      document.getElementById('requestsBox').innerHTML = reqs.length === 0
+      document.getElementById('homePostsList').innerHTML = visiblePosts.length === 0
+        ? `<div class="card" style="font-size:12px;color:var(--muted);">ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ഇല്ല. മുകളിൽ പുതിയ ഫോട്ടോയോ പോസ്റ്റോ ഇടൂ!</div>`
+        : visiblePosts.map(p => buildPostCardHTML(p)).join('');
+
+      const renderCatFilter = (catName, targetId, isShop = false) => {
+        const filtered = visiblePosts.filter(p => p.cat === catName);
+        document.getElementById(targetId).innerHTML = filtered.length === 0
+          ? `<div style="font-size:12px;color:var(--muted);">ഈ വിഭാഗത്തിൽ നിലവിൽ പോസ്റ്റുകൾ ഒന്നും ഇല്ല. Home Feed-ൽ പോയി ഫോട്ടോ സഹിതം പുതിയ പോസ്റ്റ് ഇടാം.</div>`
+          : filtered.map(p => buildPostCardHTML(p, isShop)).join('');
+      };
+      renderCatFilter('Shopping', 'shoppingList', true);
+      renderCatFilter('Vehicles', 'vehiclesList', false);
+      renderCatFilter('Reels', 'reelsList', false);
+      renderCatFilter('Jobs', 'jobsList', false);
+
+      const reqs = follows.filter(f => f.to === me.phone && f.status === 'pending');
+      document.getElementById('reqCounter').innerText = reqs.length;
+      document.getElementById('incomingReqBox').innerHTML = reqs.length === 0
         ? `<p style="font-size:12px;color:var(--muted);">പുതിയ Follow Request-കൾ ഒന്നും ഇല്ല.</p>`
         : reqs.map(r => {
-          const u = users.find(x => x.phone === r.from) || { name: r.from };
+          const sender = users.find(u => u.phone === r.from) || { name: r.from };
           return `
-            <div class="item-row" style="display:flex;justify-content:space-between;align-items:center;">
-              <strong style="font-size:13px;">${u.name}</strong>
+            <div class="row-card" style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:13px;">${sender.name}</strong>
               <div style="display:flex;gap:6px;">
-                <button class="btn btn-sm btn-success" onclick="acceptReq('${r.from}')">Accept</button>
-                <button class="btn btn-sm btn-danger" onclick="declineReq('${r.from}')">Decline</button>
+                <button class="btn btn-sm btn-success" onclick="acceptFollow('${r.from}')">Accept</button>
+                <button class="btn btn-sm btn-danger" onclick="declineFollow('${r.from}')">Decline</button>
               </div>
             </div>
           `;
         }).join('');
 
-      // Other users list
-      const others = users.filter(u => u.phone !== activeUser.phone);
-      document.getElementById('usersDirectory').innerHTML = others.map(u => {
-        const rel = follows.find(f => f.from === activeUser.phone && f.to === u.phone);
-        let btn = `<button class="btn btn-sm" onclick="requestFollow('${u.phone}')">+ Follow</button>`;
-        if (rel && rel.status === 'pending') btn = `<button class="btn btn-sm btn-outline" disabled>Requested</button>`;
-        if (rel && rel.status === 'accepted') btn = `<button class="btn btn-sm btn-success" onclick="startChatWith('${u.phone}')">Message</button>`;
-        return `
-          <div class="item-row" style="display:flex;justify-content:space-between;align-items:center;">
-            <div>
-              <div style="font-size:13px;font-weight:700;">${u.name}</div>
-              <div style="font-size:11px;color:var(--muted);">${rel && rel.status === 'accepted' ? 'Connected ✅' : 'Private Account 🔒'}</div>
+      const others = users.filter(u => u.phone !== me.phone);
+      document.getElementById('usersListContainer').innerHTML = others.length === 0
+        ? `<p style="font-size:12px;color:var(--muted);">മറ്റ് യൂസർമാർ ലോഗിൻ ചെയ്യുമ്പോൾ അവരുടെ Online സ്റ്റാറ്റസ് ഇവിടെ കാണാം.</p>`
+        : others.map(u => {
+          const rel = follows.find(f => f.from === me.phone && f.to === u.phone);
+          let actBtn = `<button class="btn btn-sm" onclick="sendFollow('${u.phone}')">+ Follow</button>`;
+          if (rel && rel.status === 'pending') actBtn = `<button class="btn btn-sm btn-outline" disabled>Requested</button>`;
+          if (rel && rel.status === 'accepted') actBtn = `<button class="btn btn-sm btn-success" onclick="openChat('${u.phone}')">Message</button>`;
+          return `
+            <div class="row-card" style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:13px;font-weight:700;">
+                  <span class="online-dot" style="background:${u.online ? '#10b981' : '#64748b'};"></span>${u.name}
+                </div>
+                <div style="font-size:11px;color:var(--muted);">${u.online ? 'Online Now' : 'Offline'} • ${rel && rel.status === 'accepted' ? 'Connected ✅' : 'Private 🔒'}</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm btn-outline" onclick="viewProfile('${u.phone}')">Profile</button>
+                ${actBtn}
+              </div>
             </div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-sm btn-outline" onclick="openOtherProfile('${u.phone}')">Profile</button>
-              ${btn}
-            </div>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
 
-      // Chat dropdown
-      const chatFriends = users.filter(u =>
-        u.phone !== activeUser.phone &&
-        follows.some(f => ((f.from === activeUser.phone && f.to === u.phone) || (f.from === u.phone && f.to === activeUser.phone)) && f.status === 'accepted')
+      const friends = users.filter(u =>
+        u.phone !== me.phone &&
+        follows.some(f => ((f.from === me.phone && f.to === u.phone) || (f.from === u.phone && f.to === me.phone)) && f.status === 'accepted')
       );
-      const sel = document.getElementById('chatUserSelect');
-      const cur = sel.value;
-      sel.innerHTML = `<option value="">-- ചാറ്റ് ചെയ്യാൻ തിരഞ്ഞെടുക്കുക (${chatFriends.length}) --</option>` +
-        chatFriends.map(c => `<option value="${c.phone}">${c.name}</option>`).join('');
-      if (cur) sel.value = cur;
-      loadChatHistory();
+      const sel = document.getElementById('msgRecipient');
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">-- ചാറ്റ് ചെയ്യാൻ തിരഞ്ഞെടുക്കുക (${friends.length}) --</option>` +
+        friends.map(f => `<option value="${f.phone}">${f.name}</option>`).join('');
+      if (prev) sel.value = prev;
+      renderMessages();
     }
 
-    function switchMainView(name, btn) {
-      ['Hub', 'Feed', 'Follow', 'Chat', 'Profile'].forEach(v => document.getElementById('view' + v).classList.add('hidden'));
-      document.getElementById('view' + name).classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    function switchPage(page, btn) {
+      ['Home', 'Follow', 'Messages', 'Profile'].forEach(p => document.getElementById('page' + p).classList.add('hidden'));
+      document.getElementById('page' + page).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      refreshUI();
+      renderAll();
     }
 
-    if (activeUser) refreshUI();
+    if (me) renderAll();
   </script>
 </body>
 </html>
