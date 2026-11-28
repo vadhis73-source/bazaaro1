@@ -6,6 +6,11 @@
   <title>BAZAARO — India's Number 1 Super App</title>
   <!-- PINNED ORIGINAL BAZAARO APP ICON (FAVICON) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230b1936'/%3E%3Cpath d='M32 22 H68 C82 22 88 30 88 40 C88 48 82 54 74 56 C85 58 92 66 92 77 C92 90 82 98 66 98 H32 V76 H64 C71 76 75 72 75 67 C75 62 71 58 64 58 H46 V43 H63 C69 43 72 40 72 36 C72 32 69 29 63 29 H46 V52 L32 62 Z' fill='%230ea5e9'/%3E%3Cpath d='M22 76 L54 48 L67 60 L93 36 L83 28 L106 24 L102 47 L95 40 L67 69 L54 57 L28 81 Z' fill='%23f59e0b'/%3E%3C/svg%3E" />
+
+  <!-- FIREBASE REALTIME DATABASE SDK (bazaaro-c507b) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
   <style>
     :root {
       --bg: #050811;
@@ -247,7 +252,6 @@
       position: relative;
       overflow: hidden;
     }
-    /* 7 Roof Lights Chasing Left-to-Right & Glowing Warm Orange-White just like Video */
     .bus-roof-lights {
       display: flex;
       justify-content: center;
@@ -271,21 +275,14 @@
     .roof-bulb:nth-child(7) { animation-delay: 1.2s; }
 
     @keyframes roofChaseVideo {
-      0%, 20% {
-        background: #1a0305;
-        box-shadow: none;
-      }
+      0%, 20% { background: #1a0305; box-shadow: none; }
       45%, 85% {
         background: radial-gradient(circle, #ffffff 20%, #ffaa00 65%, #ff2200 100%);
         box-shadow: 0 0 8px #ffaa00, 0 0 14px #ff2200;
       }
-      100% {
-        background: #1a0305;
-        box-shadow: none;
-      }
+      100% { background: #1a0305; box-shadow: none; }
     }
 
-    /* Full Twin Komban Bus Eyes SVG Container */
     .komban-full-eyes-box {
       width: 100%;
       max-width: 350px;
@@ -294,8 +291,6 @@
       display: block;
       filter: drop-shadow(0 0 12px var(--eye-outer));
     }
-
-    /* Exact Blink Timing from Video (at ~65% of 7.2s cycle) */
     .video-eyelid-blink-group {
       transform-origin: center 42px;
       animation: exactVideoBlink 7.2s ease-in-out infinite;
@@ -304,8 +299,6 @@
       0%, 62%, 70%, 100% { transform: scaleY(1); }
       66%                { transform: scaleY(0.05); }
     }
-
-    /* Exact Pupil Look Sequence from Video: Look Left -> Sweep Right -> Blink -> Sweep Left */
     .video-iris-track {
       animation: var(--eye-anim);
     }
@@ -420,7 +413,7 @@
       align-items: center;
     }
 
-    /* CATEGORY TILES (ALL 10 CATEGORIES) */
+    /* CATEGORY TILES */
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -641,7 +634,7 @@
         </div>
         <div>
           <div class="brand-name">BAZAARO</div>
-          <div class="boss-badge">MY BOSS: MUHAMMED ADHIL • 100% SECURED</div>
+          <div class="boss-badge">MY BOSS: MUHAMMED ADHIL • <span id="cloudStatusDot" style="color:#34d399;">● LIVE CLOUD</span></div>
         </div>
       </div>
       <div class="clock-3d-panel">
@@ -688,7 +681,6 @@
 
     <!-- 100% EXACT VIDEO KOMBAN BUS WINDSHIELD LED EYES -->
     <div class="komban-video-windshield">
-      <!-- 7 Bus Roof Lights Chasing Just Like in Video -->
       <div class="bus-roof-lights">
         <span class="roof-bulb"></span>
         <span class="roof-bulb"></span>
@@ -699,10 +691,8 @@
         <span class="roof-bulb"></span>
       </div>
 
-      <!-- Exact Komban Bus Windshield Eyes SVG (Sharp Winged Brow + V-Inner Slant + Curved White Glint) -->
       <svg class="komban-full-eyes-box" viewBox="0 0 380 78" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <!-- Exact Sharp Winged Eye Opening Shape from Video -->
           <clipPath id="exactKombanClipL">
             <path d="M 32,20 Q 108,22 178,44 Q 152,66 94,65 Q 52,62 32,20 Z" />
           </clipPath>
@@ -717,25 +707,20 @@
         </defs>
 
         <g class="video-eyelid-blink-group">
-          <!-- LEFT EYE (EXACT KOMBAN BUS SHAPE) -->
-          <!-- Outer Winged Red LED Eyebrow -->
+          <!-- LEFT EYE -->
           <path d="M 10,12 Q 106,14 184,41 L 178,47 Q 106,24 22,22 Z" fill="var(--eye-outer)" />
-          <!-- Lower Outer Red Eyeliner Wing -->
           <path d="M 24,25 Q 48,64 96,67 L 94,63 Q 54,59 32,22 Z" fill="var(--eye-outer)" />
-          <!-- White Eye Sclera -->
           <path d="M 32,20 Q 108,22 178,44 Q 152,66 94,65 Q 52,62 32,20 Z" fill="var(--eye-sclera)" stroke="var(--eye-outer)" stroke-width="2.5" />
-          <!-- Moving Red & Black Pupil with Exact Curved Top-Left Glint -->
           <g clip-path="url(#exactKombanClipL)">
             <g class="video-iris-track">
               <circle cx="114" cy="43" r="24" fill="url(#videoRedIris)" />
               <circle cx="114" cy="43" r="11" fill="var(--eye-pupil)" />
-              <!-- Signature Curved White LED Reflection Arc from Video -->
               <path d="M 97,36 Q 103,26 114,26 Q 106,31 101,39 Z" fill="#ffffff" opacity="0.96" />
               <text id="eyeSvgTextL" x="114" y="46" text-anchor="middle" fill="#ffffff" font-size="6.5" font-weight="900"></text>
             </g>
           </g>
 
-          <!-- RIGHT EYE (EXACT KOMBAN BUS SHAPE - MIRRORED) -->
+          <!-- RIGHT EYE -->
           <path d="M 370,12 Q 274,14 196,41 L 202,47 Q 274,24 358,22 Z" fill="var(--eye-outer)" />
           <path d="M 356,25 Q 332,64 284,67 L 286,63 Q 326,59 348,22 Z" fill="var(--eye-outer)" />
           <path d="M 348,20 Q 272,22 202,44 Q 228,66 286,65 Q 328,62 348,20 Z" fill="var(--eye-sclera)" stroke="var(--eye-outer)" stroke-width="2.5" />
@@ -751,10 +736,10 @@
       </svg>
     </div>
 
-    <!-- BOSS ONLY EYE EDITOR -->
+    <!-- BOSS ONLY EYE EDITOR (SYNCED TO FIREBASE FOR ALL USERS) -->
     <div id="bossEyeEditor" class="boss-eye-editor hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:9.5px;font-weight:900;color:var(--gold);">👑 BOSS KOMBAN EYE EDITOR:</span>
+        <span style="font-size:9.5px;font-weight:900;color:var(--gold);">👑 BOSS KOMBAN EYE EDITOR (LIVE SYNC):</span>
         <button class="mini-btn" onclick="resetEyeDefaults()">Reset Video Original</button>
       </div>
       <div class="editor-row">
@@ -805,7 +790,7 @@
     <!-- 1. HOME / SUPER HUB -->
     <div id="pageHome">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span style="font-size:11px;color:#34d399;font-weight:800;">🛡️ 3-Month Free Trial • 100% Secured</span>
+        <span style="font-size:11px;color:#34d399;font-weight:800;">🛡️ 3-Month Free Trial • Firebase Real-Time</span>
         <select id="langPicker" style="width:auto;margin:0;padding:4px 8px;font-size:11px;" onchange="alert('Language changed to: ' + this.options[this.selectedIndex].text)">
           <option value="ml">മലയാളം</option>
           <option value="en">English</option>
@@ -836,7 +821,6 @@
           <div class="sec-head">✍️ പുതിയ ഫോട്ടോ / വീഡിയോ / പോസ്റ്റ് ഇടുക</div>
           <textarea id="newPostText" rows="2" placeholder="നിങ്ങളുടെ പോസ്റ്റ്, പരസ്യം അല്ലെങ്കിൽ വിശേഷങ്ങൾ എഴുതുക..."></textarea>
 
-          <!-- PHOTO & VIDEO FILE UPLOADER -->
           <div class="media-upload-bar">
             <label class="upload-label-btn">
               📷 Photo / 🎬 Video ചേർക്കുക
@@ -855,7 +839,7 @@
             <option value="Reels">Reels & AI Videos</option>
             <option value="Jobs">Jobs & Services</option>
           </select>
-          <button class="btn" style="width:100%;" onclick="addPost()">പ്രസിദ്ധീകരിക്കുക (Publish Post)</button>
+          <button class="btn" style="width:100%;" onclick="addPost()">പ്രസിദ്ധീകരിക്കുക (Publish Live)</button>
         </div>
 
         <div class="sec-head" style="color:var(--gold);">📰 ലൈവ് ഫോട്ടോ & വീഡിയോ പോസ്റ്റുകൾ (ഉടമയ്ക്ക് മാത്രം Edit/Delete)</div>
@@ -868,14 +852,12 @@
           <span>🛍️ Shopping & Local Stores</span>
           <span style="font-size:11px;background:var(--gold);color:#000;padding:2px 8px;border-radius:99px;">🛒 Cart: <b id="cartCount">0</b></span>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">യൂസർമാർ ഫോട്ടോ സഹിതം പോസ്റ്റ് ചെയ്ത ഷോപ്പിംഗ് വിവരങ്ങൾ:</p>
         <div id="shoppingList"></div>
       </div>
 
       <!-- VEHICLES & HEAVY TRUCKS CATEGORY -->
       <div id="catVehicles" class="cat-panel hidden card">
         <div class="sec-head">🚛 Vehicles & Heavy Trucks</div>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">വാഹനങ്ങളുടെ ഫോട്ടോയും വിവരങ്ങളും Home Feed വഴി Vehicles വിഭാഗത്തിൽ പോസ്റ്റ് ചെയ്യാം:</p>
         <div id="vehiclesList"></div>
       </div>
 
@@ -966,7 +948,7 @@
       </div>
 
       <div class="card">
-        <div class="sec-head" style="color:var(--gold);">🟢 Online & Registered Users</div>
+        <div class="sec-head" style="color:var(--gold);">🟢 Online & Registered Users (Live)</div>
         <div id="usersListContainer"></div>
       </div>
 
@@ -1028,7 +1010,37 @@
   </div>
 
   <script>
-    // 1. LIVE CLOCK & AUTO MILESTONE CELEBRATION (WEEKS / MONTHS / YEARS)
+    // ==========================================
+    // 1. INITIALIZE FIREBASE REALTIME DATABASE
+    // ==========================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyABhzXnQARS24gboWfm8S7QGVcg7_J3mJM",
+      authDomain: "bazaaro-c507b.firebaseapp.com",
+      databaseURL: "https://bazaaro-c507b-default-rtdb.firebaseio.com",
+      projectId: "bazaaro-c507b",
+      storageBucket: "bazaaro-c507b.firebasestorage.app",
+      messagingSenderId: "1092900412084",
+      appId: "1:1092900412084:web:094ea28d524aac5be5d5e1",
+      measurementId: "G-G60MHJ1DPY"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const rtdb = firebase.database();
+
+    // Monitor Firebase Live Connection Status
+    rtdb.ref('.info/connected').on('value', (snap) => {
+      const dot = document.getElementById('cloudStatusDot');
+      if (snap.val() === true) {
+        dot.innerText = '● LIVE CLOUD';
+        dot.style.color = '#34d399';
+      } else {
+        dot.innerText = '● SYNCING...';
+        dot.style.color = '#fbbf24';
+      }
+    });
+
+    // ==========================================
+    // 2. LIVE CLOCK & AUTO MILESTONE CELEBRATION
+    // ==========================================
     const BAZAARO_LAUNCH_DATE = new Date('2026-11-28T00:00:00');
 
     function updateClockAndMilestone() {
@@ -1057,23 +1069,24 @@
     setInterval(updateClockAndMilestone, 1000);
     updateClockAndMilestone();
 
-    // 2. BOSS EYE CUSTOMIZER (SAVED IN LOCALSTORAGE)
-    function loadSavedEyeConfig() {
-      const cfg = JSON.parse(localStorage.getItem('bz_exact_video_eye_cfg') || 'null');
+    // ==========================================
+    // 3. BOSS EYE CUSTOMIZER (REAL-TIME CLOUD SYNC)
+    // ==========================================
+    rtdb.ref('bazaaro/eyeConfig').on('value', (snap) => {
+      const cfg = snap.val();
       if (cfg) {
-        document.documentElement.style.setProperty('--eye-outer', cfg.outer);
-        document.documentElement.style.setProperty('--eye-sclera', cfg.sclera);
-        document.documentElement.style.setProperty('--eye-pupil', cfg.pupil);
-        document.documentElement.style.setProperty('--eye-anim', cfg.anim);
-        document.getElementById('pickOuter').value = cfg.outer;
-        document.getElementById('pickSclera').value = cfg.sclera;
-        document.getElementById('pickPupil').value = cfg.pupil;
+        document.documentElement.style.setProperty('--eye-outer', cfg.outer || '#ff0818');
+        document.documentElement.style.setProperty('--eye-sclera', cfg.sclera || '#ffffff');
+        document.documentElement.style.setProperty('--eye-pupil', cfg.pupil || '#050505');
+        document.documentElement.style.setProperty('--eye-anim', cfg.anim || 'exactVideoEyeSequence 7.2s ease-in-out infinite');
+        document.getElementById('pickOuter').value = cfg.outer || '#ff0818';
+        document.getElementById('pickSclera').value = cfg.sclera || '#ffffff';
+        document.getElementById('pickPupil').value = cfg.pupil || '#050505';
         document.getElementById('eyeTextInput').value = cfg.label || '';
         document.getElementById('eyeSvgTextL').textContent = cfg.label || '';
         document.getElementById('eyeSvgTextR').textContent = cfg.label || '';
       }
-    }
-    loadSavedEyeConfig();
+    });
 
     function applyEyeCustom() {
       const outer = document.getElementById('pickOuter').value;
@@ -1082,13 +1095,7 @@
       const label = document.getElementById('eyeTextInput').value.trim().toUpperCase();
       const anim = getComputedStyle(document.documentElement).getPropertyValue('--eye-anim') || 'exactVideoEyeSequence 7.2s ease-in-out infinite';
 
-      document.documentElement.style.setProperty('--eye-outer', outer);
-      document.documentElement.style.setProperty('--eye-sclera', sclera);
-      document.documentElement.style.setProperty('--eye-pupil', pupil);
-      document.getElementById('eyeSvgTextL').textContent = label;
-      document.getElementById('eyeSvgTextR').textContent = label;
-
-      localStorage.setItem('bz_exact_video_eye_cfg', JSON.stringify({ outer, sclera, pupil, label, anim }));
+      rtdb.ref('bazaaro/eyeConfig').set({ outer, sclera, pupil, label, anim });
     }
 
     function setKombanMotion(mode) {
@@ -1099,20 +1106,18 @@
     }
 
     function resetEyeDefaults() {
-      localStorage.removeItem('bz_exact_video_eye_cfg');
-      document.documentElement.style.setProperty('--eye-outer', '#ff0818');
-      document.documentElement.style.setProperty('--eye-sclera', '#ffffff');
-      document.documentElement.style.setProperty('--eye-pupil', '#050505');
-      document.documentElement.style.setProperty('--eye-anim', 'exactVideoEyeSequence 7.2s ease-in-out infinite');
-      document.getElementById('pickOuter').value = '#ff0818';
-      document.getElementById('pickSclera').value = '#ffffff';
-      document.getElementById('pickPupil').value = '#050505';
-      document.getElementById('eyeTextInput').value = '';
-      document.getElementById('eyeSvgTextL').textContent = '';
-      document.getElementById('eyeSvgTextR').textContent = '';
+      rtdb.ref('bazaaro/eyeConfig').set({
+        outer: '#ff0818',
+        sclera: '#ffffff',
+        pupil: '#050505',
+        label: '',
+        anim: 'exactVideoEyeSequence 7.2s ease-in-out infinite'
+      });
     }
 
-    // 3. PHOTO & VIDEO UPLOAD HANDLER
+    // ==========================================
+    // 4. PHOTO & VIDEO UPLOAD HANDLER
+    // ==========================================
     let pendingMediaData = null;
     let pendingMediaType = null;
 
@@ -1128,13 +1133,13 @@
           const img = new Image();
           img.onload = function() {
             const canvas = document.createElement('canvas');
-            const maxW = 720;
+            const maxW = 680;
             const scale = Math.min(1, maxW / img.width);
             canvas.width = img.width * scale;
             canvas.height = img.height * scale;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            pendingMediaData = canvas.toDataURL('image/jpeg', 0.78);
+            pendingMediaData = canvas.toDataURL('image/jpeg', 0.72);
             pendingMediaType = 'image';
             const wrap = document.getElementById('liveMediaPreviewWrap');
             wrap.classList.remove('hidden');
@@ -1144,8 +1149,8 @@
         };
         reader.readAsDataURL(file);
       } else if (file.type.startsWith('video/')) {
-        if (file.size > 4 * 1024 * 1024) {
-          alert('വീഡിയോ 4MB-യിൽ താഴെയുള്ള ഷോർട്ട് ക്ലിപ്പ് തിരഞ്ഞെടുക്കുക.');
+        if (file.size > 3.5 * 1024 * 1024) {
+          alert('വീഡിയോ 3.5MB-യിൽ താഴെയുള്ള ഷോർട്ട് ക്ലിപ്പ് തിരഞ്ഞെടുക്കുക.');
           clearSelectedMedia();
           return;
         }
@@ -1179,14 +1184,12 @@
         const img = new Image();
         img.onload = function() {
           const canvas = document.createElement('canvas');
-          canvas.width = 160;
-          canvas.height = 160;
+          canvas.width = 140;
+          canvas.height = 140;
           const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, 160, 160);
-          const avatarUrl = canvas.toDataURL('image/jpeg', 0.8);
-          let users = getUsers();
-          let u = users.find(x => x.phone === me.phone);
-          if (u) { u.avatar = avatarUrl; setUsers(users); }
+          ctx.drawImage(img, 0, 0, 140, 140);
+          const avatarUrl = canvas.toDataURL('image/jpeg', 0.75);
+          rtdb.ref('bazaaro/users/' + me.phone).update({ avatar: avatarUrl });
           me.avatar = avatarUrl;
           localStorage.setItem('bz3_me', JSON.stringify(me));
           renderAll();
@@ -1196,7 +1199,9 @@
       reader.readAsDataURL(file);
     }
 
-    // 4. FOOD RECIPES & KIDS MULTI-LANGUAGE AUDIO BOARD
+    // ==========================================
+    // 5. FOOD RECIPES & KIDS MULTI-LANGUAGE AUDIO
+    // ==========================================
     const KERALA_RECIPES = [
       { name: '1. Malabar Chicken Biryani (ചിക്കൻ ബിരിയാണി)', info: 'കൈമ അരി, മസാലയിൽ വേവിച്ച ചിക്കൻ, നെയ്യ്, വറുത്ത ഉള്ളി എന്നിവ ചേർത്ത തനത് മലബാർ ബിരിയാണി.' },
       { name: '2. Arabian Kuzhi Mandi (കുഴി മന്തി)', info: 'ബസ്മതി റൈസും സ്മോക്കി ചിക്കനും മയോണൈസും തക്കാളി ചട്ണിയും ചേർന്ന സ്പെഷ്യൽ മന്തി.' },
@@ -1252,7 +1257,9 @@
       if (el) el.classList.add('active-cat');
     }
 
-    // 5. STORAGE (STRICT PER-USER POSTS & OWNER-ONLY EDIT)
+    // ==========================================
+    // 6. REAL-TIME FIREBASE DATA LISTENERS
+    // ==========================================
     const BOSS_NUMBERS = ['9778197726', '7012253516'];
     let shoppingCartCount = 0;
 
@@ -1262,61 +1269,83 @@
       alert('ഉൽപ്പന്നം Shopping Cart-ലേക്ക് ചേർത്തു!');
     }
 
-    function initAppStorage() {
-      if (!localStorage.getItem('bz3_users')) {
-        localStorage.setItem('bz3_users', JSON.stringify([
-          { phone: '9778197726', name: 'MUHAMMED ADHIL (Boss)', online: true }
-        ]));
+    let cloudUsersMap = {};
+    let cloudPostsMap = {};
+    let cloudFollowsMap = {};
+    let cloudChatsMap = {};
+
+    // Seed Boss default posts into Firebase only once if DB is empty
+    rtdb.ref('bazaaro/initialized').once('value', (snap) => {
+      if (!snap.exists()) {
+        rtdb.ref('bazaaro/users/9778197726').set({
+          phone: '9778197726',
+          name: 'MUHAMMED ADHIL (Boss)',
+          online: true
+        });
+        const initialBossPosts = {
+          1: { id: 1, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'General', text: 'BAZAARO സൂപ്പർ ആപ്പിലേക്ക് സ്വാഗതം! ആദ്യ 3 മാസം സൗജന്യം.', time: 'Today' },
+          2: { id: 2, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Reels', text: 'Aether AI Creative വഴി വെബ്‌സൈറ്റ്, ആപ്പ്, AI വീഡിയോ, പോസ്റ്റർ, മ്യൂസിക് എന്നിവ ചെയ്തു നൽകുന്നു.', time: 'Today' },
+          3: { id: 3, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Vehicles', text: 'BAZAARO Vehicles വിഭാഗത്തിൽ നിങ്ങളുടെ വാഹനങ്ങളുടെ വിവരങ്ങളും ഫോട്ടോകളും പോസ്റ്റ് ചെയ്യാം.', time: 'Today' },
+          4: { id: 4, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Shopping', text: 'ലോക്കൽ കടകളുടെയും ഉൽപ്പന്നങ്ങളുടെയും ഫോട്ടോകളും പരസ്യങ്ങളും സൗജന്യമായി പോസ്റ്റ് ചെയ്യാം.', time: 'Today' },
+          5: { id: 5, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'General', text: 'Follow Request Accept ചെയ്താൽ മാത്രമേ പ്രൊഫൈലും മെസ്സേജും തുറക്കുകയുള്ളൂ.', time: 'Today' }
+        };
+        rtdb.ref('bazaaro/posts').set(initialBossPosts);
+        rtdb.ref('bazaaro/initialized').set(true);
       }
-      if (!localStorage.getItem('bz3_posts')) {
-        localStorage.setItem('bz3_posts', JSON.stringify([
-          { id: 1, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'General', text: 'BAZAARO സൂപ്പർ ആപ്പിലേക്ക് സ്വാഗതം! ആദ്യ 3 മാസം സൗജന്യം.', time: 'Today' },
-          { id: 2, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Reels', text: 'Aether AI Creative വഴി വെബ്‌സൈറ്റ്, ആപ്പ്, AI വീഡിയോ, പോസ്റ്റർ, മ്യൂസിക് എന്നിവ ചെയ്തു നൽകുന്നു.', time: 'Today' },
-          { id: 3, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Vehicles', text: 'BAZAARO Vehicles വിഭാഗത്തിൽ നിങ്ങളുടെ വാഹനങ്ങളുടെ വിവരങ്ങളും ഫോട്ടോകളും പോസ്റ്റ് ചെയ്യാം.', time: 'Today' },
-          { id: 4, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Shopping', text: 'ലോക്കൽ കടകളുടെയും ഉൽപ്പന്നങ്ങളുടെയും ഫോട്ടോകളും പരസ്യങ്ങളും സൗജന്യമായി പോസ്റ്റ് ചെയ്യാം.', time: 'Today' },
-          { id: 5, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'General', text: 'Follow Request Accept ചെയ്താൽ മാത്രമേ പ്രൊഫൈലും മെസ്സേജും തുറക്കുകയുള്ളൂ.', time: 'Today' }
-        ]));
+    });
+
+    rtdb.ref('bazaaro/users').on('value', (snap) => {
+      cloudUsersMap = snap.val() || {};
+      if (me && cloudUsersMap[me.phone]) {
+        me = cloudUsersMap[me.phone];
+        localStorage.setItem('bz3_me', JSON.stringify(me));
       }
-      if (!localStorage.getItem('bz3_follows')) localStorage.setItem('bz3_follows', JSON.stringify([]));
-      if (!localStorage.getItem('bz3_chats')) localStorage.setItem('bz3_chats', JSON.stringify([]));
-    }
-    initAppStorage();
+      renderAll();
+    });
+
+    rtdb.ref('bazaaro/posts').on('value', (snap) => {
+      cloudPostsMap = snap.val() || {};
+      renderAll();
+    });
+
+    rtdb.ref('bazaaro/follows').on('value', (snap) => {
+      cloudFollowsMap = snap.val() || {};
+      renderAll();
+    });
+
+    rtdb.ref('bazaaro/chats').on('value', (snap) => {
+      cloudChatsMap = snap.val() || {};
+      renderMessages();
+    });
+
+    const getUsers = () => Object.values(cloudUsersMap);
+    const getPosts = () => Object.values(cloudPostsMap).sort((a, b) => b.id - a.id);
+    const getFollows = () => Object.values(cloudFollowsMap);
+    const getChats = () => Object.values(cloudChatsMap).sort((a, b) => (a.ts || 0) - (b.ts || 0));
 
     let me = JSON.parse(localStorage.getItem('bz3_me') || 'null');
-
-    const getUsers = () => JSON.parse(localStorage.getItem('bz3_users') || '[]');
-    const setUsers = (v) => localStorage.setItem('bz3_users', JSON.stringify(v));
-    const getPosts = () => JSON.parse(localStorage.getItem('bz3_posts') || '[]');
-    const setPosts = (v) => localStorage.setItem('bz3_posts', JSON.stringify(v));
-    const getFollows = () => JSON.parse(localStorage.getItem('bz3_follows') || '[]');
-    const setFollows = (v) => localStorage.setItem('bz3_follows', JSON.stringify(v));
-    const getChats = () => JSON.parse(localStorage.getItem('bz3_chats') || '[]');
-    const setChats = (v) => localStorage.setItem('bz3_chats', JSON.stringify(v));
 
     function doLogin() {
       const name = document.getElementById('regName').value.trim();
       const phone = document.getElementById('regPhone').value.trim();
       if (!name || phone.length < 10) return alert('ശരിയായ പേരും 10 അക്ക മൊബൈൽ നമ്പറും നൽകുക.');
-      let users = getUsers();
-      let u = users.find(x => x.phone === phone);
-      if (!u) {
-        u = { phone, name, online: true };
-        users.push(u);
-      } else {
-        u.name = name;
-        u.online = true;
-      }
-      setUsers(users);
-      me = u;
+      const existing = cloudUsersMap[phone] || {};
+      const userObj = {
+        phone,
+        name,
+        online: true,
+        avatar: existing.avatar || ''
+      };
+      rtdb.ref('bazaaro/users/' + phone).set(userObj);
+      rtdb.ref('bazaaro/users/' + phone + '/online').onDisconnect().set(false);
+      me = userObj;
       localStorage.setItem('bz3_me', JSON.stringify(me));
       renderAll();
     }
 
     function doLogout() {
       if (me) {
-        let users = getUsers();
-        let u = users.find(x => x.phone === me.phone);
-        if (u) { u.online = false; setUsers(users); }
+        rtdb.ref('bazaaro/users/' + me.phone).update({ online: false });
       }
       localStorage.removeItem('bz3_me');
       me = null;
@@ -1326,57 +1355,50 @@
       document.getElementById('bossEyeEditor').classList.add('hidden');
     }
 
-    // 6. CREATE (WITH PHOTO/VIDEO), OWNER-ONLY EDIT & OWNER-ONLY DELETE POSTS
+    // ==========================================
+    // 7. CREATE, OWNER-ONLY EDIT & DELETE POSTS
+    // ==========================================
     function addPost() {
       const text = document.getElementById('newPostText').value.trim();
       const cat = document.getElementById('newPostCat').value;
       if (!text && !pendingMediaData) return alert('പോസ്റ്റ് വിവരങ്ങളോ ഫോട്ടോയോ വീഡിയോയോ ചേർക്കുക!');
-      const posts = getPosts();
-      posts.unshift({
-        id: Date.now(),
+      const postId = Date.now();
+      const postObj = {
+        id: postId,
         ownerPhone: me.phone,
         ownerName: me.name,
         cat,
         text: text || '',
-        mediaData: pendingMediaData,
-        mediaType: pendingMediaType,
+        mediaData: pendingMediaData || '',
+        mediaType: pendingMediaType || '',
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      });
-      try {
-        setPosts(posts);
-      } catch (err) {
-        alert('ഫയൽ വലിപ്പം കൂടുതലാണ്. ചെറിയ ഫോട്ടോ തിരഞ്ഞെടുക്കുക.');
-        return;
-      }
+      };
+      rtdb.ref('bazaaro/posts/' + postId).set(postObj);
       document.getElementById('newPostText').value = '';
       clearSelectedMedia();
-      renderAll();
     }
 
     function editMyPost(postId) {
-      const posts = getPosts();
-      const post = posts.find(p => p.id === postId);
+      const post = cloudPostsMap[postId];
       if (!post || post.ownerPhone !== me.phone) {
         return alert('നിങ്ങൾ പോസ്റ്റ് ചെയ്തവ മാത്രമേ നിങ്ങൾക്ക് എഡിറ്റ് ചെയ്യാൻ സാധിക്കുകയുള്ളൂ!');
       }
       const updated = prompt('നിങ്ങളുടെ പോസ്റ്റ് എഡിറ്റ് ചെയ്യുക:', post.text);
       if (updated !== null) {
-        post.text = updated.trim();
-        post.time = 'Edited ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        setPosts(posts);
-        renderAll();
+        rtdb.ref('bazaaro/posts/' + postId).update({
+          text: updated.trim(),
+          time: 'Edited ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
       }
     }
 
     function deleteMyPost(postId) {
-      const posts = getPosts();
-      const post = posts.find(p => p.id === postId);
+      const post = cloudPostsMap[postId];
       if (!post || post.ownerPhone !== me.phone) {
         return alert('നിങ്ങൾ പോസ്റ്റ് ചെയ്തവ മാത്രമേ ഡിലീറ്റ് ചെയ്യാൻ സാധിക്കുകയുള്ളൂ!');
       }
       if (confirm('ഈ പോസ്റ്റ് ഡിലീറ്റ് ചെയ്യണോ?')) {
-        setPosts(posts.filter(p => p.id !== postId));
-        renderAll();
+        rtdb.ref('bazaaro/posts/' + postId).remove();
       }
     }
 
@@ -1411,29 +1433,30 @@
       `;
     }
 
-    // 7. FOLLOW, ACCEPT & PRIVATE PROFILE VIEW
+    // ==========================================
+    // 8. FOLLOW, ACCEPT & PRIVATE PROFILE VIEW
+    // ==========================================
     function sendFollow(targetPhone) {
-      let follows = getFollows();
-      if (!follows.some(f => f.from === me.phone && f.to === targetPhone)) {
-        follows.push({ from: me.phone, to: targetPhone, status: 'pending' });
-        setFollows(follows);
-        renderAll();
-      }
+      const key = me.phone + '_' + targetPhone;
+      rtdb.ref('bazaaro/follows/' + key).set({
+        from: me.phone,
+        to: targetPhone,
+        status: 'pending'
+      });
     }
 
     function acceptFollow(fromPhone) {
-      let follows = getFollows();
-      const f = follows.find(x => x.from === fromPhone && x.to === me.phone);
-      if (f) { f.status = 'accepted'; setFollows(follows); renderAll(); }
+      const key = fromPhone + '_' + me.phone;
+      rtdb.ref('bazaaro/follows/' + key).update({ status: 'accepted' });
     }
 
     function declineFollow(fromPhone) {
-      setFollows(getFollows().filter(x => !(x.from === fromPhone && x.to === me.phone)));
-      renderAll();
+      const key = fromPhone + '_' + me.phone;
+      rtdb.ref('bazaaro/follows/' + key).remove();
     }
 
     function viewProfile(targetPhone) {
-      const target = getUsers().find(u => u.phone === targetPhone);
+      const target = cloudUsersMap[targetPhone];
       if (!target) return;
       const follows = getFollows();
       const rel = follows.find(f => f.from === me.phone && f.to === targetPhone);
@@ -1489,7 +1512,9 @@
       }
     }
 
-    // 8. PRIVATE MESSAGES
+    // ==========================================
+    // 9. REAL-TIME PRIVATE MESSAGES
+    // ==========================================
     function openChat(phone) {
       switchPage('Messages', document.querySelectorAll('.tab-btn')[2]);
       document.getElementById('msgRecipient').value = phone;
@@ -1501,17 +1526,19 @@
       const text = document.getElementById('msgTextInput').value.trim();
       if (!to) return alert('ചാറ്റ് ചെയ്യാൻ ഒരു സുഹൃത്തിനെ തിരഞ്ഞെടുക്കുക!');
       if (!text) return;
-      const chats = getChats();
-      chats.push({
-        from: me.phone, to, text,
+      const ts = Date.now();
+      rtdb.ref('bazaaro/chats/' + ts).set({
+        ts,
+        from: me.phone,
+        to,
+        text,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
-      setChats(chats);
       document.getElementById('msgTextInput').value = '';
-      renderMessages();
     }
 
     function renderMessages() {
+      if (!me) return;
       const to = document.getElementById('msgRecipient').value;
       const box = document.getElementById('msgHistoryBox');
       if (!to) {
@@ -1531,7 +1558,9 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    // 9. RENDER ALL SECTIONS
+    // ==========================================
+    // 10. RENDER ALL SECTIONS
+    // ==========================================
     function renderAll() {
       if (!me) return;
       document.getElementById('loginBox').classList.add('hidden');
@@ -1566,7 +1595,7 @@
       document.getElementById('statMyFollowing').innerText = myFollowing.length;
 
       document.getElementById('myPlanNote').innerText = BOSS_NUMBERS.includes(me.phone)
-        ? '👑 Boss Account (Muhammed Adhil): സൗജന്യ ആജീവനാന്ത ആക്‌സസ് & Komban Eye Editor'
+        ? '👑 Boss Account (Muhammed Adhil): സൗജന്യ ആജീവനാന്ത ആക്‌സസ് & Live Eye Editor'
         : '✅ 3 മാസത്തെ സൗജന്യ ട്രയൽ ആക്റ്റീവ് ആണ് (ശേഷം ₹1/മാസം)';
 
       document.getElementById('myProfilePostsList').innerHTML = myPosts.length === 0
@@ -1596,7 +1625,7 @@
       document.getElementById('incomingReqBox').innerHTML = reqs.length === 0
         ? `<p style="font-size:12px;color:var(--muted);">പുതിയ Follow Request-കൾ ഒന്നും ഇല്ല.</p>`
         : reqs.map(r => {
-          const sender = users.find(u => u.phone === r.from) || { name: r.from };
+          const sender = cloudUsersMap[r.from] || { name: r.from };
           return `
             <div class="row-card" style="display:flex;justify-content:space-between;align-items:center;">
               <strong style="font-size:13px;">${sender.name}</strong>
@@ -1610,7 +1639,7 @@
 
       const others = users.filter(u => u.phone !== me.phone);
       document.getElementById('usersListContainer').innerHTML = others.length === 0
-        ? `<p style="font-size:12px;color:var(--muted);">മറ്റ് യൂസർമാർ ലോഗിൻ ചെയ്യുമ്പോൾ അവരുടെ Online സ്റ്റാറ്റസ് ഇവിടെ കാണാം.</p>`
+        ? `<p style="font-size:12px;color:var(--muted);">മറ്റ് യൂസർമാർ ലോഗിൻ ചെയ്യുമ്പോൾ അവരുടെ Online സ്റ്റാറ്റസ് ഇവിടെ തത്സമയം കാണാം.</p>`
         : others.map(u => {
           const rel = follows.find(f => f.from === me.phone && f.to === u.phone);
           let actBtn = `<button class="btn btn-sm" onclick="sendFollow('${u.phone}')">+ Follow</button>`;
@@ -1652,7 +1681,11 @@
       renderAll();
     }
 
-    if (me) renderAll();
+    if (me) {
+      rtdb.ref('bazaaro/users/' + me.phone + '/online').set(true);
+      rtdb.ref('bazaaro/users/' + me.phone + '/online').onDisconnect().set(false);
+      renderAll();
+    }
   </script>
 </body>
 </html>
