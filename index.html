@@ -1,1799 +1,1091 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ml">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-  <title>BAZAARO — India's Trending Public Super-Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BAZAARO — India's All-in-One Super App</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-2: #1c2842;
+      --bg: #060a13;
+      --card: #0e1628;
+      --card2: #16223b;
+      --cyan: #00f0ff;
+      --pink: #ff0055;
+      --gold: #fbbf24;
+      --green: #10b981;
+      --purple: #a855f7;
       --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #2563eb;
-      --primary-light: #3b82f6;
-      --accent: #f59e0b;
-      --success: #10b981;
-      --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.1);
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.12);
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 82px; overflow-x: hidden; }
 
-    body.light-theme {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: rgba(15, 23, 42, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 92px;
-      touch-action: manipulation;
-    }
-
-    header {
+    /* HEADER & COLORFUL 3D CLOCK */
+    .header {
+      background: linear-gradient(135deg, #090e1d 0%, #151f38 50%, #090e1d 100%);
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.25);
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 9px 12px;
+      z-index: 150;
+    }
+    .header-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
     }
-    .brand-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .menu-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      font-size: 17px;
-      cursor: pointer;
+    .brand-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      background: linear-gradient(90deg, #00f0ff, #a855f7, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .site-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: 2px solid var(--accent);
-      object-fit: cover;
-      background: #1e293b;
+    .boss-subtitle {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.4px;
     }
-    .brand-name { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .boss-tag { font-size: 9px; font-weight: 700; color: var(--accent); }
-    .header-actions { display: flex; align-items: center; gap: 5px; }
-    .pill-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 6px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      text-decoration: none;
-    }
-    .pill-btn.primary { background: var(--primary); color: #fff; border: none; }
-    .pill-btn.cart-pill { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
-    .pill-btn.you-btn { background: #059669; color: #fff; border: none; }
-    .pill-btn.admin { background: #0f172a; color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
 
-    .container { max-width: 720px; margin: 0 auto; padding: 10px 12px; }
-
-    .lang-bar-wrap {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
+    /* ORIGINAL COLORFUL 3D DIGITAL CLOCK & DATE */
+    .clock-box-3d {
+      background: linear-gradient(145deg, #0b132b, #1c1033);
+      border: 1.5px solid #00f0ff;
+      box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3), inset 0 0 10px rgba(168, 85, 247, 0.4);
+      border-radius: 12px;
+      padding: 6px 11px;
+      text-align: right;
     }
-    .lang-bar-wrap::-webkit-scrollbar { display: none; }
-    .lang-chip {
-      flex: 0 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .lang-chip.active { background: #059669; color: #fff; border-color: #34d399; }
-
-    .date-3d-card {
-      background: linear-gradient(145deg, #0f172a, #1e1b4b 55%, #090d16);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 16px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 14px rgba(56, 189, 248, 0.25);
-    }
-    .date-row-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-    .date-3d-cubes { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .cube-box {
-      background: rgba(15, 23, 42, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-bottom: 3px solid #2563eb;
-      border-radius: 10px;
-      padding: 4px 8px;
-      text-align: center;
-      box-shadow: 0 0 8px rgba(37, 99, 235, 0.35);
-    }
-    .cube-box.gold-glow {
-      border-bottom-color: #f59e0b;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
-    }
-    .cube-label { display: block; font-size: 8px; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
-    .cube-val {
-      display: block;
+    .time-3d {
       font-size: 15px;
       font-weight: 900;
-      color: #fff;
-      text-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+      background: linear-gradient(90deg, #00f0ff, #fbbf24, #ff4d8d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 10px rgba(0, 240, 255, 0.35);
     }
-    .cube-box.gold-glow .cube-val {
-      color: #fde68a;
-      text-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+    .date-3d {
+      font-size: 10px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-top: 1px;
     }
-    .time-row-3d {
-      margin-top: 8px;
-      padding-top: 7px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    /* ORIGINAL KERALA TOURIST BUS SCARY 3D HEADLIGHT EYES */
+    .tourist-bus-grille {
+      margin-top: 10px;
+      background: linear-gradient(180deg, #050508 0%, #14050a 50%, #050508 100%);
+      border: 1.5px solid rgba(255, 0, 51, 0.55);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 0 25px rgba(255, 0, 40, 0.35), inset 0 0 18px rgba(0, 0, 0, 0.95);
+      position: relative;
+      overflow: hidden;
+    }
+    .bus-headlight-housing {
+      width: 96px;
+      height: 44px;
+      background: radial-gradient(circle at center, #1a0308 10%, #030305 90%);
+      position: relative;
+      border: 2.5px solid #ff1133;
+      box-shadow: 0 0 18px #ff002b, inset 0 0 14px #ff002b;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      overflow: hidden;
     }
-    .clock-3d-display {
-      font-size: 14px;
+    /* Scary Slanted Bus Headlight Cut */
+    .bus-headlight-housing.left-eye {
+      border-radius: 14px 48px 18px 36px;
+      transform: skewX(10deg);
+    }
+    .bus-headlight-housing.right-eye {
+      border-radius: 48px 14px 36px 18px;
+      transform: skewX(-10deg);
+    }
+    /* Fierce Angry Eyelid Cover */
+    .bus-headlight-housing.left-eye::after {
+      content: "";
+      position: absolute;
+      top: -15px;
+      left: -8px;
+      width: 125%;
+      height: 25px;
+      background: #040407;
+      transform: rotate(19deg);
+      border-bottom: 3px solid #ff1e42;
+      box-shadow: 0 3px 12px #ff002b;
+      z-index: 5;
+    }
+    .bus-headlight-housing.right-eye::after {
+      content: "";
+      position: absolute;
+      top: -15px;
+      right: -8px;
+      width: 125%;
+      height: 25px;
+      background: #040407;
+      transform: rotate(-19deg);
+      border-bottom: 3px solid #ff1e42;
+      box-shadow: 0 3px 12px #ff002b;
+      z-index: 5;
+    }
+    /* Scary 3D Devil Projector Lens Moving Left & Right */
+    .devil-projector-ball {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, #fff700 0%, #ff3300 28%, #990000 65%, #000000 100%);
+      border: 2px solid #ff0033;
+      box-shadow: 0 0 16px #ff1100, 0 0 30px #ff002b, inset 0 0 8px #000;
+      position: relative;
+      animation: busScaryLook 3s ease-in-out infinite alternate;
+    }
+    /* Sharp Cat/Demon Vertical Slit Pupil */
+    .devil-projector-ball::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 11px;
+      width: 3.5px;
+      height: 17px;
+      background: #000;
+      border-radius: 50%;
+      box-shadow: 0 0 4px #ff0000;
+    }
+    /* Bright LED Glint */
+    .devil-projector-ball::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 6px;
+      width: 5px;
+      height: 5px;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+    @keyframes busScaryLook {
+      0%   { transform: translateX(-22px) scale(0.95); }
+      30%  { transform: translateX(0px) scale(1.1); }
+      70%  { transform: translateX(22px) scale(0.95); }
+      100% { transform: translateX(-18px) scale(1.05); }
+    }
+    .bus-center-emblem {
+      text-align: center;
+      z-index: 2;
+    }
+    .bus-center-emblem .emblem-top {
+      font-size: 11px;
       font-weight: 900;
-      color: #7dd3fc;
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+      color: #ff1e42;
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 8px rgba(255, 30, 66, 0.8);
     }
-    .live-dot-tag {
+    .bus-center-emblem .emblem-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: #00f0ff;
+    }
+
+    /* SLOW-MOTION SCROLLING SERVICES TICKER */
+    .ticker-wrap {
+      background: linear-gradient(90deg, #450a0a, #991b1b, #450a0a);
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      height: 32px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .ticker-label {
+      background: var(--gold);
+      color: #090d16;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 0 10px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      z-index: 5;
+    }
+    .ticker-move {
+      display: flex;
+      white-space: nowrap;
+      animation: slowNewsScroll 32s linear infinite;
+    }
+    .ticker-move span {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      padding-left: 28px;
+    }
+    @keyframes slowNewsScroll {
+      0%   { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* LANGUAGE & SECURED BAR */
+    .sub-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: #0a1020;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+    .secured-pill {
       font-size: 10px;
       font-weight: 800;
       color: #34d399;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 3px 8px;
-      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 4px 8px;
+      border-radius: 99px;
     }
-
-    .hero-card {
-      background: linear-gradient(135deg, #172554, #0f172a);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-    .hero-top { display: flex; align-items: center; gap: 10px; }
-    .hero-logo { width: 46px; height: 46px; border-radius: 12px; border: 2px solid #f59e0b; object-fit: cover; background: #0b1120; }
-    .hero-title { font-size: 15px; font-weight: 800; }
-    .hero-desc { font-size: 11px; color: #cbd5e1; margin-top: 2px; line-height: 1.35; }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-    .badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
-    .badge.gold { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
-
-    .store-quick-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .store-quick-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 4px;
-      border-radius: 11px;
+    .lang-select {
+      background: #111b33;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      border-radius: 8px;
+      padding: 4px 8px;
       font-size: 11px;
-      font-weight: 800;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .cat-strip {
-      display: flex;
-      overflow-x: auto;
-      gap: 7px;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-    .cat-strip::-webkit-scrollbar { display: none; }
-    .cat-pill {
-      flex: 0 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12px;
       font-weight: 700;
-      cursor: pointer;
+      width: auto;
+      margin: 0;
     }
-    .cat-pill.active { background: var(--primary); color: #fff; border-color: #60a5fa; }
 
-    .search-bar { display: flex; gap: 7px; margin-bottom: 10px; }
-
+    /* CONTAINERS & CARDS */
+    .container { padding: 12px 14px; max-width: 640px; margin: auto; }
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 14px;
       margin-bottom: 12px;
     }
-    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
-    .card-title { font-size: 14px; font-weight: 800; }
-
-    .item-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px;
-      margin-bottom: 10px;
-    }
-    .item-photo-wrap { position: relative; margin-bottom: 8px; }
-    .item-photo {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 10px;
-      background: #0f172a;
-      display: block;
-      cursor: pointer;
-    }
-    .item-video-player {
-      width: 100%;
-      max-height: 260px;
-      border-radius: 10px;
-      background: #000;
-      display: block;
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--cyan);
       margin-bottom: 8px;
-    }
-    .photo-count-badge {
-      position: absolute;
-      right: 8px;
-      bottom: 8px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 999px;
-    }
-    .item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-    .item-cat-tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; background: rgba(37, 99, 235, 0.25); color: #60a5fa; }
-    .item-price-tag { font-size: 12px; font-weight: 800; color: #fbbf24; }
-    .item-title { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
-    .item-desc-scroll {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.55;
-      max-height: 130px;
-      overflow-y: auto;
-      padding-right: 4px;
-      white-space: pre-line;
-    }
-    .item-actions-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .cart-add-btn { background: var(--accent); color: #0f172a; border: none; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
-    .details-open-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
-    .item-link-btn { background: var(--primary); color: #fff; text-decoration: none; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 8px; display: inline-block; }
-    .item-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); gap: 6px; }
-    .edit-item-btn { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); padding: 3px 8px; border-radius: 7px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
-    .del-btn { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); padding: 3px 8px; border-radius: 7px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
-
-    .kids-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
-    .kids-tabs::-webkit-scrollbar { display: none; }
-    .kids-tab-btn {
-      flex: 0 0 auto;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .kids-tab-btn.active { background: #f59e0b; color: #0f172a; border-color: #fbbf24; }
-    .now-speaking-banner {
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 12px;
-      padding: 8px 12px;
-      margin-bottom: 9px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 13px;
-      font-weight: 800;
-      color: #6ee7b7;
+      align-items: center;
     }
-    .letters-grid {
+
+    /* SUPER APP CATEGORY GRID */
+    .hub-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      max-height: 270px;
-      overflow-y: auto;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .letter-tile {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 8px 5px;
+    .hub-tile {
+      background: linear-gradient(145deg, #101b33, #0b1224);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: 12px;
+      padding: 10px 4px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.1s;
     }
-    .letter-tile:active { transform: scale(0.95); border-color: #34d399; }
-    .letter-big { font-size: 18px; font-weight: 900; color: #60a5fa; display: block; }
-    .letter-sub { font-size: 10.5px; color: #fbbf24; font-weight: 700; display: block; margin-top: 2px; }
-    .letter-play { font-size: 9.5px; color: #34d399; font-weight: 800; display: block; margin-top: 3px; }
+    .hub-tile:active { transform: scale(0.96); }
+    .hub-icon { font-size: 20px; margin-bottom: 4px; }
+    .hub-name { font-size: 10px; font-weight: 700; color: #e2e8f0; }
 
+    /* BUTTONS & INPUTS */
+    .btn {
+      background: linear-gradient(90deg, #0284c7, #00f0ff);
+      color: #050914;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 7px; }
+    .btn-gold { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #090d16; }
+    .btn-outline { background: transparent; border: 1px solid var(--cyan); color: var(--cyan); }
+    .btn-success { background: #10b981; color: #04130d; }
+    .btn-danger { background: #ef4444; color: #fff; }
+
+    input, textarea, select {
+      width: 100%;
+      background: #060a14;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 9px;
+      margin-top: 5px;
+      margin-bottom: 9px;
+      font-size: 13px;
+    }
+
+    /* ITEMS & LISTINGS */
+    .item-row {
+      background: #080d1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .price-tag { color: var(--gold); font-weight: 900; font-size: 13px; }
+
+    /* KIDS A-Z GRID */
+    .az-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .az-btn {
+      background: #16223b;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--gold);
+      font-weight: 900;
+      padding: 8px 0;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* PROFILE STATS */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       text-align: center;
-      background: var(--surface-2);
-      padding: 10px 6px;
-      border-radius: 12px;
       margin: 10px 0;
-    }
-    .stat-num { font-size: 18px; font-weight: 800; color: var(--primary-light); }
-    .stat-label { font-size: 11px; color: var(--text-muted); }
-
-    .qr-card-box {
-      background: #ffffff;
-      color: #0f172a;
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
-    }
-    .qr-matrix-grid {
-      width: 176px;
-      height: 176px;
-      margin: 10px auto;
-      display: grid;
-      grid-template-columns: repeat(21, 1fr);
-      gap: 1px;
-      background: #ffffff;
-      padding: 8px;
-      border: 2px solid #0f172a;
+      background: var(--card2);
+      padding: 10px;
       border-radius: 10px;
     }
-    .qr-cell-dark { background: #0f172a; }
-    .qr-cell-light { background: #ffffff; }
+    .stat-num { font-size: 18px; font-weight: 900; color: var(--cyan); }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
 
-    .photo-preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
-    .photo-preview-thumb { width: 100%; height: 68px; object-fit: cover; border-radius: 8px; }
-    .detail-main-photo { width: 100%; max-height: 260px; object-fit: contain; background: #090d16; border-radius: 12px; margin-bottom: 8px; cursor: zoom-in; }
-    .detail-thumbs-row { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
-    .detail-thumb-img { width: 58px; height: 58px; object-fit: cover; border-radius: 8px; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; }
-    .detail-thumb-img.active { border-color: var(--accent); }
+    .privacy-lock {
+      background: rgba(255, 0, 85, 0.1);
+      border: 1px dashed #ff0055;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      margin-top: 8px;
+    }
 
-    .btn { padding: 8px 12px; border-radius: 10px; border: none; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-accent { background: var(--accent); color: #0f172a; }
-    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-
-    .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
-    .form-control { width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 10px; border-radius: 10px; font-size: 13px; }
-
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); display: none; z-index: 550; }
-    .drawer-backdrop.open { display: block; }
-    .drawer { position: fixed; top: 0; left: -300px; width: 280px; max-width: 85vw; height: 100%; background: var(--surface); z-index: 600; padding: 14px; overflow-y: auto; transition: left 0.2s ease; }
-    .drawer.open { left: 0; }
-    .drawer-btn { display: block; width: 100%; text-align: left; background: var(--surface-2); color: var(--text); border: none; padding: 9px 11px; border-radius: 10px; margin-bottom: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 500; }
-    .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; padding: 16px; }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .close-x { background: var(--surface-2); border: none; color: var(--text); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
-
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px 2px; z-index: 200; }
-    .nav-btn { background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 700; cursor: pointer; }
-    .nav-btn.active { color: var(--primary-light); }
+    /* BOTTOM NAVIGATION */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #090f1e;
+      border-top: 1px solid rgba(0, 240, 255, 0.25);
+      display: flex;
+      justify-content: space-around;
+      padding: 7px 2px;
+      z-index: 200;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--cyan); }
+    .badge {
+      background: #ef4444;
+      color: #fff;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer()"></div>
-
-  <div class="drawer" id="sideDrawer">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <strong id="drawerBrandName">BAZAARO</strong>
-      <button class="close-x" onclick="toggleDrawer()">✕</button>
-    </div>
-    <button class="drawer-btn" id="drawerAccountBtn" onclick="toggleDrawer(); handleAccountClick()">👤 Create Account</button>
-    <button class="drawer-btn" onclick="toggleDrawer(); openModal('cartModal')">🛒 My Cart (<span id="drawerCartCount">0</span>)</button>
-    <button class="drawer-btn" onclick="toggleDrawer(); openModal('qrModal')">📱 Navi QR & UPI</button>
-    <button class="drawer-btn" id="drawerOwnerUsersBtn" style="display:none; color:#fbbf24;" onclick="toggleDrawer(); openOwnerUsersPanel()">👑 Live Users & Details (Owner Only)</button>
-    <button class="drawer-btn" onclick="toggleDrawer(); openSellModal('PRODUCTS')">🛒 Sell Product (Up to 6 Photos + Affiliate Link)</button>
-    <button class="drawer-btn" onclick="toggleDrawer(); openSellModal('FOOD')">🍲 Sell Food / Recipe (Up to 6 Photos)</button>
-    <button class="drawer-btn" onclick="toggleDrawer(); openSellModal('REELS')">🎬 Add Reel / Gallery Video</button>
-    <button class="drawer-btn" onclick="toggleDrawer(); scrollToLettersSection()">🔤 Kids Letters (A–Z & All Languages)</button>
-    <button class="drawer-btn" id="drawerEditSiteBtn" style="display:none;" onclick="toggleDrawer(); openModal('editModal')">✏️ Edit Website (Owner)</button>
-    <button class="drawer-btn" onclick="toggleDrawer(); openModal('adminModal')">🛡️ Owner Verification</button>
-    <button class="drawer-btn" onclick="toggleDrawer(); toggleTheme()">🌓 Dark / Light Theme</button>
-    <button class="drawer-btn" onclick="toggleDrawer(); resetLocalCacheFast()">⚡ Restore All 5 Recipes</button>
-  </div>
-
-  <header>
-    <div class="brand-left">
-      <button class="menu-btn" onclick="toggleDrawer()">☰</button>
-      <img id="headerLogo" class="site-avatar" src="https://api.dicebear.com/7.x/shapes/svg?seed=BAZAARO" alt="Logo" />
-      <div style="min-width:0;">
-        <div class="brand-name" id="headerSiteName">BAZAARO</div>
-        <div class="boss-tag" id="headerBossTag">OWNER • MUHAMMED ADHIL • 9778197726</div>
+  <!-- TOP HEADER WITH ORIGINAL COLORFUL 3D CLOCK & SCARY TOURIST BUS EYES -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="brand-title">BAZAARO</div>
+        <div class="boss-subtitle">MY BOSS: MUHAMMED ADHIL • SUPER HUB</div>
+      </div>
+      <div class="clock-box-3d">
+        <div class="time-3d" id="clockTime">00:00:00 AM</div>
+        <div class="date-3d" id="clockDate">Loading Date...</div>
       </div>
     </div>
-    <div class="header-actions">
-      <button class="pill-btn" onclick="zoomPageStep()">🔍 Zoom</button>
-      <button class="pill-btn admin" id="ownerUsersTopBtn" style="display:none;" onclick="openOwnerUsersPanel()">👑 Users</button>
-      <button class="pill-btn cart-pill" onclick="openModal('cartModal')">🛒 <span id="headerCartCount">0</span></button>
-      <button class="pill-btn admin" id="ownerEditTopBtn" style="display:none;" onclick="openModal('editModal')">✏️</button>
-      <button class="pill-btn primary" id="accountHeaderBtn" onclick="handleAccountClick()">Account</button>
-    </div>
-  </header>
 
-  <div class="container">
-    <!-- All Languages Selector -->
-    <div class="lang-bar-wrap" id="languageBar">
-      <button class="lang-chip active" data-lang="en" onclick="setAppLanguage('en')">🌐 English</button>
-      <button class="lang-chip" data-lang="ml" onclick="setAppLanguage('ml')">മലയാളം</button>
-      <button class="lang-chip" data-lang="hi" onclick="setAppLanguage('hi')">हिंदी</button>
-      <button class="lang-chip" data-lang="ta" onclick="setAppLanguage('ta')">தமிழ்</button>
-      <button class="lang-chip" data-lang="kn" onclick="setAppLanguage('kn')">ಕನ್ನಡ</button>
-      <button class="lang-chip" data-lang="te" onclick="setAppLanguage('te')">తెలుగు</button>
-      <button class="lang-chip" data-lang="ar" onclick="setAppLanguage('ar')">العربية</button>
+    <!-- ORIGINAL KERALA TOURIST BUS SCARY 3D HEADLIGHT EYES -->
+    <div class="tourist-bus-grille">
+      <div class="bus-headlight-housing left-eye">
+        <div class="devil-projector-ball"></div>
+      </div>
+      <div class="bus-center-emblem">
+        <div class="emblem-top">AETHER AI</div>
+        <div class="emblem-sub">ALL-IN-ONE HUB</div>
+      </div>
+      <div class="bus-headlight-housing right-eye">
+        <div class="devil-projector-ball"></div>
+      </div>
     </div>
+  </div>
 
-    <!-- 3D Light Date & Time -->
-    <div class="date-3d-card">
-      <div class="date-row-top">
-        <div class="date-3d-cubes">
-          <div class="cube-box">
-            <span class="cube-label">Year</span>
-            <span class="cube-val" id="liveYear">2026</span>
+  <!-- SLOW-MOTION SCROLLING NEWS BAR FOR SERVICES -->
+  <div class="ticker-wrap">
+    <div class="ticker-label">AETHER AI SERVICES</div>
+    <div class="ticker-move">
+      <span>
+        ⚡ ഞങ്ങളുടെ AI സേവനങ്ങൾ: വെബ്‌സൈറ്റ് ബിൽഡ് (Website Build) • ആപ്സ് ബിൽഡ് (Apps Build) • AI വീഡിയോ ജനറേഷൻ • ഫോട്ടോ & പോസ്റ്റർ ജനറേഷൻ • AI മ്യൂസിക് ജനറേഷൻ • പ്രോംപ്റ്റ് & സിനിമ സ്ക്രിപ്റ്റ് റൈറ്റിംഗ് • ആവശ്യമുള്ളവർ ബന്ധപ്പെടുക: +91 9778197726 (Aether AI Creative) ⚡
+      </span>
+      <span>
+        ⚡ ഞങ്ങളുടെ AI സേവനങ്ങൾ: വെബ്‌സൈറ്റ് ബിൽഡ് (Website Build) • ആപ്സ് ബിൽഡ് (Apps Build) • AI വീഡിയോ ജനറേഷൻ • ഫോട്ടോ & പോസ്റ്റർ ജനറേഷൻ • AI മ്യൂസിക് ജനറേഷൻ • പ്രോംപ്റ്റ് & സിനിമ സ്ക്രിപ്റ്റ് റൈറ്റിംഗ് • ആവശ്യമുള്ളവർ ബന്ധപ്പെടുക: +91 9778197726 (Aether AI Creative) ⚡
+      </span>
+    </div>
+  </div>
+
+  <!-- SECURITY & LANGUAGE BAR -->
+  <div class="sub-bar">
+    <div class="secured-pill">🛡️ 100% SECURED • 3-MONTH FREE TRIAL</div>
+    <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)">
+      <option value="ml">മലയാളം (ML)</option>
+      <option value="en">English (EN)</option>
+      <option value="hi">हिन्दी (HI)</option>
+      <option value="ta">தமிழ் (TA)</option>
+      <option value="kn">ಕನ್ನಡ (KN)</option>
+      <option value="ar">العربية (AR)</option>
+    </select>
+  </div>
+
+  <!-- LOGIN / REGISTER -->
+  <div id="authView" class="container">
+    <div class="card">
+      <div class="section-title">BAZAARO ലോഗിൻ / രജിസ്റ്റർ</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+        ആദ്യ 3 മാസം സൗജന്യമായി ഉപയോഗിക്കാം (Free Trial). ശേഷം പ്രതിമാസം ₹1 മാത്രം.
+      </p>
+      <label style="font-size:12px;">നിങ്ങളുടെ പേര് (Full Name)</label>
+      <input type="text" id="inName" placeholder="ഉദാ: Muhammed Adhil" />
+      <label style="font-size:12px;">മൊബൈൽ നമ്പർ (10 അക്കം)</label>
+      <input type="tel" id="inPhone" placeholder="ഉദാ: 9778197726" maxlength="10" />
+      <button class="btn" style="width:100%;" onclick="handleLogin()">BAZAARO തുറക്കുക</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="mainView" class="container hidden">
+
+    <!-- 1. SUPER HUB TAB (ALL ORIGINAL BAZAARO FEATURES) -->
+    <div id="viewHub">
+      <div class="hub-grid">
+        <div class="hub-tile" onclick="openHubSection('secShopping')"><div class="hub-icon">🛍️</div><div class="hub-name">Shopping</div></div>
+        <div class="hub-tile" onclick="openHubSection('secVehicles')"><div class="hub-icon">🚛</div><div class="hub-name">Vehicles</div></div>
+        <div class="hub-tile" onclick="openHubSection('secFood')"><div class="hub-icon">🍛</div><div class="hub-name">Food & Recipes</div></div>
+        <div class="hub-tile" onclick="openHubSection('secKids')"><div class="hub-icon">🔤</div><div class="hub-name">Kids A-Z</div></div>
+        <div class="hub-tile" onclick="openHubSection('secBooks')"><div class="hub-icon">📚</div><div class="hub-name">₹1 Books</div></div>
+        <div class="hub-tile" onclick="openHubSection('secReels')"><div class="hub-icon">🎬</div><div class="hub-name">Reels & AI</div></div>
+        <div class="hub-tile" onclick="openHubSection('secPay')"><div class="hub-icon">💳</div><div class="hub-name">Pay & QR</div></div>
+        <div class="hub-tile" onclick="openHubSection('secJobs')"><div class="hub-icon">💼</div><div class="hub-name">Jobs & Health</div></div>
+      </div>
+
+      <!-- SHOPPING & AFFILIATE DEALS -->
+      <div id="secShopping" class="card hub-sec">
+        <div class="section-title">🛍️ Shopping & Trending Deals <span style="font-size:11px;color:var(--gold);">Verified</span></div>
+        <div class="item-row">
+          <strong>Smart BLDC Ceiling Fan & Home Electronics</strong>
+          <div style="font-size:12px;color:var(--muted);">Top Rated • Cash on Delivery Available</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+            <span class="price-tag">₹2,499</span>
+            <button class="btn btn-sm" onclick="alert('Shopping Cart-ലേക്ക് ചേർത്തു!')">+ Add to Cart</button>
           </div>
-          <div class="cube-box gold-glow">
-            <span class="cube-label">Month</span>
-            <span class="cube-val" id="liveMonth">Nov</span>
-          </div>
-          <div class="cube-box">
-            <span class="cube-label">Date</span>
-            <span class="cube-val" id="liveDate">28</span>
-          </div>
-          <div class="cube-box gold-glow">
-            <span class="cube-label">Day</span>
-            <span class="cube-val" id="liveDay">Sat</span>
+        </div>
+        <div class="item-row">
+          <strong>Premium Men's Arabic Attar Combo (Blue Lady & White Oudh)</strong>
+          <div style="font-size:12px;color:var(--muted);">Long-lasting 24hr Projection</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+            <span class="price-tag">₹399</span>
+            <button class="btn btn-sm" onclick="alert('Shopping Cart-ലേക്ക് ചേർത്തു!')">+ Add to Cart</button>
           </div>
         </div>
-        <span class="live-dot-tag" id="syncStatusBadge">● FIREBASE LIVE</span>
       </div>
-      <div class="time-row-3d">
-        <span style="font-size:10.5px; color:#94a3b8; font-weight:700;">3D LIVE TIME</span>
-        <span class="clock-3d-display" id="liveClockHMS">01:51:00 AM</span>
-      </div>
-    </div>
 
-    <div class="hero-card">
-      <div class="hero-top">
-        <img id="heroLogo" class="hero-logo" src="https://api.dicebear.com/7.x/shapes/svg?seed=BAZAARO" alt="Logo" />
-        <div>
-          <div class="hero-title" id="heroSiteTitle">BAZAARO — India's Trending Public Super-Hub</div>
-          <div class="hero-desc" id="heroSiteDesc">Owner: MUHAMMED ADHIL • 9778197726 / 7012253516 • Add your Meesho / Amazon / Flipkart / Myntra affiliate links to earn commission</div>
+      <!-- VEHICLES & HEAVY TRUCKS -->
+      <div id="secVehicles" class="card hub-sec hidden">
+        <div class="section-title">🚛 Vehicles & Heavy Trucks</div>
+        <div class="item-row">
+          <strong>Toyota Fortuner 4x4 Diesel (KL-44 Kothamangalam)</strong>
+          <div style="font-size:12px;color:var(--muted);">Single Owner • Showroom Condition • Verified</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+            <span class="price-tag">₹28,50,000</span>
+            <button class="btn btn-sm btn-gold" onclick="alert('Owner Contact: +91 9778197726')">Contact Seller</button>
+          </div>
         </div>
-      </div>
-      <div class="badge-row">
-        <span class="badge">🛡️ 100% Secured</span>
-        <span class="badge gold">100% FREE (Exempt)</span>
-        <span class="badge" id="heroUpiBadge" onclick="openModal('qrModal')" style="cursor:pointer;">📱 QR / UPI: 9778197726@naviaxis</span>
-      </div>
-    </div>
-
-    <!-- Store Shortcuts (Meesho, Flipkart, Myntra, Amazon) -->
-    <div class="store-quick-bar">
-      <button class="store-quick-btn" onclick="openExternalStoreSearch('meesho')">🛒 Meesho</button>
-      <button class="store-quick-btn" onclick="openExternalStoreSearch('flipkart')">🛍️ Flipkart</button>
-      <button class="store-quick-btn" onclick="openExternalStoreSearch('myntra')">👗 Myntra</button>
-      <button class="store-quick-btn" onclick="openExternalStoreSearch('amazon')">📦 Amazon</button>
-    </div>
-
-    <!-- Categories -->
-    <div class="cat-strip" id="categoryBar">
-      <button class="cat-pill active" data-cat="ALL" onclick="selectCategory('ALL', this)">🌐 All</button>
-      <button class="cat-pill" data-cat="PRODUCTS" onclick="selectCategory('PRODUCTS', this)">🛒 Products</button>
-      <button class="cat-pill" data-cat="FOOD" onclick="selectCategory('FOOD', this)">🍲 Food & 5 Recipes</button>
-      <button class="cat-pill" data-cat="REELS" onclick="selectCategory('REELS', this)">🎬 Reels & Videos</button>
-      <button class="cat-pill" data-cat="CARTOON_SONGS" onclick="selectCategory('CARTOON_SONGS', this)">🎶 Cartoon & Songs</button>
-      <button class="cat-pill" data-cat="VEHICLES" onclick="selectCategory('VEHICLES', this)">🚗 Vehicles</button>
-      <button class="cat-pill" data-cat="SHOP" onclick="selectCategory('SHOP', this)">🛍️ Shop & Store</button>
-      <button class="cat-pill" data-cat="BOOKS" onclick="selectCategory('BOOKS', this)">📘 ₹1 Books</button>
-      <button class="cat-pill" data-cat="JOBS" onclick="selectCategory('JOBS', this)">💼 Jobs</button>
-      <button class="cat-pill" data-cat="NEWS" onclick="selectCategory('NEWS', this)">📰 News</button>
-      <button class="cat-pill" data-cat="HEALTH" onclick="selectCategory('HEALTH', this)">❤️ Health</button>
-    </div>
-
-    <div class="search-bar">
-      <input type="text" id="searchInput" class="form-control" placeholder="Search Meesho, Flipkart, Myntra, Amazon, food, reels..." oninput="renderCategoryItems()" />
-      <button class="btn btn-accent" id="topSellBtn" onclick="openSellModal(currentCategory === 'ALL' ? 'PRODUCTS' : currentCategory)">+ Sell</button>
-    </div>
-
-    <!-- Category Feed & 5 Recipes -->
-    <div class="card" id="foodSection">
-      <div class="card-head">
-        <span class="card-title" id="activeCategoryHeading">🌐 All Items</span>
-        <button class="pill-btn primary" id="addItemBtnLabel" onclick="openSellModal(currentCategory === 'ALL' ? 'PRODUCTS' : currentCategory)">+ Add Item</button>
-      </div>
-      <div id="categoryItemsContainer"></div>
-    </div>
-
-    <!-- Kids Learning A-Z + All Language Letters at the Bottom -->
-    <div class="card" id="kidsLearningCard">
-      <div class="card-head">
-        <span class="card-title">🧒 Kids Learning & All Language Letters (🔊 Tap A–Z to Hear)</span>
-        <button class="pill-btn" onclick="stopSpeech()">⏹ Stop</button>
-      </div>
-      <div class="now-speaking-banner" id="nowSpeakingBanner">
-        <span id="nowSpeakingText">🔊 Tap A, B, C... to hear "A", "B", "C"!</span>
-        <button class="pill-btn primary" onclick="replayLastLetter()">▶ Replay</button>
-      </div>
-      <div class="kids-tabs" id="kidsScriptTabs">
-        <button class="kids-tab-btn active" onclick="renderKidsLetters('en', this)">🔤 English A–Z (Aa–Zz)</button>
-        <button class="kids-tab-btn" onclick="renderKidsLetters('ml', this)">മലയാളം അക്ഷരങ്ങൾ</button>
-        <button class="kids-tab-btn" onclick="renderKidsLetters('hi', this)">हिंदी वर्णमाला</button>
-        <button class="kids-tab-btn" onclick="renderKidsLetters('ta', this)">தமிழ் எழுத்துக்கள்</button>
-        <button class="kids-tab-btn" onclick="renderKidsLetters('kn', this)">ಕನ್ನಡ ಅಕ್ಷರಮಾಲೆ</button>
-        <button class="kids-tab-btn" onclick="renderKidsLetters('te', this)">తెలుగు అక్షరాలు</button>
-        <button class="kids-tab-btn" onclick="renderKidsLetters('ar', this)">العربية حروف</button>
-      </div>
-      <div class="letters-grid" id="lettersGridContainer"></div>
-    </div>
-  </div>
-
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="selectCategoryByName('ALL'); window.scrollTo({top:0, behavior:'smooth'})">
-      <span>🏠</span><span id="navHomeLabel">Home</span>
-    </button>
-    <button class="nav-btn" onclick="openSellModal('REELS')">
-      <span>🎬</span><span>Add Reel</span>
-    </button>
-    <button class="nav-btn" onclick="openModal('cartModal')">
-      <span>🛍️</span><span><span id="navCartLabel">Cart</span> (<span id="bottomCartCount">0</span>)</span>
-    </button>
-    <button class="nav-btn" onclick="scrollToLettersSection()">
-      <span>🔤</span><span>Letters</span>
-    </button>
-    <button class="nav-btn" onclick="handleAccountClick()">
-      <span>👤</span><span id="bottomAccountLabel">Account</span>
-    </button>
-  </nav>
-
-  <!-- Zoomed Photo Modal -->
-  <div class="modal-backdrop" id="photoZoomModal">
-    <div class="modal" style="max-width:95vw;">
-      <div class="modal-head">
-        <h3>🔍 Zoom View</h3>
-        <button class="close-x" onclick="closeModal('photoZoomModal')">✕</button>
-      </div>
-      <img id="zoomedModalImg" src="" alt="Zoomed" style="width:100%; max-height:70vh; object-fit:contain; border-radius:10px;" />
-    </div>
-  </div>
-
-  <!-- Owner-Only Live Users & Details Modal -->
-  <div class="modal-backdrop" id="ownerUsersModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>👑 Live Users & Details (Owner Only)</h3>
-        <button class="close-x" onclick="closeModal('ownerUsersModal')">✕</button>
-      </div>
-      <div id="ownerUsersListContainer"></div>
-    </div>
-  </div>
-
-  <!-- Full Product / Recipe / Reel Details Modal -->
-  <div class="modal-backdrop" id="itemDetailsModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="detailModalTitle">Full Details</h3>
-        <button class="close-x" onclick="closeModal('itemDetailsModal')">✕</button>
-      </div>
-      <div id="detailModalBody"></div>
-    </div>
-  </div>
-
-  <!-- Cart Modal -->
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>🛒 Shopping Cart</h3>
-        <button class="close-x" onclick="closeModal('cartModal')">✕</button>
-      </div>
-      <div id="cartItemsContainer"></div>
-      <div style="margin-top:10px; display:flex; gap:8px;">
-        <button class="btn btn-success" style="flex:1;" onclick="checkoutCart()">⚡ Proceed to Buy / UPI</button>
-        <button class="btn btn-secondary" onclick="clearCart()">Clear</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Create Account Modal -->
-  <div class="modal-backdrop" id="createAccountModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>👤 Create Account</h3>
-        <button class="close-x" onclick="closeModal('createAccountModal')">✕</button>
-      </div>
-      <div class="form-group">
-        <label>Full Name</label>
-        <input type="text" id="regName" class="form-control" placeholder="Enter your name" />
-      </div>
-      <div class="form-group">
-        <label>Mobile Number</label>
-        <input type="tel" id="regPhone" class="form-control" placeholder="Enter mobile number" />
-      </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="completeAccountLogin()">Create Account & Login</button>
-    </div>
-  </div>
-
-  <!-- "You" Modal with Followers & Following -->
-  <div class="modal-backdrop" id="youModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>👤 You — Account</h3>
-        <button class="close-x" onclick="closeModal('youModal')">✕</button>
-      </div>
-      <div class="item-card">
-        <div style="font-size:15px; font-weight:800;" id="youUserName">User</div>
-        <div style="font-size:12px; color:var(--text-muted);" id="youUserPhone">Phone</div>
-        <div id="ownerBadgeInYou" style="display:none; margin-top:6px;">
-          <span class="badge gold">👑 Owner Access</span>
+        <div class="item-row">
+          <strong>BharatBenz 1617R Heavy Commercial Truck</strong>
+          <div style="font-size:12px;color:var(--muted);">All India Permit • New Tyres</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+            <span class="price-tag">₹14,20,000</span>
+            <button class="btn btn-sm btn-gold" onclick="alert('Owner Contact: +91 9778197726')">Contact Seller</button>
+          </div>
         </div>
       </div>
 
-      <div class="stats-grid">
-        <div>
-          <div class="stat-num" id="youPostsCount">0</div>
-          <div class="stat-label">Items</div>
+      <!-- FOOD & 5 SPECIAL RECIPES WITH READ ALOUD -->
+      <div id="secFood" class="card hub-sec hidden">
+        <div class="section-title">🍛 Kerala Food & 5 Special Recipes</div>
+        <div id="recipesList"></div>
+      </div>
+
+      <!-- KIDS A-Z MULTI-LANGUAGE AUDIO LEARNING -->
+      <div id="secKids" class="card hub-sec hidden">
+        <div class="section-title">🔤 Kids A–Z Audio Alphabet Board</div>
+        <p style="font-size:12px;color:var(--muted);">ഏതെങ്കിലും അക്ഷരത്തിൽ തൊട്ടാൽ ശബ്ദത്തിൽ വായിച്ചു കേൾപ്പിക്കും:</p>
+        <div class="az-grid" id="azBoard"></div>
+      </div>
+
+      <!-- 31-DAY ₹1 BOOKS & LIVE CLASSES -->
+      <div id="secBooks" class="card hub-sec hidden">
+        <div class="section-title">📚 31-Day ₹1 Books & Live Classes</div>
+        <div class="item-row">
+          <strong>AI Video, Music & Website Creation Masterclass (31 Days)</strong>
+          <div style="font-size:12px;color:var(--muted);">മലയാളത്തിൽ പഠിക്കാം • Daily Live & Notes</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+            <span class="price-tag">₹1 / 31 Days</span>
+            <button class="btn btn-sm btn-gold" onclick="openHubSection('secPay')">Subscribe ₹1</button>
+          </div>
         </div>
-        <div>
-          <div class="stat-num" id="youFollowersCount">0</div>
-          <div class="stat-label">Followers</div>
+      </div>
+
+      <!-- REELS & AI ENTERTAINMENT -->
+      <div id="secReels" class="card hub-sec hidden">
+        <div class="section-title">🎬 Reels, AI Songs & Moral Stories</div>
+        <div class="item-row">
+          <strong>Zeban Bhai & Sheru Bhai — Malayalam AI Action Series</strong>
+          <div style="font-size:12px;color:var(--muted);">MADEENA VLOGE Original • HD Vertical Reel</div>
         </div>
-        <div>
-          <div class="stat-num" id="youFollowingCount">0</div>
-          <div class="stat-label">Following</div>
+        <div class="item-row">
+          <strong>Kerala Chenda Fusion & Festival AI Anthem</strong>
+          <div style="font-size:12px;color:var(--muted);">Produced by Aether AI Creative</div>
         </div>
       </div>
 
-      <button class="btn btn-accent" id="youLiveUsersBtn" style="width:100%; display:none; margin-bottom:8px;" onclick="closeModal('youModal'); openOwnerUsersPanel()">
-        👑 View All Live Users & Details
-      </button>
-      <button class="btn btn-primary" id="youEditWebsiteBtn" style="width:100%; display:none; margin-bottom:8px;" onclick="closeModal('youModal'); openModal('editModal')">
-        ✏️ Edit Website
-      </button>
-      <button class="btn btn-secondary" style="width:100%; color:#ef4444;" onclick="logoutAccount()">Logout</button>
+      <!-- RECHARGE, ₹1 SUBSCRIPTION & SAVED QR -->
+      <div id="secPay" class="card hub-sec hidden">
+        <div class="section-title">💳 Recharge, ₹1 Subscription & UPI QR</div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+          3 മാസത്തെ സൗജന്യ ട്രയലിന് ശേഷമുള്ള ₹1 സബ്‌സ്ക്രിപ്ഷനും ബുക്കുകൾക്കും താഴെ കാണുന്ന UPI ID-യിലേക്ക് പണമടയ്ക്കാം:
+        </p>
+        <div style="background:#060a14;border:1px solid var(--gold);border-radius:10px;padding:12px;text-align:center;">
+          <div style="font-size:12px;color:var(--gold);font-weight:800;">OFFICIAL UPI ID (MUHAMMED ADHIL)</div>
+          <div style="font-size:15px;font-weight:900;color:#fff;margin:6px 0;">muhammedadhilca2007-1@okaxis</div>
+          <button class="btn btn-sm btn-gold" onclick="navigator.clipboard.writeText('muhammedadhilca2007-1@okaxis');alert('UPI ID കോപ്പി ചെയ്തു!')">Copy UPI ID</button>
+        </div>
+      </div>
+
+      <!-- JOBS & HEALTH TRACKER -->
+      <div id="secJobs" class="card hub-sec hidden">
+        <div class="section-title">💼 Local Jobs & Health Water/Step Tracker</div>
+        <div class="item-row">
+          <strong>Ernakulam / Kothamangalam Retail & Delivery Openings</strong>
+          <div style="font-size:12px;color:var(--muted);">Apply directly via BAZAARO Hub</div>
+        </div>
+        <div class="item-row">
+          <strong>Daily Health Hydration Reminder</strong>
+          <div style="font-size:12px;color:var(--green);">✅ ഇന്നത്തെ ലക്ഷ്യം: 8 ഗ്ലാസ് വെള്ളം കുടിക്കുക.</div>
+        </div>
+      </div>
     </div>
+
+    <!-- 2. PUBLIC & ACCEPTED FEED TAB -->
+    <div id="viewFeed" class="hidden">
+      <div class="card">
+        <div class="section-title">✍️ പുതിയ പോസ്റ്റ് ഇടുക (നിങ്ങളുടെ അക്കൗണ്ടിൽ മാത്രം)</div>
+        <textarea id="postInputText" rows="2" placeholder="നിങ്ങളുടെ പോസ്റ്റ്, പരസ്യം അല്ലെങ്കിൽ വിശേഷങ്ങൾ എഴുതുക..."></textarea>
+        <input type="text" id="postInputCat" placeholder="വിഭാഗം (ഉദാ: Vehicles, Shopping, News, Reels)" />
+        <button class="btn" style="width:100%;" onclick="submitUserPost()">പോസ്റ്റ് പ്രസിദ്ധീകരിക്കുക</button>
+      </div>
+      <div class="section-title" style="color:var(--gold);">📰 ഫീഡ് (നിങ്ങളുടെയും Accept ചെയ്തവരുടെയും പോസ്റ്റുകൾ)</div>
+      <div id="feedContainer"></div>
+    </div>
+
+    <!-- 3. FOLLOW REQUESTS, ACCEPT & PRIVATE ACCOUNTS TAB -->
+    <div id="viewFollow" class="hidden">
+      <div class="card">
+        <div class="section-title">🔔 Follow Requests <span id="reqBadge" class="badge">0</span></div>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">
+          നിങ്ങൾ Accept ചെയ്താൽ മാത്രമേ മറ്റുള്ളവർക്ക് നിങ്ങളുടെ Followers എണ്ണവും Posts എണ്ണവും കാണാനും Message അയക്കാനും സാധിക്കുകയുള്ളൂ.
+        </p>
+        <div id="requestsBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="color:var(--gold);">👥 BAZAARO യൂസർമാർ (Follow & Profile)</div>
+        <div id="usersDirectory"></div>
+      </div>
+
+      <div id="otherProfileCard" class="card hidden" style="border-color:var(--cyan);"></div>
+    </div>
+
+    <!-- 4. PRIVATE MESSAGES TAB -->
+    <div id="viewChat" class="hidden">
+      <div class="card">
+        <div class="section-title">💬 പ്രൈവറ്റ് മെസ്സേജുകൾ (Accepted Friends)</div>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">
+          Follow Request Accept ചെയ്ത അക്കൗണ്ടുകളുമായി മാത്രമേ ഇവിടെ മെസ്സേജ് അയക്കാൻ കഴിയുകയുള്ളൂ.
+        </p>
+        <select id="chatUserSelect" onchange="loadChatHistory()"></select>
+        <div id="chatMessagesArea" style="background:#050811;border:1px solid var(--border);border-radius:10px;padding:10px;height:210px;overflow-y:auto;margin-bottom:8px;"></div>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="chatMsgInput" placeholder="മെസ്സേജ് എഴുതുക..." style="margin:0;" />
+          <button class="btn" onclick="sendPrivateMsg()">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. MY PROFILE TAB (STRICTLY USER-SPECIFIC POST COUNT) -->
+    <div id="viewProfile" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <h3 id="profName" style="color:var(--cyan);">Name</h3>
+            <div id="profPhone" style="font-size:12px;color:var(--muted);">Phone</div>
+          </div>
+          <button class="btn btn-sm btn-danger" onclick="logoutAccount()">Logout</button>
+        </div>
+
+        <div class="stats-grid">
+          <div>
+            <div class="stat-num" id="profPostCount">0</div>
+            <div class="stat-lbl">My Posts</div>
+          </div>
+          <div>
+            <div class="stat-num" id="profFollowerCount">0</div>
+            <div class="stat-lbl">Followers</div>
+          </div>
+          <div>
+            <div class="stat-num" id="profFollowingCount">0</div>
+            <div class="stat-lbl">Following</div>
+          </div>
+        </div>
+
+        <div id="trialBanner" style="font-size:12px;background:rgba(16,185,129,0.12);border:1px solid #10b981;padding:8px;border-radius:8px;color:#6ee7b7;margin-bottom:10px;"></div>
+
+        <div class="section-title" style="font-size:13px;color:var(--gold);">📌 ഞാൻ പോസ്റ്റ് ചെയ്തവ മാത്രം (My Own Posts)</div>
+        <div id="myPostsContainer"></div>
+      </div>
+    </div>
+
   </div>
 
-  <!-- Owner Edit Modal -->
-  <div class="modal-backdrop" id="editModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>✏️ Edit Website (Owner Only)</h3>
-        <button class="close-x" onclick="closeModal('editModal')">✕</button>
-      </div>
-      <div class="form-group">
-        <label>Website Name</label>
-        <input type="text" id="inputSiteName" class="form-control" />
-      </div>
-      <div class="form-group">
-        <label>Hero Headline</label>
-        <input type="text" id="inputHeroTitle" class="form-control" />
-      </div>
-      <div class="form-group">
-        <label>Owner Line</label>
-        <input type="text" id="inputBossTag" class="form-control" />
-      </div>
-      <div class="form-group">
-        <label>Description</label>
-        <textarea id="inputSiteDesc" class="form-control" rows="2"></textarea>
-      </div>
-      <div class="form-group">
-        <label>UPI ID</label>
-        <input type="text" id="inputUpi" class="form-control" />
-      </div>
-      <div class="form-group">
-        <label>Upload Logo / Photo</label>
-        <input type="file" id="inputLogoFile" accept="image/*" class="form-control" onchange="previewLogoFile(event)" />
-      </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="saveSiteSettings()">💾 Save Website Changes</button>
-    </div>
-  </div>
-
-  <!-- Add / Edit Item / Reel / Gallery Video Modal -->
-  <div class="modal-backdrop" id="postModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="postModalHeading">🛒 Sell / Add Item</h3>
-        <button class="close-x" onclick="closeModal('postModal')">✕</button>
-      </div>
-      <input type="hidden" id="editingItemId" value="" />
-      <div class="form-group">
-        <label>Category</label>
-        <select id="postCategory" class="form-control">
-          <option value="PRODUCTS">🛒 Sell Products</option>
-          <option value="FOOD">🍲 Food & 5 Detailed Recipes</option>
-          <option value="REELS">🎬 Reels & Gallery Videos</option>
-          <option value="CARTOON_SONGS">🎶 Cartoon Videos & Songs</option>
-          <option value="VEHICLES">🚗 Vehicles</option>
-          <option value="SHOP">🛍️ Shop & Store (Affiliate Links)</option>
-          <option value="BOOKS">📘 ₹1 Books & Classes</option>
-          <option value="JOBS">💼 Jobs & Services</option>
-          <option value="NEWS">📰 News & Updates</option>
-          <option value="HEALTH">❤️ Health & Doctors</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Video / Product / Item Title</label>
-        <input type="text" id="postTitle" class="form-control" placeholder="Enter Video Title or Item Name" />
-      </div>
-      <div class="form-group">
-        <label>Price (₹) / Tag</label>
-        <input type="text" id="postPrice" class="form-control" placeholder="e.g., Reel / ₹299 / Recipe" />
-      </div>
-      <div class="form-group">
-        <label>Video / Reel / Store Link (Optional)</label>
-        <input type="url" id="postProductLink" class="form-control" placeholder="https://..." />
-      </div>
-      <div class="form-group">
-        <label>Select Video or Photos from Gallery (Up to 6)</label>
-        <input type="file" id="postPhotoFiles" accept="video/*,image/*" multiple class="form-control" onchange="handleMultipleMediaUpload(event)" />
-      </div>
-      <div class="form-group">
-        <label>Or Photo / Video Links (Up to 6 links — one per line)</label>
-        <textarea id="postPhotoUrls" class="form-control" rows="2" placeholder="https://..." oninput="handlePhotoUrlsInput(event)"></textarea>
-      </div>
-      <div class="photo-preview-grid" id="postPhotoPreviewGrid"></div>
-      <div class="form-group" style="margin-top:8px;">
-        <label>Creator / Seller Name & Contact</label>
-        <input type="text" id="postSellerContact" class="form-control" placeholder="Name & Phone number" />
-      </div>
-      <div class="form-group">
-        <label>Video / Item Description</label>
-        <textarea id="postContent" class="form-control" rows="4" placeholder="Write complete video description, details, or recipe..."></textarea>
-      </div>
-      <button class="btn btn-success" id="savePostBtn" style="width:100%;" onclick="savePublicPost()">Publish Live</button>
-    </div>
-  </div>
-
-  <!-- Navi QR & UPI Modal -->
-  <div class="modal-backdrop" id="qrModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>📱 Navi QR Code & UPI</h3>
-        <button class="close-x" onclick="closeModal('qrModal')">✕</button>
-      </div>
-      <div class="qr-card-box">
-        <div style="font-size:15px; font-weight:900; color:#10b981;">n navi</div>
-        <div style="font-size:11px; color:#475569; margin-top:2px;">Pay using any UPI app • G Pay • PhonePe • Paytm • navi</div>
-        <div class="qr-matrix-grid" id="naviQrMatrixGrid"></div>
-        <div style="font-size:14px; font-weight:800; margin-top:6px;">Mr Muhammed Adil C A</div>
-        <div style="font-size:12.5px; font-weight:700; color:#334155; margin-top:2px;" id="qrUpiDisplay">UPI ID : 9778197726@naviaxis</div>
-      </div>
-      <div style="margin-top:10px; display:flex; gap:8px;">
-        <a id="upiPayAppLink" href="upi://pay?pa=9778197726@naviaxis&pn=Mr%20Muhammed%20Adil%20C%20A&cu=INR" class="btn btn-success" style="flex:1;">⚡ Pay via UPI App</a>
-        <button class="btn btn-secondary" onclick="copyUpiId()">📋 Copy UPI</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Owner Verification Modal -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>🛡️ Owner Verification</h3>
-        <button class="close-x" onclick="closeModal('adminModal')">✕</button>
-      </div>
-      <div class="form-group">
-        <label>Enter Owner Mobile Number</label>
-        <input type="tel" id="adminVerifyPhone" class="form-control" placeholder="9778197726" />
-      </div>
-      <button class="btn btn-accent" style="width:100%;" onclick="verifyOwnerAccess()">Unlock Owner Panel</button>
-    </div>
+  <!-- BOTTOM NAVIGATION -->
+  <div id="navBar" class="bottom-nav hidden">
+    <button class="nav-btn active" onclick="switchMainView('Hub', this)">🏪<span>Super Hub</span></button>
+    <button class="nav-btn" onclick="switchMainView('Feed', this)">📰<span>Feed</span></button>
+    <button class="nav-btn" onclick="switchMainView('Follow', this)">👥<span>Follow</span></button>
+    <button class="nav-btn" onclick="switchMainView('Chat', this)">💬<span>Messages</span></button>
+    <button class="nav-btn" onclick="switchMainView('Profile', this)">👤<span>My Profile</span></button>
   </div>
 
   <script>
-    const DB_URL = "https://bazaaro-c507b-default-rtdb.firebaseio.com";
-    const OWNER_NUMBERS = ["9778197726", "7012253516"];
-    const MAX_PHOTOS = 6;
-    const STORAGE_KEY = "bazaaro_fast_v10";
+    // 1. LIVE COLORFUL 3D CLOCK & DATE
+    function runClock() {
+      const d = new Date();
+      document.getElementById('clockTime').innerText = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('clockDate').innerText = d.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+    }
+    setInterval(runClock, 1000);
+    runClock();
 
-    const I18N = {
-      en: { dir: "ltr", searchPlaceholder: "Search Meesho, Flipkart, Myntra, Amazon, food, reels...", sellBtn: "+ Sell", addItemBtn: "+ Add Item", addToCart: "🛒 Cart", detailsBuy: "🔍 Details & Play", editBtn: "✏️ Edit", removeBtn: "Remove", navHome: "Home", navCart: "Cart" },
-      ml: { dir: "ltr", searchPlaceholder: "Meesho, Flipkart, Myntra, Amazon, ഫുഡ്, റീൽസ് തിരയുക...", sellBtn: "+ വിൽക്കുക", addItemBtn: "+ ചേർക്കുക", addToCart: "🛒 കാർട്ട്", detailsBuy: "🔍 വിവരങ്ങൾ & പ്ലേ", editBtn: "✏️ എഡിറ്റ്", removeBtn: "നീക്കം", navHome: "ഹോം", navCart: "കാർട്ട്" },
-      hi: { dir: "ltr", searchPlaceholder: "Meesho, Flipkart, Myntra, Amazon, खाना, रील्स खोजें...", sellBtn: "+ बेचें", addItemBtn: "+ जोड़ें", addToCart: "🛒 कार्ट", detailsBuy: "🔍 विवरण और चलाएं", editBtn: "✏️ संपादित", removeBtn: "हटाएं", navHome: "होम", navCart: "कार्ट" },
-      ta: { dir: "ltr", searchPlaceholder: "Meesho, Flipkart, Myntra, Amazon, உணவு, ரீல்ஸ்...", sellBtn: "+ விற்க", addItemBtn: "+ சேர்க்க", addToCart: "🛒 கார்ட்", detailsBuy: "🔍 விவரம் & இயக்கு", editBtn: "✏️ திருத்து", removeBtn: "நீக்கு", navHome: "முகப்பு", navCart: "கார்ட்" },
-      kn: { dir: "ltr", searchPlaceholder: "Meesho, Flipkart, Myntra, Amazon ಹುಡುಕಿ...", sellBtn: "+ ಮಾರಾಟ", addItemBtn: "+ ಸೇರಿಸಿ", addToCart: "🛒 ಕಾರ್ಟ್", detailsBuy: "🔍 ವಿವರ & ಪ್ಲೇ", editBtn: "✏️ ತಿದ್ದು", removeBtn: "ತೆಗೆ", navHome: "ಮುಖಪುಟ", navCart: "ಕಾರ್ಟ್" },
-      te: { dir: "ltr", searchPlaceholder: "Meesho, Flipkart, Myntra, Amazon వెతకండి...", sellBtn: "+ అమ్మండి", addItemBtn: "+ జోడించండి", addToCart: "🛒 కార్ట్", detailsBuy: "🔍 వివరాలు & ప్లే", editBtn: "✏️ మార్చండి", removeBtn: "తొలగించు", navHome: "హోమ్", navCart: "కార్ట్" },
-      ar: { dir: "rtl", searchPlaceholder: "ابحث في Meesho وFlipkart وMyntra وAmazon...", sellBtn: "+ بيع", addItemBtn: "+ إضافة", addToCart: "🛒 السلة", detailsBuy: "🔍 التفاصيل وتشغيل", editBtn: "✏️ تعديل", removeBtn: "حذف", navHome: "الرئيسية", navCart: "السلة" }
-    };
-
-    const CAT_LABELS = {
-      ALL: "🌐 All Items",
-      PRODUCTS: "🛒 Products",
-      FOOD: "🍲 Food & 5 Detailed Recipes",
-      REELS: "🎬 Reels & Gallery Videos",
-      CARTOON_SONGS: "🎶 Cartoon Videos & Songs",
-      VEHICLES: "🚗 Vehicles",
-      SHOP: "🛍️ Shop & Store",
-      BOOKS: "📘 ₹1 Books",
-      JOBS: "💼 Jobs",
-      NEWS: "📰 News",
-      HEALTH: "❤️ Health"
-    };
-
-    const CATEGORY_DEFAULT_IMAGES = {
-      PRODUCTS: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=60",
-      FOOD: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=60&w=600&auto=format&fit=crop",
-      REELS: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=600&q=60",
-      CARTOON_SONGS: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=60",
-      VEHICLES: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=60",
-      SHOP: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=60",
-      BOOKS: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=60",
-      JOBS: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=60",
-      NEWS: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=60",
-      HEALTH: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=60"
-    };
-
-    const starterItems = [
-      {
-        id: "food_1_biriyani",
-        cat: "FOOD",
-        title: "1. ചിക്കൻ ബിരിയാണി (Chicken Biryani) — വിശദമായ പാചകക്കുറിപ്പ്",
-        price: "Recipe 1 / 5",
-        link: "",
-        videoSrc: "",
-        photos: ["https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=60"],
-        descMl: "ചേരുവകൾ:\n• കൈമ / ജീരകശാല / ബസ്മതി അരി - 1 കിലോ\n• ചിക്കൻ - 1 കിലോ, സവാള - 4 എണ്ണം, തക്കാളി - 2 എണ്ണം\n• ഇഞ്ചി-വെളുത്തുള്ളി പേസ്റ്റ് - 2 ടേബിൾസ്പൂൺ, പച്ചമുളക് - 5 എണ്ണം\n• തൈര് - ½ കപ്പ്, മല്ലിയില, പുതിനയില, നാരങ്ങാനീര്, നെയ്യ്, ബിരിയാണി മസാല\n\nതയ്യാറാക്കുന്ന വിധം:\n1. സവാള ഗോൾഡൻ ബ്രൗൺ നിറമാകുന്നതുവരെ വറുത്ത് പകുതി മാറ്റിവെക്കുക.\n2. ഇഞ്ചി-വെളുത്തുള്ളി പേസ്റ്റ്, പച്ചമുളക്, തക്കാളി എന്നിവ ചേർത്ത് വഴറ്റുക.\n3. മസാലപ്പൊടികൾ, ഉപ്പ്, തൈര്, മല്ലി-പുതിനയില, ചിക്കൻ എന്നിവ ചേർത്ത് വേവിക്കുക.\n4. തിളച്ച വെള്ളത്തിൽ സുഗന്ധവ്യഞ്ജനങ്ങളും ഉപ്പും ചേർത്ത് അരി 80% വേവിച്ച് ഊറ്റുക.\n5. ചിക്കൻ മസാലയ്ക്ക് മുകളിൽ ചോറ് നിരത്തി നെയ്യും വറുത്ത സവാളയും ചേർത്ത് 15 മിനിറ്റ് ദം ചെയ്യുക.",
-        descEn: "Ingredients: Kaima/Basmati rice 1kg, Chicken 1kg, Onions 4, Tomatoes 2, Ginger-garlic paste 2 tbsp, Green chilies 5, Curd ½ cup, Coriander & mint, ghee, biryani masala.\nMethod: Fry onions; sauté ginger-garlic & tomatoes; cook spiced chicken with curd & herbs; layer 80% cooked rice with ghee & fried onions and dum-cook 15 mins.",
-        by: "MUHAMMED ADHIL • 9778197726"
-      },
-      {
-        id: "food_2_mandi",
-        cat: "FOOD",
-        title: "2. കുഴിമന്തി (Kuzhi Mandi) — വിശദമായ പാചകക്കുറിപ്പ്",
-        price: "Recipe 2 / 5",
-        link: "",
-        videoSrc: "",
-        photos: ["https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=60&w=600&auto=format&fit=crop"],
-        descMl: "ചേരുവകൾ:\n• ബസ്മതി അരി - 1 കിലോ, ചിക്കൻ - 1.5 കിലോ\n• മന്തി മസാല, കുരുമുളക്, ഏലക്ക, ഗ്രാമ്പൂ, കറുവപ്പട്ട, ഉണക്ക നാരങ്ങ (ലൂമി), ക്യാപ്സിക്കം, പച്ചമുളക്, എണ്ണ, നെയ്യ്, ചാർക്കോൾ\n\nതയ്യാറാക്കുന്ന വിധം:\n1. ചിക്കനിൽ ഉപ്പ്, മഞ്ഞൾ, മന്തി മസാല, വെളുത്തുള്ളി പേസ്റ്റ്, എണ്ണ എന്നിവ പുരട്ടി 1 മണിക്കൂർ വെക്കുക.\n2. സുഗന്ധവ്യഞ്ജനങ്ങൾ ഇട്ട വെള്ളത്തിൽ ബസ്മതി അരി 70% വേവിച്ച് ഊറ്റുക.\n3. ചിക്കൻ വേവിച്ച് മുകളിൽ അരി നിരത്തി നെയ്യും ക്യാപ്സിക്കവും പച്ചമുളകും വെച്ച് 15 മിനിറ്റ് ദം ചെയ്യുക.\n4. കത്തുന്ന ചാർക്കോളിൽ നെയ്യ് ഒഴിച്ച് 3 മിനിറ്റ് അടച്ചുവെച്ച് സ്മോക്ക് ചെയ്യുക.",
-        descEn: "Ingredients: Basmati rice 1kg, Chicken 1.5kg, Mandi spices, black pepper, dried lime, capsicum, green chili, oil, ghee, charcoal.\nMethod: Marinate chicken; cook chicken and layer with 70% boiled rice; dum-cook 15 mins and smoke with charcoal + ghee.",
-        by: "MUHAMMED ADHIL • 9778197726"
-      },
-      {
-        id: "food_3_alfaham",
-        cat: "FOOD",
-        title: "3. അൽഫാം ചിക്കൻ (Alfaham Chicken) — വിശദമായ പാചകക്കുറിപ്പ്",
-        price: "Recipe 3 / 5",
-        link: "",
-        videoSrc: "",
-        photos: ["https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=60"],
-        descMl: "ചേരുവകൾ:\n• ചിക്കൻ - 1 കിലോ, കട്ടത്തൈര് - ½ കപ്പ്, ഇഞ്ചി-വെളുത്തുള്ളി പേസ്റ്റ് - 2 ടേബിൾസ്പൂൺ\n• മുളകുപൊടി, കുരുമുളകുപൊടി, ജീരകപ്പൊടി, ഗരം മസാല, നാരങ്ങാനീര്, ഓയിൽ, ഉപ്പ്\n\nതയ്യാറാക്കുന്ന വിധം:\n1. തൈരും മസാലപ്പൊടികളും നാരങ്ങാനീരും എണ്ണയും ഉപ്പും ചേർത്ത് പേസ്റ്റ് തയ്യാറാക്കുക.\n2. വരഞ്ഞ ചിക്കനിൽ മസാല പുരട്ടി 2-4 മണിക്കൂർ ഫ്രിഡ്ജിൽ വെക്കുക.\n3. ഗ്രില്ലിലോ കനലിലോ ഓവനിലോ തിരിച്ചും മറിച്ചും ഇട്ട് ഓയിൽ ബ്രഷ് ചെയ്ത് ചുട്ടെടുക്കുക.",
-        descEn: "Ingredients: Chicken 1kg, Curd ½ cup, Ginger-garlic paste 2 tbsp, Chili powder, pepper, cumin, garam masala, lemon juice, oil, salt.\nMethod: Marinate slit chicken 2–4 hours and grill over charcoal or oven with oil basting until cooked.",
-        by: "MUHAMMED ADHIL • 9778197726"
-      },
-      {
-        id: "food_4_pollichathu",
-        cat: "FOOD",
-        title: "4. ചിക്കൻ പൊള്ളിച്ചത് (Chicken Pollichathu) — വിശദമായ പാചകക്കുറിപ്പ്",
-        price: "Recipe 4 / 5",
-        link: "",
-        videoSrc: "",
-        photos: ["https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=60"],
-        descMl: "ചേരുവകൾ:\n• ചിക്കൻ - 750 ഗ്രാം, ചെറിയ ഉള്ളി - 20 എണ്ണം, സവാള - 2 എണ്ണം\n• തക്കാളി - 2 എണ്ണം, ഇഞ്ചി-വെളുത്തുള്ളി, പച്ചമുളക്, കറിവേപ്പില, മസാലപ്പൊടികൾ\n• കട്ടിയുള്ള തേങ്ങാപ്പാൽ - ½ കപ്പ്, വെളിച്ചെണ്ണ, വാട്ടിയ വാഴയില\n\nതയ്യാറാക്കുന്ന വിധം:\n1. ചിക്കനിൽ ഉപ്പും മുളകും മഞ്ഞളും പുരട്ടി വെളിച്ചെണ്ണയിൽ പകുതി വറുത്ത് മാറ്റുക.\n2. ചെറിയ ഉള്ളി, സവാള, ഇഞ്ചി-വെളുത്തുള്ളി, തക്കാളി, കറിവേപ്പില, മസാലപ്പൊടികൾ എന്നിവ വഴറ്റി തേങ്ങാപ്പാലും വറുത്ത ചിക്കനും ചേർത്ത് കുറുകിക്കുക.\n3. വാഴയിലയിൽ പൊതിഞ്ഞ് തവയിൽ വെളിച്ചെണ്ണ ഒഴിച്ച് ഇരുവശവും പൊള്ളിക്കുക.",
-        descEn: "Ingredients: Chicken 750g, Shallots 20, Onions 2, Tomatoes 2, Ginger-garlic, green chili, curry leaves, spices, thick coconut milk ½ cup, coconut oil, banana leaf.\nMethod: Shallow-fry chicken; simmer masala with coconut milk & chicken; wrap in banana leaf and roast on tawa.",
-        by: "MUHAMMED ADHIL • 9778197726"
-      },
-      {
-        id: "food_5_juices_shakes",
-        cat: "FOOD",
-        title: "5. ജ്യൂസുകൾ & ഷേക്കുകൾ (Juices & Shakes) — വിശദമായ പാചകക്കുറിപ്പ്",
-        price: "Recipe 5 / 5",
-        link: "",
-        videoSrc: "",
-        photos: ["https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=60"],
-        descMl: "1) ഷാർജ / ചോക്ലേറ്റ് ഷേക്ക്:\n• കട്ടപ്പാൽ - 500ml, പഴം - 2 എണ്ണം, ബൂസ്റ്റ് / കൊക്കോ പൗഡർ - 2 ടേബിൾസ്പൂൺ, പഞ്ചസാര, ഐസ്ക്രീം, അണ്ടിപ്പരിപ്പ്.\n• മിക്സിയിൽ നന്നായി ബ്ലെൻഡ് ചെയ്ത് ഐസ്ക്രീമും നട്സും ചേർത്ത് വിളമ്പുക.\n\n2) ഫ്രഷ് ഫ്രൂട്ട് ജ്യൂസ്:\n• പഴം/മാങ്ങ/പൈനാപ്പിൾ/തണ്ണിമത്തൻ കഷ്ണങ്ങൾ, തണുത്ത വെള്ളം, പഞ്ചസാര, നാരങ്ങാനീര്, ഐസ് ക്യൂബ്സ് എന്നിവ ബ്ലെൻഡ് ചെയ്ത് അരിച്ച് കുടിക്കാം.",
-        descEn: "1) Sharjah/Chocolate Shake: Blend 500ml frozen milk, 2 bananas, 2 tbsp Boost/cocoa, sugar; top with ice cream & nuts.\n2) Fresh Fruit Juices: Blend fresh fruit pieces, chilled water, sugar, lemon juice & ice cubes; strain and serve cold.",
-        by: "MUHAMMED ADHIL • 9778197726"
-      }
+    // 2. RECIPES & KIDS A-Z DATA
+    const RECIPES = [
+      { title: '1. Malabar Chicken Biryani (ചിക്കൻ ബിരിയാണി)', desc: 'കൈമ അരി, മസാലയിൽ വേവിച്ച ചിക്കൻ, നെയ്യ്, വറുത്ത ഉള്ളി എന്നിവ ചേർത്ത തനത് മലബാർ ബിരിയാണി.' },
+      { title: '2. Arabian Kuzhi Mandi (കുഴി മന്തി)', desc: 'ബസ്മതി റൈസും സ്മോക്കി ചിക്കനും മയോണൈസും തക്കാളി ചട്ണിയും ചേർന്ന സ്പെഷ്യൽ മന്തി.' },
+      { title: '3. Charcoal Alfaham Chicken (അൽഫാം ചിക്കൻ)', desc: 'പ്രത്യേക അറബിക് മസാല പുരട്ടി കനലിൽ ചുട്ടെടുത്ത രുചികരമായ അൽഫാം.' },
+      { title: '4. Kerala Chicken Pollichathu (ചിക്കൻ പൊള്ളിച്ചത്)', desc: 'വാഴയിലയിൽ തേങ്ങാപ്പാലും കുരുമുളകും ചേർത്ത് പൊള്ളിച്ചെടുത്ത നാടൻ വിഭവം.' },
+      { title: '5. Fresh Fruit Juices & Shakes (ജ്യൂസ് & ഷേക്ക്)', desc: 'പൈനാപ്പിൾ, മാംഗോ, ഷാർജ ഷേക്ക് എന്നിവ തണുപ്പോടെ തയ്യാറാക്കാം.' }
     ];
 
-    const KIDS_ALPHABETS = {
-      en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((ch, idx) => ({
-        big: `${ch}${ch.toLowerCase()}`,
-        sub: `Say: "${ch}"`,
-        speak: ch,
-        freq: 330 + (idx % 12) * 26
-      })),
-      ml: [
-        { big: "അ", sub: "A", speak: "അ" }, { big: "ആ", sub: "Aa", speak: "ആ" }, { big: "ഇ", sub: "I", speak: "ഇ" }, { big: "ഈ", sub: "Ee", speak: "ഈ" },
-        { big: "ഉ", sub: "U", speak: "ഉ" }, { big: "ഊ", sub: "Oo", speak: "ഊ" }, { big: "ഋ", sub: "Ru", speak: "ഋ" }, { big: "എ", sub: "E", speak: "എ" },
-        { big: "ഏ", sub: "Ae", speak: "ഏ" }, { big: "ഐ", sub: "Ai", speak: "ഐ" }, { big: "ഒ", sub: "O", speak: "ഒ" }, { big: "ഓ", sub: "Oo", speak: "ഓ" },
-        { big: "ഔ", sub: "Au", speak: "ഔ" }, { big: "ക", sub: "Ka", speak: "ക" }, { big: "ഖ", sub: "Kha", speak: "ഖ" }, { big: "ഗ", sub: "Ga", speak: "ഗ" },
-        { big: "ഘ", sub: "Gha", speak: "ഘ" }, { big: "ങ", sub: "Nga", speak: "ങ" }, { big: "ച", sub: "Cha", speak: "ച" }, { big: "ഛ", sub: "Chha", speak: "ഛ" },
-        { big: "ജ", sub: "Ja", speak: "ജ" }, { big: "ഝ", sub: "Jha", speak: "ഝ" }, { big: "ഞ", sub: "Nya", speak: "ഞ" }, { big: "ട", sub: "Ta", speak: "ട" },
-        { big: "ഠ", sub: "Tha", speak: "ഠ" }, { big: "ഡ", sub: "Da", speak: "ഡ" }, { big: "ഢ", sub: "Dha", speak: "ഢ" }, { big: "ണ", sub: "Na", speak: "ണ" },
-        { big: "ത", sub: "Tha", speak: "ത" }, { big: "ഥ", sub: "Thha", speak: "ഥ" }, { big: "ദ", sub: "Da", speak: "ദ" }, { big: "ധ", sub: "Dha", speak: "ധ" },
-        { big: "ന", sub: "Na", speak: "ന" }, { big: "പ", sub: "Pa", speak: "പ" }, { big: "ഫ", sub: "Pha", speak: "ഫ" }, { big: "ബ", sub: "Ba", speak: "ബ" },
-        { big: "ഭ", sub: "Bha", speak: "ഭ" }, { big: "മ", sub: "Ma", speak: "മ" }, { big: "യ", sub: "Ya", speak: "യ" }, { big: "ര", sub: "Ra", speak: "ര" },
-        { big: "ല", sub: "La", speak: "ല" }, { big: "വ", sub: "Va", speak: "വ" }, { big: "ശ", sub: "Sha", speak: "ശ" }, { big: "ഷ", sub: "Shha", speak: "ഷ" },
-        { big: "സ", sub: "Sa", speak: "സ" }, { big: "ഹ", sub: "Ha", speak: "ഹ" }, { big: "ള", sub: "Lla", speak: "ള" }, { big: "ഴ", sub: "Zha", speak: "ഴ" },
-        { big: "റ", sub: "Rra", speak: "റ" }
-      ],
-      hi: "अ आ इ ई उ ऊ ऋ ए ऐ ओ औ क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह".split(" ").map(ch => ({ big: ch, sub: "Hindi", speak: ch })),
-      ta: "அ ஆ இ ஈ உ ஊ எ ஏ ஐ ஒ ஓ ஔ க ங ச ஞ ட ண த ந ப ம ய ர ல வ ழ ள ற ன".split(" ").map(ch => ({ big: ch, sub: "Tamil", speak: ch })),
-      kn: "ಅ ಆ ಇ ಈ ಉ ಊ ಋ ಎ ಏ ಐ ಒ ಓ ಔ ಕ ಖ ಗ ಘ ಙ ಚ ಛ ಜ ಝ ಞ ಟ ಠ ಡ ಢ ಣ ತ ಥ ದ ಧ ನ ಪ ಫ ಬ ಭ ಮ ಯ ರ ಲ ವ ಶ ಷ ಸ ಹ ಳ".split(" ").map(ch => ({ big: ch, sub: "Kannada", speak: ch })),
-      te: "అ ఆ ఇ ఈ ఉ ఊ ఋ ఎ ఏ ఐ ఒ ఓ ఔ క ఖ గ ఘ ఙ చ ఛ జ ఝ ఞ ట ಠ డ ఢ ణ త థ ద ధ న ప ఫ బ భ మ య ర ల వ శ ష స హ ళ".split(" ").map(ch => ({ big: ch, sub: "Telugu", speak: ch })),
-      ar: "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي".split(" ").map(ch => ({ big: ch, sub: "Arabic", speak: ch }))
-    };
+    function renderHubExtras() {
+      document.getElementById('recipesList').innerHTML = RECIPES.map((r, i) => `
+        <div class="item-row">
+          <strong>${r.title}</strong>
+          <p style="font-size:12px;color:var(--muted);margin:4px 0;">${r.desc}</p>
+          <button class="btn btn-sm btn-outline" onclick="speakText('${r.title}. ${r.desc}')">🔊 Read Aloud</button>
+        </div>
+      `).join('');
 
-    const defaultData = {
-      siteName: "BAZAARO",
-      heroTitle: "BAZAARO — India's Trending Public Super-Hub",
-      bossTag: "OWNER • MUHAMMED ADHIL • 9778197726",
-      siteDesc: "Owner: MUHAMMED ADHIL • 9778197726 / 7012253516 • Add your Meesho / Amazon / Flipkart / Myntra affiliate links to earn commission",
-      upi: "9778197726@naviaxis",
-      logo: "https://api.dicebear.com/7.x/shapes/svg?seed=BAZAARO",
-      lang: "en",
-      user: null,
-      isOwnerVerified: false,
-      followers: 0,
-      following: 0,
-      cart: [],
-      liveUsers: [],
-      items: starterItems
-    };
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+      document.getElementById('azBoard').innerHTML = letters.map(l =>
+        `<button class="az-btn" onclick="speakText('${l}')">${l}</button>`
+      ).join('');
+    }
+    renderHubExtras();
 
-    let state = defaultData;
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved && typeof saved === "object") state = { ...defaultData, ...saved };
-    } catch (e) {}
-
-    let currentCategory = "ALL";
-    let uploadedLogoTemp = null;
-    let postPhotosTemp = [];
-    let postVideoTemp = "";
-    let isSyncing = false;
-    let zoomLevel = 1;
-    let lastSpokenObj = { text: "A", lang: "en", label: "A" };
-    let audioCtx = null;
-
-    function renderNaviQrMatrix(upiStr) {
-      const grid = document.getElementById("naviQrMatrixGrid");
-      if (!grid) return;
-      const seedText = upiStr || "9778197726@naviaxis";
-      let hash = 2166136261;
-      for (let i = 0; i < seedText.length; i++) {
-        hash ^= seedText.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
+    function speakText(txt) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        window.speechSynthesis.speak(u);
       }
+    }
 
-      const size = 21;
-      const cells = [];
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          const isTopLeft = r < 7 && c < 7;
-          const isTopRight = r < 7 && c >= size - 7;
-          const isBottomLeft = r >= size - 7 && c < 7;
-          let dark = false;
+    function openHubSection(secId) {
+      document.querySelectorAll('.hub-sec').forEach(el => el.classList.add('hidden'));
+      document.getElementById(secId).classList.remove('hidden');
+    }
 
-          if (isTopLeft || isTopRight || isBottomLeft) {
-            const lr = isBottomLeft ? r - (size - 7) : r;
-            const lc = isTopRight ? c - (size - 7) : c;
-            const border = lr === 0 || lr === 6 || lc === 0 || lc === 6;
-            const center = lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4;
-            dark = border || center;
-          } else {
-            const mix = ((hash >>> ((r * 7 + c) % 24)) ^ (r * 31 + c * 17)) & 1;
-            dark = mix === 1;
-          }
-          cells.push(`<div class="${dark ? "qr-cell-dark" : "qr-cell-light"}"></div>`);
-        }
+    function changeLanguage(lang) {
+      const names = { ml: 'മലയാളം', en: 'English', hi: 'हिन्दी', ta: 'தமிழ்', kn: 'ಕನ್ನಡ', ar: 'العربية' };
+      alert('Language switched to: ' + names[lang]);
+    }
+
+    // 3. DATABASE WITH STRICT PER-USER POST SEPARATION
+    const EXEMPT_BOSS = ['9778197726', '7012253516'];
+
+    function setupStorage() {
+      if (!localStorage.getItem('bz_users_v2')) {
+        localStorage.setItem('bz_users_v2', JSON.stringify([
+          { phone: '9778197726', name: 'MUHAMMED ADHIL (Boss)', joined: Date.now() },
+          { phone: '9847000011', name: 'Kothamangalam Motors', joined: Date.now() },
+          { phone: '9847000022', name: 'Nellikuzhi Super Store', joined: Date.now() }
+        ]));
       }
-      grid.innerHTML = cells.join("");
-    }
-
-    function copyUpiId() {
-      const val = state.upi || "9778197726@naviaxis";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).catch(() => {});
+      if (!localStorage.getItem('bz_posts_v2')) {
+        // Boss Adhil's 5 posts belong strictly to ownerPhone '9778197726' ONLY
+        localStorage.setItem('bz_posts_v2', JSON.stringify([
+          { id: 101, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Super App', text: 'BAZAARO സൂപ്പർ ആപ്പിലേക്ക് സ്വാഗതം! ആദ്യ 3 മാസം സൗജന്യ ട്രയൽ.', time: 'Today' },
+          { id: 102, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Aether AI', text: 'വെബ്‌സൈറ്റ്, ആപ്പ്, AI വീഡിയോ, പോസ്റ്റർ, മ്യൂസിക് എന്നിവയ്ക്കായി ബന്ധപ്പെടുക.', time: 'Today' },
+          { id: 103, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Vehicles', text: 'യൂസ്ഡ് കാറുകളും ഹെവി ട്രക്കുകളും BAZAARO Vehicles വിഭാഗത്തിൽ ലഭ്യമാണ്.', time: 'Today' },
+          { id: 104, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Books', text: '₹1 രൂപയ്ക്ക് 31 ദിവസത്തെ ബുക്കുകളും ലൈവ് ക്ലാസുകളും സ്വന്തമാക്കൂ.', time: 'Today' },
+          { id: 105, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Privacy', text: 'Follow Request അയച്ച് Accept ചെയ്താൽ മാത്രമേ പ്രൊഫൈലും മെസ്സേജും തുറക്കുകയുള്ളൂ.', time: 'Today' }
+        ]));
       }
-      alert("UPI Copied: " + val);
+      if (!localStorage.getItem('bz_follows_v2')) {
+        localStorage.setItem('bz_follows_v2', JSON.stringify([]));
+      }
+      if (!localStorage.getItem('bz_chats_v2')) {
+        localStorage.setItem('bz_chats_v2', JSON.stringify([]));
+      }
+    }
+    setupStorage();
+
+    let activeUser = JSON.parse(localStorage.getItem('bz_active_user_v2') || 'null');
+
+    const getUsers = () => JSON.parse(localStorage.getItem('bz_users_v2') || '[]');
+    const setUsers = (v) => localStorage.setItem('bz_users_v2', JSON.stringify(v));
+    const getPosts = () => JSON.parse(localStorage.getItem('bz_posts_v2') || '[]');
+    const setPosts = (v) => localStorage.setItem('bz_posts_v2', JSON.stringify(v));
+    const getFollows = () => JSON.parse(localStorage.getItem('bz_follows_v2') || '[]');
+    const setFollows = (v) => localStorage.setItem('bz_follows_v2', JSON.stringify(v));
+    const getChats = () => JSON.parse(localStorage.getItem('bz_chats_v2') || '[]');
+    const setChats = (v) => localStorage.setItem('bz_chats_v2', JSON.stringify(v));
+
+    function handleLogin() {
+      const name = document.getElementById('inName').value.trim();
+      const phone = document.getElementById('inPhone').value.trim();
+      if (!name || phone.length < 10) {
+        alert('ശരിയായ പേരും 10 അക്ക മൊബൈൽ നമ്പറും നൽകുക.');
+        return;
+      }
+      let users = getUsers();
+      let found = users.find(u => u.phone === phone);
+      if (!found) {
+        found = { phone, name, joined: Date.now() };
+        users.push(found);
+      } else {
+        found.name = name;
+      }
+      setUsers(users);
+      activeUser = found;
+      localStorage.setItem('bz_active_user_v2', JSON.stringify(activeUser));
+      refreshUI();
     }
 
-    function scrollToLettersSection() {
-      const el = document.getElementById("kidsLearningCard");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
+    function logoutAccount() {
+      localStorage.removeItem('bz_active_user_v2');
+      activeUser = null;
+      document.getElementById('authView').classList.remove('hidden');
+      document.getElementById('mainView').classList.add('hidden');
+      document.getElementById('navBar').classList.add('hidden');
     }
 
-    function playChimeSound(freq = 440) {
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.15, audioCtx.currentTime + 0.14);
-
-        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.2);
-      } catch (e) {}
+    function submitUserPost() {
+      const text = document.getElementById('postInputText').value.trim();
+      const cat = document.getElementById('postInputCat').value.trim() || 'General';
+      if (!text) return alert('പോസ്റ്റ് വിവരങ്ങൾ എഴുതുക!');
+      const posts = getPosts();
+      posts.unshift({
+        id: Date.now(),
+        ownerPhone: activeUser.phone,
+        ownerName: activeUser.name,
+        cat,
+        text,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      setPosts(posts);
+      document.getElementById('postInputText').value = '';
+      document.getElementById('postInputCat').value = '';
+      refreshUI();
     }
 
-    function speakLetterItem(bigLabel, speakTextStr, langCode, freq = 440) {
-      lastSpokenObj = { text: speakTextStr, lang: langCode, label: bigLabel };
-      const bannerText = document.getElementById("nowSpeakingText");
-      if (bannerText) bannerText.textContent = `🔊 "${speakTextStr}" (${bigLabel})`;
-      playChimeSound(freq);
-
-      try {
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(speakTextStr);
-          const map = { en: "en-US", ml: "ml-IN", hi: "hi-IN", ta: "ta-IN", kn: "kn-IN", te: "te-IN", ar: "ar-SA" };
-          utter.lang = map[langCode] || "en-US";
-          utter.rate = 0.85;
-          utter.pitch = 1.05;
-
-          const voices = window.speechSynthesis.getVoices();
-          const matched = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(langCode));
-          if (matched) utter.voice = matched;
-          window.speechSynthesis.speak(utter);
-        }
-      } catch (e) {}
+    // FOLLOW / ACCEPT / PROFILE PRIVACY
+    function requestFollow(targetPhone) {
+      let follows = getFollows();
+      if (!follows.some(f => f.from === activeUser.phone && f.to === targetPhone)) {
+        follows.push({ from: activeUser.phone, to: targetPhone, status: 'pending' });
+        setFollows(follows);
+        refreshUI();
+      }
     }
 
-    function replayLastLetter() {
-      speakLetterItem(lastSpokenObj.label, lastSpokenObj.text, lastSpokenObj.lang, 480);
+    function acceptReq(fromPhone) {
+      let follows = getFollows();
+      const item = follows.find(f => f.from === fromPhone && f.to === activeUser.phone);
+      if (item) {
+        item.status = 'accepted';
+        setFollows(follows);
+        refreshUI();
+      }
     }
 
-    function speakText(text, langCode) {
-      speakLetterItem(text.slice(0, 24) + "...", text, langCode, 440);
+    function declineReq(fromPhone) {
+      setFollows(getFollows().filter(f => !(f.from === fromPhone && f.to === activeUser.phone)));
+      refreshUI();
     }
 
-    function stopSpeech() {
-      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
-    }
+    function openOtherProfile(targetPhone) {
+      const target = getUsers().find(u => u.phone === targetPhone);
+      if (!target) return;
+      const follows = getFollows();
+      const rel = follows.find(f => f.from === activeUser.phone && f.to === targetPhone);
+      const allowed = (targetPhone === activeUser.phone) || (rel && rel.status === 'accepted');
 
-    function renderKidsLetters(langCode, btnEl) {
-      document.querySelectorAll(".kids-tab-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
+      const userPosts = getPosts().filter(p => p.ownerPhone === targetPhone);
+      const followers = follows.filter(f => f.to === targetPhone && f.status === 'accepted').length;
+      const following = follows.filter(f => f.from === targetPhone && f.status === 'accepted').length;
 
-      const list = KIDS_ALPHABETS[langCode] || KIDS_ALPHABETS.en;
-      document.getElementById("lettersGridContainer").innerHTML = list.map((item, idx) => {
-        const safeSpeak = item.speak.replace(/'/g, "");
-        const safeBig = item.big.replace(/'/g, "");
-        const freq = item.freq || (340 + (idx % 10) * 26);
-        return `
-          <div class="letter-tile" onclick="speakLetterItem('${safeBig}', '${safeSpeak}', '${langCode}', ${freq})">
-            <span class="letter-big">${item.big}</span>
-            <span class="letter-sub">${item.sub}</span>
-            <span class="letter-play">🔊 Play "${safeSpeak}"</span>
+      const card = document.getElementById('otherProfileCard');
+      card.classList.remove('hidden');
+
+      if (!allowed) {
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:var(--cyan);">${target.name}</strong>
+            <button class="btn btn-sm btn-outline" onclick="document.getElementById('otherProfileCard').classList.add('hidden')">Close</button>
+          </div>
+          <div class="privacy-lock">
+            <div style="font-size:22px;">🔒</div>
+            <div style="font-weight:800;margin-top:4px;">ഈ പ്രൊഫൈൽ ലോക്ക് ചെയ്തിരിക്കുകയാണ്</div>
+            <p style="font-size:12px;color:var(--muted);margin:6px 0 10px;">
+              ${target.name} നിങ്ങളുടെ Follow Request Accept ചെയ്താൽ മാത്രമേ Followers എണ്ണം, Posts എണ്ണം, പോസ്റ്റുകൾ, Message എന്നിവ കാണാൻ സാധിക്കുകയുള്ളൂ.
+            </p>
+            ${rel && rel.status === 'pending'
+              ? `<button class="btn btn-sm btn-outline" disabled>Requested (Accept കാത്തിരിക്കുന്നു)</button>`
+              : `<button class="btn btn-sm" onclick="requestFollow('${targetPhone}');openOtherProfile('${targetPhone}')">+ Follow Request അയക്കുക</button>`
+            }
           </div>
         `;
-      }).join("");
-    }
-
-    function zoomPageStep() {
-      zoomLevel = zoomLevel >= 1.3 ? 1 : Number((zoomLevel + 0.1).toFixed(1));
-      document.body.style.zoom = zoomLevel;
-    }
-
-    function openZoomImage(src) {
-      document.getElementById("zoomedModalImg").src = src;
-      openModal("photoZoomModal");
-    }
-
-    function update3DDateTime() {
-      const now = new Date();
-      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-      document.getElementById("liveYear").textContent = now.getFullYear();
-      document.getElementById("liveMonth").textContent = months[now.getMonth()];
-      document.getElementById("liveDate").textContent = String(now.getDate()).padStart(2, "0");
-      document.getElementById("liveDay").textContent = days[now.getDay()];
-
-      let hrs = now.getHours();
-      const mins = String(now.getMinutes()).padStart(2, "0");
-      const secs = String(now.getSeconds()).padStart(2, "0");
-      const ampm = hrs >= 12 ? "PM" : "AM";
-      hrs = hrs % 12 || 12;
-      document.getElementById("liveClockHMS").textContent = `${String(hrs).padStart(2, "0")}:${mins}:${secs} ${ampm}`;
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.getVoices();
-        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-      }
-      update3DDateTime();
-      setInterval(update3DDateTime, 1000);
-      applyLanguageUI();
-      renderKidsLetters("en");
-      renderNaviQrMatrix(state.upi);
-      syncUI();
-      setTimeout(() => {
-        pullFromFirebase(true);
-        syncPresenceToFirebase();
-      }, 150);
-      setInterval(() => pullFromFirebase(false), 15000);
-    });
-
-    function openExternalStoreSearch(store) {
-      const q = encodeURIComponent(document.getElementById("searchInput").value.trim() || "trending offers");
-      const urls = {
-        meesho: `https://www.meesho.com/search?q=${q}`,
-        flipkart: `https://www.flipkart.com/search?q=${q}`,
-        myntra: `https://www.myntra.com/${q}`,
-        amazon: `https://www.amazon.in/s?k=${q}`
-      };
-      window.open(urls[store], "_blank", "noopener,noreferrer");
-    }
-
-    function setAppLanguage(langCode) {
-      state.lang = I18N[langCode] ? langCode : "en";
-      saveLocalSafe();
-      applyLanguageUI();
-      renderCategoryItems();
-    }
-
-    function applyLanguageUI() {
-      const lang = state.lang || "en";
-      const pack = I18N[lang] || I18N.en;
-      document.documentElement.dir = pack.dir || "ltr";
-      document.querySelectorAll(".lang-chip").forEach(chip => {
-        chip.classList.toggle("active", chip.getAttribute("data-lang") === lang);
-      });
-      document.getElementById("searchInput").placeholder = pack.searchPlaceholder;
-      document.getElementById("topSellBtn").textContent = pack.sellBtn;
-      document.getElementById("addItemBtnLabel").textContent = pack.addItemBtn;
-      document.getElementById("navHomeLabel").textContent = pack.navHome;
-      document.getElementById("navCartLabel").textContent = pack.navCart;
-      document.getElementById("activeCategoryHeading").textContent = CAT_LABELS[currentCategory] || CAT_LABELS.ALL;
-    }
-
-    function normalizeItemPhotos(item) {
-      if (Array.isArray(item.photos) && item.photos.length > 0) return item.photos.slice(0, MAX_PHOTOS);
-      if (item.photo) return [item.photo];
-      return [CATEGORY_DEFAULT_IMAGES[item.cat] || CATEGORY_DEFAULT_IMAGES.PRODUCTS];
-    }
-
-    function saveLocalSafe() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        state.items = state.items.slice(0, 12);
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
-      }
-    }
-
-    async function resetLocalCacheFast() {
-      state.items = [...starterItems];
-      saveLocalSafe();
-      syncUI();
-      await pushPublicStateToFirebase();
-    }
-
-    function deduplicateUsersList(list) {
-      const seen = new Set();
-      const out = [];
-      for (const u of (list || [])) {
-        const key = (u.phone && u.phone !== "Not Provided")
-          ? "phone:" + String(u.phone).trim()
-          : "name:" + String(u.name || "Guest").trim().toLowerCase();
-        if (!seen.has(key)) {
-          seen.add(key);
-          out.push(u);
-        }
-      }
-      return out;
-    }
-
-    async function pullFromFirebase(seedIfEmpty) {
-      if (isSyncing) return;
-      isSyncing = true;
-      try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 5000);
-        const res = await fetch(`${DB_URL}/bazaaro_public.json`, { signal: controller.signal });
-        clearTimeout(timer);
-        if (!res.ok) return;
-        const cloud = await res.json();
-        document.getElementById("syncStatusBadge").textContent = "● FIREBASE LIVE";
-
-        if (cloud) {
-          if (Array.isArray(cloud.items) && cloud.items.length > 0) {
-            const existingIds = new Set(cloud.items.map(i => i.id));
-            const missingStarter = starterItems.filter(s => !existingIds.has(s.id));
-            state.items = [...cloud.items, ...missingStarter];
-          }
-          if (Array.isArray(cloud.liveUsers)) {
-            state.liveUsers = deduplicateUsersList(cloud.liveUsers);
-          }
-          if (cloud.site) {
-            state.siteName = cloud.site.siteName || state.siteName;
-            state.heroTitle = cloud.site.heroTitle || state.heroTitle;
-            state.bossTag = cloud.site.bossTag || state.bossTag;
-            state.siteDesc = cloud.site.siteDesc || state.siteDesc;
-            state.upi = cloud.site.upi || state.upi;
-            if (cloud.site.logo) state.logo = cloud.site.logo;
-          }
-          saveLocalSafe();
-          syncUI();
-        } else if (seedIfEmpty) {
-          await pushPublicStateToFirebase();
-        }
-      } catch (err) {
-        document.getElementById("syncStatusBadge").textContent = "● FAST CACHE";
-      } finally {
-        isSyncing = false;
-      }
-    }
-
-    function getSessionId() {
-      let sid = sessionStorage.getItem("bazaaro_sid");
-      if (!sid) {
-        sid = "u_" + Date.now().toString(36);
-        sessionStorage.setItem("bazaaro_sid", sid);
-      }
-      return sid;
-    }
-
-    async function syncPresenceToFirebase() {
-      const sid = getSessionId();
-      const userName = state.user ? state.user.name.trim() : "Guest Visitor";
-      const userPhone = state.user ? state.user.phone.trim() : "Not Provided";
-
-      const entry = {
-        sessionId: sid,
-        name: userName,
-        phone: userPhone,
-        isOwner: isOwnerUser(),
-        lang: state.lang || "en",
-        lastSeen: Date.now()
-      };
-
-      const filtered = (state.liveUsers || []).filter(u => {
-        if (userPhone !== "Not Provided" && u.phone === userPhone) return false;
-        if (userPhone === "Not Provided" && userName.toLowerCase() === "guest visitor" && (!u.phone || u.phone === "Not Provided")) return false;
-        if (u.sessionId === sid) return false;
-        return true;
-      });
-
-      state.liveUsers = deduplicateUsersList([entry, ...filtered]).slice(0, 40);
-      saveLocalSafe();
-      await pushPublicStateToFirebase();
-    }
-
-    async function pushPublicStateToFirebase() {
-      try {
-        const lightweightItems = state.items.slice(0, 40).map(item => ({
-          ...item,
-          videoSrc: item.videoSrc && item.videoSrc.startsWith("data:video") ? "" : (item.videoSrc || "")
-        }));
-        await fetch(`${DB_URL}/bazaaro_public.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            items: lightweightItems,
-            liveUsers: deduplicateUsersList(state.liveUsers).slice(0, 40),
-            site: {
-              siteName: state.siteName,
-              heroTitle: state.heroTitle,
-              bossTag: state.bossTag,
-              siteDesc: state.siteDesc,
-              upi: state.upi,
-              logo: state.logo
-            },
-            updatedAt: Date.now()
-          })
-        });
-      } catch (err) {}
-    }
-
-    function isOwnerUser() {
-      if (state.isOwnerVerified) return true;
-      if (state.user && OWNER_NUMBERS.includes(state.user.phone)) return true;
-      return false;
-    }
-
-    function syncUI() {
-      document.title = state.siteName;
-      document.getElementById("headerLogo").src = state.logo;
-      document.getElementById("heroLogo").src = state.logo;
-      document.getElementById("headerSiteName").textContent = state.siteName;
-      document.getElementById("drawerBrandName").textContent = state.siteName;
-      document.getElementById("headerBossTag").textContent = state.bossTag;
-      document.getElementById("heroSiteTitle").textContent = state.heroTitle;
-      document.getElementById("heroSiteDesc").textContent = state.siteDesc;
-      document.getElementById("heroUpiBadge").textContent = "📱 QR / UPI: " + state.upi;
-      document.getElementById("qrUpiDisplay").textContent = "UPI ID : " + state.upi;
-      document.getElementById("upiPayAppLink").href =
-        `upi://pay?pa=${encodeURIComponent(state.upi)}&pn=Mr%20Muhammed%20Adil%20C%20A&cu=INR`;
-      renderNaviQrMatrix(state.upi);
-
-      const count = (state.cart || []).length;
-      document.getElementById("headerCartCount").textContent = count;
-      document.getElementById("bottomCartCount").textContent = count;
-      document.getElementById("drawerCartCount").textContent = count;
-
-      document.getElementById("youPostsCount").textContent = state.items.length;
-      document.getElementById("youFollowersCount").textContent = state.followers || 0;
-      document.getElementById("youFollowingCount").textContent = state.following || 0;
-
-      const accHeaderBtn = document.getElementById("accountHeaderBtn");
-      const drawerAccBtn = document.getElementById("drawerAccountBtn");
-      const bottomAccLabel = document.getElementById("bottomAccountLabel");
-
-      if (state.user) {
-        accHeaderBtn.textContent = "👤 You";
-        accHeaderBtn.className = "pill-btn you-btn";
-        drawerAccBtn.textContent = "👤 You (" + state.user.name + ")";
-        bottomAccLabel.textContent = "You";
-        document.getElementById("youUserName").textContent = state.user.name;
-        document.getElementById("youUserPhone").textContent = "Phone: " + state.user.phone;
       } else {
-        accHeaderBtn.textContent = "Account";
-        accHeaderBtn.className = "pill-btn primary";
-        drawerAccBtn.textContent = "👤 Create Account";
-        bottomAccLabel.textContent = "Account";
-      }
-
-      const ownerAllowed = isOwnerUser();
-      document.getElementById("ownerEditTopBtn").style.display = ownerAllowed ? "inline-block" : "none";
-      document.getElementById("ownerUsersTopBtn").style.display = ownerAllowed ? "inline-block" : "none";
-      document.getElementById("drawerEditSiteBtn").style.display = ownerAllowed ? "block" : "none";
-      document.getElementById("drawerOwnerUsersBtn").style.display = ownerAllowed ? "block" : "none";
-      document.getElementById("youEditWebsiteBtn").style.display = ownerAllowed ? "block" : "none";
-      document.getElementById("youLiveUsersBtn").style.display = ownerAllowed ? "block" : "none";
-      document.getElementById("ownerBadgeInYou").style.display = ownerAllowed ? "block" : "none";
-
-      document.getElementById("inputSiteName").value = state.siteName;
-      document.getElementById("inputHeroTitle").value = state.heroTitle;
-      document.getElementById("inputBossTag").value = state.bossTag;
-      document.getElementById("inputSiteDesc").value = state.siteDesc;
-      document.getElementById("inputUpi").value = state.upi;
-
-      renderCategoryItems();
-      renderCartItems();
-    }
-
-    function openOwnerUsersPanel() {
-      if (!isOwnerUser()) {
-        openModal("adminModal");
-        return;
-      }
-      const box = document.getElementById("ownerUsersListContainer");
-      const now = Date.now();
-      const users = deduplicateUsersList(state.liveUsers || []);
-      box.innerHTML = users.length
-        ? users.map(u => {
-            const isOnline = now - (u.lastSeen || 0) < 45000;
-            return `
-              <div class="item-card">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <strong>${u.name || "User"} ${u.isOwner ? "👑" : ""}</strong>
-                  <span class="live-dot-tag">${isOnline ? "● LIVE NOW" : new Date(u.lastSeen).toLocaleTimeString()}</span>
-                </div>
-                <div style="font-size:12px; color:#fbbf24; margin-top:4px;">📱 Phone: ${u.phone || "N/A"}</div>
-                <div style="font-size:11px; color:var(--text-muted);">🌐 Lang: ${(u.lang || "en").toUpperCase()}</div>
-              </div>`;
-          }).join("")
-        : `<div style="text-align:center; padding:12px; color:var(--text-muted);">No users yet.</div>`;
-      openModal("ownerUsersModal");
-    }
-
-    function handleAccountClick() {
-      if (state.user) openModal("youModal");
-      else openModal("createAccountModal");
-    }
-
-    async function completeAccountLogin() {
-      const name = document.getElementById("regName").value.trim();
-      const phone = document.getElementById("regPhone").value.trim();
-      if (!name || !phone) return alert("Enter Name and Phone Number.");
-      state.user = { name, phone };
-      if (OWNER_NUMBERS.includes(phone)) state.isOwnerVerified = true;
-      saveLocalSafe();
-      syncUI();
-      closeModal("createAccountModal");
-      syncPresenceToFirebase();
-    }
-
-    async function logoutAccount() {
-      state.user = null;
-      state.isOwnerVerified = false;
-      saveLocalSafe();
-      syncUI();
-      closeModal("youModal");
-      syncPresenceToFirebase();
-    }
-
-    async function verifyOwnerAccess() {
-      const ph = document.getElementById("adminVerifyPhone").value.trim();
-      if (OWNER_NUMBERS.includes(ph)) {
-        state.isOwnerVerified = true;
-        if (!state.user) state.user = { name: "MUHAMMED ADHIL", phone: ph };
-        saveLocalSafe();
-        syncUI();
-        closeModal("adminModal");
-        openOwnerUsersPanel();
-        syncPresenceToFirebase();
-      } else {
-        alert("Access Denied.");
-      }
-    }
-
-    function compressImageFile(file, maxSize, quality, callback) {
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          let w = img.width, h = img.height;
-          if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
-          else if (h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
-          const canvas = document.createElement("canvas");
-          canvas.width = w; canvas.height = h;
-          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL("image/jpeg", quality));
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function previewLogoFile(e) {
-      const f = e.target.files[0];
-      if (f) compressImageFile(f, 180, 0.65, d => uploadedLogoTemp = d);
-    }
-
-    function handleMultipleMediaUpload(e) {
-      const files = Array.from(e.target.files || []).slice(0, MAX_PHOTOS);
-      if (!files.length) return;
-      postPhotosTemp = [];
-      postVideoTemp = "";
-      let done = 0;
-
-      files.forEach(file => {
-        if (file.type && file.type.startsWith("video/")) {
-          postVideoTemp = URL.createObjectURL(file);
-          if (++done === files.length) renderPhotoPreviews();
-        } else {
-          compressImageFile(file, 360, 0.45, dataUrl => {
-            postPhotosTemp.push(dataUrl);
-            if (++done === files.length) renderPhotoPreviews();
-          });
-        }
-      });
-    }
-
-    function handlePhotoUrlsInput(e) {
-      postPhotosTemp = e.target.value.split(/\n|,/).map(s => s.trim()).filter(Boolean).slice(0, MAX_PHOTOS);
-      renderPhotoPreviews();
-    }
-
-    function renderPhotoPreviews() {
-      const grid = document.getElementById("postPhotoPreviewGrid");
-      const videoHtml = postVideoTemp ? `<video class="photo-preview-thumb" src="${postVideoTemp}" controls></video>` : "";
-      const imgHtml = postPhotosTemp.slice(0, MAX_PHOTOS).map(src => `<img class="photo-preview-thumb" src="${src}" alt="Preview" />`).join("");
-      grid.innerHTML = videoHtml + imgHtml;
-    }
-
-    function normalizeLink(raw) {
-      const val = (raw || "").trim();
-      if (!val) return "";
-      return /^https?:\/\//i.test(val) ? val : "https://" + val;
-    }
-
-    function detectStoreLabel(url) {
-      const u = (url || "").toLowerCase();
-      if (u.includes("meesho")) return "🛒 Buy on Meesho";
-      if (u.includes("flipkart")) return "🛍️ Buy on Flipkart";
-      if (u.includes("myntra")) return "👗 Buy on Myntra";
-      if (u.includes("amazon") || u.includes("amzn")) return "📦 Buy on Amazon";
-      if (u.includes("youtube") || u.includes("youtu.be")) return "▶️ Play Video / Song";
-      return "⚡ Open Link";
-    }
-
-    async function saveSiteSettings() {
-      if (!isOwnerUser()) return alert("Owner Only.");
-      state.siteName = document.getElementById("inputSiteName").value.trim() || "BAZAARO";
-      state.heroTitle = document.getElementById("inputHeroTitle").value.trim() || state.siteName;
-      state.bossTag = document.getElementById("inputBossTag").value.trim();
-      state.siteDesc = document.getElementById("inputSiteDesc").value.trim();
-      state.upi = document.getElementById("inputUpi").value.trim();
-      if (uploadedLogoTemp) { state.logo = uploadedLogoTemp; uploadedLogoTemp = null; }
-      saveLocalSafe();
-      syncUI();
-      closeModal("editModal");
-      pushPublicStateToFirebase();
-    }
-
-    function selectCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      applyLanguageUI();
-      renderCategoryItems();
-    }
-
-    function selectCategoryByName(cat) {
-      currentCategory = cat;
-      document.querySelectorAll(".cat-pill").forEach(p => p.classList.toggle("active", p.getAttribute("data-cat") === cat));
-      applyLanguageUI();
-      renderCategoryItems();
-    }
-
-    function openSellModal(defaultCat) {
-      document.getElementById("editingItemId").value = "";
-      document.getElementById("postModalHeading").textContent =
-        defaultCat === "REELS" ? "🎬 Add Reel / Gallery Video" : "🛒 Sell / Add Item (Up to 6 Photos)";
-      document.getElementById("savePostBtn").textContent = "Publish Live";
-      document.getElementById("postCategory").value = defaultCat || "PRODUCTS";
-      document.getElementById("postTitle").value = "";
-      document.getElementById("postPrice").value = defaultCat === "REELS" ? "Reel" : "";
-      document.getElementById("postProductLink").value = "";
-      document.getElementById("postPhotoFiles").value = "";
-      document.getElementById("postPhotoUrls").value = "";
-      postPhotosTemp = [];
-      postVideoTemp = "";
-      renderPhotoPreviews();
-      document.getElementById("postSellerContact").value = state.user ? `${state.user.name} • ${state.user.phone}` : "";
-      document.getElementById("postContent").value = "";
-      openModal("postModal");
-    }
-
-    function openEditItemModal(id) {
-      const target = state.items.find(x => x.id === id);
-      if (!target) return;
-      const existingPhotos = normalizeItemPhotos(target);
-      document.getElementById("editingItemId").value = target.id;
-      document.getElementById("postModalHeading").textContent = "✏️ Edit Title, Description & Media";
-      document.getElementById("savePostBtn").textContent = "Save Changes";
-      document.getElementById("postCategory").value = target.cat || "PRODUCTS";
-      document.getElementById("postTitle").value = target.title || "";
-      document.getElementById("postPrice").value = target.price || "";
-      document.getElementById("postProductLink").value = target.link || "";
-      document.getElementById("postPhotoFiles").value = "";
-      postPhotosTemp = [...existingPhotos];
-      postVideoTemp = target.videoSrc || "";
-      document.getElementById("postPhotoUrls").value = existingPhotos.filter(p => /^https?:\/\//i.test(p)).join("\n");
-      renderPhotoPreviews();
-      document.getElementById("postSellerContact").value = target.by || "";
-      document.getElementById("postContent").value = target.descMl || target.descEn || "";
-      openModal("postModal");
-    }
-
-    async function savePublicPost() {
-      const editId = document.getElementById("editingItemId").value.trim();
-      const cat = document.getElementById("postCategory").value;
-      const title = document.getElementById("postTitle").value.trim();
-      const price = document.getElementById("postPrice").value.trim() || (cat === "REELS" ? "Reel" : "For Sale");
-      const link = normalizeLink(document.getElementById("postProductLink").value);
-      const contact = document.getElementById("postSellerContact").value.trim() || (state.user ? `${state.user.name} • ${state.user.phone}` : "Creator");
-      const txt = document.getElementById("postContent").value.trim();
-
-      if (!title || !txt) return alert("Enter Title and Description.");
-
-      const finalPhotos = postPhotosTemp.length > 0
-        ? postPhotosTemp.slice(0, MAX_PHOTOS)
-        : [CATEGORY_DEFAULT_IMAGES[cat] || CATEGORY_DEFAULT_IMAGES.PRODUCTS];
-
-      const videoUrl = postVideoTemp || (/\.mp4|\.webm|\.mov/i.test(link) ? link : "");
-
-      if (editId) {
-        state.items = state.items.map(item =>
-          item.id === editId
-            ? { ...item, cat, title, price, link, videoSrc: videoUrl || item.videoSrc || "", photos: finalPhotos, descMl: txt, descEn: txt, by: contact }
-            : item
-        );
-      } else {
-        state.items.unshift({
-          id: "item_" + Date.now(),
-          cat, title, price, link,
-          videoSrc: videoUrl,
-          photos: finalPhotos,
-          descMl: txt, descEn: txt,
-          by: contact
-        });
-      }
-
-      postPhotosTemp = [];
-      postVideoTemp = "";
-      saveLocalSafe();
-      syncUI();
-      closeModal("postModal");
-      pushPublicStateToFirebase();
-    }
-
-    async function deleteItem(id) {
-      state.items = state.items.filter(x => x.id !== id);
-      saveLocalSafe();
-      syncUI();
-      pushPublicStateToFirebase();
-    }
-
-    function openItemDetailsModal(id) {
-      const item = state.items.find(x => x.id === id);
-      if (!item) return;
-      const photos = normalizeItemPhotos(item);
-      const safeLink = item.link && /^https?:\/\//i.test(item.link) ? item.link : "";
-      const fullDesc = state.lang === "ml" && item.descMl ? item.descMl : (item.descEn || item.descMl);
-
-      const mediaHtml = item.videoSrc
-        ? `<video class="item-video-player" src="${item.videoSrc}" controls autoplay playsinline></video>`
-        : `<img id="detailActivePhoto" class="detail-main-photo" src="${photos[0]}" alt="${item.title}" onclick="openZoomImage(this.src)" />
-           ${photos.length > 1 ? `<div class="detail-thumbs-row">${photos.map((src, i) => `<img class="detail-thumb-img ${i === 0 ? "active" : ""}" src="${src}" onclick="switchDetailPhoto(this, '${src}')" />`).join("")}</div>` : ""}`;
-
-      document.getElementById("detailModalTitle").textContent = item.title;
-      document.getElementById("detailModalBody").innerHTML = `
-        ${mediaHtml}
-        <div class="item-top"><span class="item-cat-tag">${item.cat}</span><span class="item-price-tag">${item.price}</span></div>
-        <div style="font-size:15px; font-weight:800; margin:5px 0;">${item.title}</div>
-        <div style="font-size:12.5px; color:var(--text-muted); line-height:1.6; max-height:240px; overflow-y:auto; white-space:pre-line;">${fullDesc}</div>
-        <div style="margin-top:8px; font-size:11.5px; color:var(--text-muted);"><strong>Creator / Seller:</strong> ${item.by}</div>
-        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-secondary" onclick="speakText('${(fullDesc || "").replace(/'/g, "").slice(0, 400)}', '${state.lang || "en"}')">🔊 Read Aloud</button>
-          <button class="btn btn-accent" style="flex:1;" onclick="addToCart('${item.id}')">🛒 Add to Cart</button>
-          ${safeLink
-            ? `<a class="btn btn-primary" style="flex:1;" href="${safeLink}" target="_blank" rel="noopener noreferrer">${detectStoreLabel(safeLink)}</a>`
-            : `<button class="btn btn-success" style="flex:1;" onclick="addToCart('${item.id}'); closeModal('itemDetailsModal'); openModal('cartModal')">⚡ Buy Now</button>`}
-        </div>
-      `;
-      openModal("itemDetailsModal");
-    }
-
-    function switchDetailPhoto(el, src) {
-      document.getElementById("detailActivePhoto").src = src;
-      document.querySelectorAll(".detail-thumb-img").forEach(x => x.classList.remove("active"));
-      if (el) el.classList.add("active");
-    }
-
-    function addToCart(id) {
-      const item = state.items.find(x => x.id === id);
-      if (!item) return;
-      state.cart.push({ cartId: "c_" + Date.now(), id: item.id, title: item.title, price: item.price, link: item.link || "", by: item.by });
-      saveLocalSafe();
-      syncUI();
-      alert("Added to Cart: " + item.title);
-    }
-
-    function removeFromCart(cartId) {
-      state.cart = (state.cart || []).filter(c => c.cartId !== cartId);
-      saveLocalSafe();
-      syncUI();
-    }
-
-    function clearCart() {
-      state.cart = [];
-      saveLocalSafe();
-      syncUI();
-    }
-
-    function renderCartItems() {
-      const box = document.getElementById("cartItemsContainer");
-      const list = state.cart || [];
-      box.innerHTML = list.length
-        ? list.map(c => `
-            <div class="item-card">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <div><div class="item-title">${c.title}</div><div style="font-size:12px; color:#fbbf24; font-weight:800;">${c.price}</div></div>
-                <button class="del-btn" onclick="removeFromCart('${c.cartId}')">Remove</button>
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <strong style="color:var(--cyan);">${target.name} ✅</strong>
+              <div style="font-size:11px;color:#10b981;">Accepted Connection</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm" onclick="startChatWith('${targetPhone}')">💬 Message</button>
+              <button class="btn btn-sm btn-outline" onclick="document.getElementById('otherProfileCard').classList.add('hidden')">Close</button>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div><div class="stat-num">${userPosts.length}</div><div class="stat-lbl">Posts</div></div>
+            <div><div class="stat-num">${followers}</div><div class="stat-lbl">Followers</div></div>
+            <div><div class="stat-num">${following}</div><div class="stat-lbl">Following</div></div>
+          </div>
+          <div style="font-size:12px;font-weight:700;color:var(--gold);margin-bottom:6px;">${target.name}-ന്റെ പോസ്റ്റുകൾ (${userPosts.length})</div>
+          ${userPosts.length === 0
+            ? `<p style="font-size:12px;color:var(--muted);">ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ചെയ്തിട്ടില്ല.</p>`
+            : userPosts.map(p => `
+              <div class="item-row">
+                <div style="font-size:10px;color:var(--cyan);">${p.cat} • ${p.time}</div>
+                <div style="font-size:13px;">${p.text}</div>
               </div>
-              ${c.link ? `<a class="item-link-btn" style="margin-top:6px;" href="${c.link}" target="_blank" rel="noopener noreferrer">${detectStoreLabel(c.link)}</a>` : ""}
-            </div>`).join("")
-        : `<div style="text-align:center; padding:14px; color:var(--text-muted); font-size:12.5px;">Cart is empty.</div>`;
+            `).join('')
+          }
+        `;
+      }
     }
 
-    function checkoutCart() {
-      if (!state.cart || !state.cart.length) return alert("Cart is empty.");
-      closeModal("cartModal");
-      openModal("qrModal");
+    function startChatWith(phone) {
+      switchMainView('Chat', document.querySelectorAll('.nav-btn')[3]);
+      document.getElementById('chatUserSelect').value = phone;
+      loadChatHistory();
     }
 
-    function renderCategoryItems() {
-      const pack = I18N[state.lang] || I18N.en;
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filtered = state.items.filter(item => {
-        const matchCat = currentCategory === "ALL" || item.cat === currentCategory;
-        const blob = (item.title + " " + (item.descMl || "") + " " + (item.descEn || "") + " " + item.by + " " + item.price).toLowerCase();
-        return matchCat && (!q || blob.includes(q));
+    function sendPrivateMsg() {
+      const to = document.getElementById('chatUserSelect').value;
+      const text = document.getElementById('chatMsgInput').value.trim();
+      if (!to) return alert('ചാറ്റ് ചെയ്യാൻ ഒരു സുഹൃത്തിനെ തിരഞ്ഞെടുക്കുക!');
+      if (!text) return;
+      const chats = getChats();
+      chats.push({
+        from: activeUser.phone,
+        to,
+        text,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
+      setChats(chats);
+      document.getElementById('chatMsgInput').value = '';
+      loadChatHistory();
+    }
 
-      const container = document.getElementById("categoryItemsContainer");
-      if (!filtered.length) {
-        container.innerHTML = `<div style="text-align:center; padding:14px; color:var(--text-muted); font-size:12.5px;">No items in this category yet. Tap <b>${pack.addItemBtn}</b> to add.</div>`;
+    function loadChatHistory() {
+      const to = document.getElementById('chatUserSelect').value;
+      const box = document.getElementById('chatMessagesArea');
+      if (!to) {
+        box.innerHTML = `<div style="font-size:12px;color:var(--muted);text-align:center;margin-top:75px;">മുകളിൽ നിന്ന് Accept ചെയ്ത അക്കൗണ്ട് തിരഞ്ഞെടുക്കുക.</div>`;
         return;
       }
+      const msgs = getChats().filter(c =>
+        (c.from === activeUser.phone && c.to === to) || (c.from === to && c.to === activeUser.phone)
+      );
+      box.innerHTML = msgs.length === 0
+        ? `<div style="font-size:12px;color:var(--muted);text-align:center;margin-top:75px;">മെസ്സേജുകൾ ഒന്നും ഇല്ല. സംസാരിച്ചു തുടങ്ങൂ!</div>`
+        : msgs.map(m => `
+          <div style="margin-bottom:7px;text-align:${m.from === activeUser.phone ? 'right' : 'left'};">
+            <span style="display:inline-block;background:${m.from === activeUser.phone ? '#0284c7' : '#1e293b'};padding:6px 10px;border-radius:10px;font-size:12px;">
+              ${m.text} <sub style="font-size:9px;opacity:0.7;">${m.time}</sub>
+            </span>
+          </div>
+        `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
 
-      container.innerHTML = filtered.map(item => {
-        const photos = normalizeItemPhotos(item);
-        const imgSrc = photos[0];
-        const safeLink = item.link && /^https?:\/\//i.test(item.link) ? item.link : "";
-        const descText = state.lang === "ml" && item.descMl ? item.descMl : (item.descEn || item.descMl);
+    function refreshUI() {
+      if (!activeUser) return;
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('mainView').classList.remove('hidden');
+      document.getElementById('navBar').classList.remove('hidden');
 
-        const visualBlock = item.videoSrc
-          ? `<video class="item-video-player" src="${item.videoSrc}" controls playsinline preload="metadata"></video>`
-          : `<div class="item-photo-wrap">
-               <img class="item-photo" loading="lazy" src="${imgSrc}" alt="${item.title}" onclick="openZoomImage('${imgSrc}')" onerror="this.src='${CATEGORY_DEFAULT_IMAGES.PRODUCTS}'" />
-               ${photos.length > 1 ? `<span class="photo-count-badge">📷 ${photos.length}</span>` : ""}
-             </div>`;
+      const posts = getPosts();
+      const users = getUsers();
+      const follows = getFollows();
 
+      // STRICTLY CURRENT USER'S OWN POSTS ONLY
+      const myPosts = posts.filter(p => p.ownerPhone === activeUser.phone);
+      const myFollowers = follows.filter(f => f.to === activeUser.phone && f.status === 'accepted');
+      const myFollowing = follows.filter(f => f.from === activeUser.phone && f.status === 'accepted');
+
+      document.getElementById('profName').innerText = activeUser.name;
+      document.getElementById('profPhone').innerText = '+91 ' + activeUser.phone;
+      document.getElementById('profPostCount').innerText = myPosts.length;
+      document.getElementById('profFollowerCount').innerText = myFollowers.length;
+      document.getElementById('profFollowingCount').innerText = myFollowing.length;
+
+      document.getElementById('trialBanner').innerText = EXEMPT_BOSS.includes(activeUser.phone)
+        ? '👑 Boss Account (Muhammed Adhil): സൗജന്യ ആജീവനാന്ത ആക്‌സസ്'
+        : '✅ 3 മാസത്തെ സൗജന്യ ട്രയൽ ആക്റ്റീവ് ആണ് (ശേഷം ₹1/മാസം)';
+
+      document.getElementById('myPostsContainer').innerHTML = myPosts.length === 0
+        ? `<p style="font-size:12px;color:var(--muted);">നിങ്ങൾ ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ചെയ്തിട്ടില്ല (0 Posts).</p>`
+        : myPosts.map(p => `
+          <div class="item-row">
+            <div style="font-size:10px;color:var(--cyan);">${p.cat} • ${p.time}</div>
+            <div style="font-size:13px;">${p.text}</div>
+          </div>
+        `).join('');
+
+      // Feed shows own posts + accepted users' posts
+      const allowedOwners = [activeUser.phone, ...myFollowing.map(f => f.to)];
+      const feedPosts = posts.filter(p => allowedOwners.includes(p.ownerPhone));
+      document.getElementById('feedContainer').innerHTML = feedPosts.length === 0
+        ? `<div class="card" style="font-size:12px;color:var(--muted);">ഫീഡിൽ പോസ്റ്റുകൾ കാണാൻ പുതിയ പോസ്റ്റ് ഇടുകയോ മറ്റുള്ളവരെ Follow ചെയ്ത് Accept നേടുകയോ ചെയ്യുക.</div>`
+        : feedPosts.map(p => `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <strong style="font-size:13px;color:var(--cyan);">${p.ownerName}</strong>
+              <span style="font-size:10px;color:var(--gold);">${p.cat}</span>
+            </div>
+            <p style="font-size:13px;">${p.text}</p>
+            <div style="font-size:10px;color:var(--muted);margin-top:5px;">${p.time}</div>
+          </div>
+        `).join('');
+
+      // Incoming follow requests
+      const reqs = follows.filter(f => f.to === activeUser.phone && f.status === 'pending');
+      document.getElementById('reqBadge').innerText = reqs.length;
+      document.getElementById('requestsBox').innerHTML = reqs.length === 0
+        ? `<p style="font-size:12px;color:var(--muted);">പുതിയ Follow Request-കൾ ഒന്നും ഇല്ല.</p>`
+        : reqs.map(r => {
+          const u = users.find(x => x.phone === r.from) || { name: r.from };
+          return `
+            <div class="item-row" style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:13px;">${u.name}</strong>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm btn-success" onclick="acceptReq('${r.from}')">Accept</button>
+                <button class="btn btn-sm btn-danger" onclick="declineReq('${r.from}')">Decline</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      // Other users list
+      const others = users.filter(u => u.phone !== activeUser.phone);
+      document.getElementById('usersDirectory').innerHTML = others.map(u => {
+        const rel = follows.find(f => f.from === activeUser.phone && f.to === u.phone);
+        let btn = `<button class="btn btn-sm" onclick="requestFollow('${u.phone}')">+ Follow</button>`;
+        if (rel && rel.status === 'pending') btn = `<button class="btn btn-sm btn-outline" disabled>Requested</button>`;
+        if (rel && rel.status === 'accepted') btn = `<button class="btn btn-sm btn-success" onclick="startChatWith('${u.phone}')">Message</button>`;
         return `
-          <div class="item-card">
-            ${visualBlock}
-            <div class="item-top"><span class="item-cat-tag">${item.cat}</span><span class="item-price-tag">${item.price}</span></div>
-            <div class="item-title" style="cursor:pointer;" onclick="openItemDetailsModal('${item.id}')">${item.title}</div>
-            <div class="item-desc-scroll">${descText}</div>
-            <div class="item-actions-row">
-              <button class="cart-add-btn" onclick="addToCart('${item.id}')">${pack.addToCart}</button>
-              <button class="details-open-btn" onclick="openItemDetailsModal('${item.id}')">${pack.detailsBuy}</button>
-              ${safeLink ? `<a class="item-link-btn" href="${safeLink}" target="_blank" rel="noopener noreferrer">${detectStoreLabel(safeLink)}</a>` : ""}
+          <div class="item-row" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:13px;font-weight:700;">${u.name}</div>
+              <div style="font-size:11px;color:var(--muted);">${rel && rel.status === 'accepted' ? 'Connected ✅' : 'Private Account 🔒'}</div>
             </div>
-            <div class="item-footer">
-              <span><strong>${item.by}</strong></span>
-              <div>
-                <button class="edit-item-btn" onclick="openEditItemModal('${item.id}')">${pack.editBtn}</button>
-                <button class="del-btn" onclick="deleteItem('${item.id}')">${pack.removeBtn}</button>
-              </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm btn-outline" onclick="openOtherProfile('${u.phone}')">Profile</button>
+              ${btn}
             </div>
-          </div>`;
-      }).join("");
+          </div>
+        `;
+      }).join('');
+
+      // Chat dropdown
+      const chatFriends = users.filter(u =>
+        u.phone !== activeUser.phone &&
+        follows.some(f => ((f.from === activeUser.phone && f.to === u.phone) || (f.from === u.phone && f.to === activeUser.phone)) && f.status === 'accepted')
+      );
+      const sel = document.getElementById('chatUserSelect');
+      const cur = sel.value;
+      sel.innerHTML = `<option value="">-- ചാറ്റ് ചെയ്യാൻ തിരഞ്ഞെടുക്കുക (${chatFriends.length}) --</option>` +
+        chatFriends.map(c => `<option value="${c.phone}">${c.name}</option>`).join('');
+      if (cur) sel.value = cur;
+      loadChatHistory();
     }
 
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-    function toggleDrawer() {
-      document.getElementById("sideDrawer").classList.toggle("open");
-      document.getElementById("drawerBackdrop").classList.toggle("open");
+    function switchMainView(name, btn) {
+      ['Hub', 'Feed', 'Follow', 'Chat', 'Profile'].forEach(v => document.getElementById('view' + v).classList.add('hidden'));
+      document.getElementById('view' + name).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      refreshUI();
     }
-    function toggleTheme() { document.body.classList.toggle("light-theme"); }
+
+    if (activeUser) refreshUI();
   </script>
 </body>
 </html>
