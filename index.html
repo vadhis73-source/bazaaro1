@@ -124,7 +124,7 @@
       animation-delay: 0.6s;
     }
     .music-playing .side-bus-light {
-      animation: sideBeaconBeat 0.42s ease-in-out infinite alternate;
+      animation: sideBeaconBeat 0.38s ease-in-out infinite alternate;
     }
     @keyframes sideBeaconFlash {
       0%   { opacity: 0.45; transform: scaleY(0.88); }
@@ -132,7 +132,7 @@
     }
     @keyframes sideBeaconBeat {
       0%   { opacity: 0.4; transform: scaleY(0.75); box-shadow: 0 0 4px #fbbf24; }
-      100% { opacity: 1; transform: scaleY(1.15); box-shadow: 0 0 14px #00f0ff, 0 0 18px #ff0055; }
+      100% { opacity: 1; transform: scaleY(1.18); box-shadow: 0 0 14px #00f0ff, 0 0 18px #ff0055; }
     }
 
     .pinned-bazaaro-logo {
@@ -201,9 +201,9 @@
     .bus-dj-bar {
       margin-top: 6px;
       background: linear-gradient(90deg, #0b1329, #1f0c2e, #0b1329);
-      border: 1px solid rgba(251, 191, 36, 0.55);
+      border: 1px solid rgba(251, 191, 36, 0.65);
       border-radius: 10px;
-      padding: 5px 8px;
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
       gap: 5px;
@@ -215,7 +215,7 @@
       gap: 6px;
     }
     .dj-track-info {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
       color: #fde047;
       white-space: nowrap;
@@ -234,15 +234,15 @@
       border: 1px solid var(--cyan);
       color: var(--cyan);
       border-radius: 6px;
-      padding: 3px 7px;
-      font-size: 10px;
+      padding: 4px 8px;
+      font-size: 10.5px;
       font-weight: 900;
       cursor: pointer;
     }
     .dj-btn.active-dj {
-      background: var(--gold);
-      color: #050811;
-      border-color: var(--gold);
+      background: #10b981;
+      color: #03150e;
+      border-color: #10b981;
     }
     .dj-vol-row {
       display: flex;
@@ -424,11 +424,11 @@
       transition: box-shadow 0.2s ease;
     }
     .music-playing .komban-video-windshield {
-      animation: eyeWindshieldBeat 0.48s ease-in-out infinite alternate;
+      animation: eyeWindshieldBeat 0.42s ease-in-out infinite alternate;
     }
     @keyframes eyeWindshieldBeat {
       0%   { box-shadow: 0 0 18px rgba(255, 8, 24, 0.45), inset 0 0 20px #000; }
-      100% { box-shadow: 0 0 32px rgba(0, 240, 255, 0.75), 0 0 22px var(--eye-outer); }
+      100% { box-shadow: 0 0 34px rgba(0, 240, 255, 0.85), 0 0 24px var(--eye-outer); }
     }
     .bus-roof-lights {
       display: flex;
@@ -445,7 +445,7 @@
       animation: roofChaseVideo 2.8s ease-in-out infinite;
     }
     .music-playing .roof-bulb {
-      animation-duration: 0.7s;
+      animation-duration: 0.65s;
     }
     .roof-bulb:nth-child(1) { animation-delay: 0.0s; }
     .roof-bulb:nth-child(2) { animation-delay: 0.12s; }
@@ -484,7 +484,7 @@
       animation: var(--eye-anim);
     }
     .music-playing .video-iris-track {
-      animation: musicDanceEyes 2.6s ease-in-out infinite;
+      animation: musicDanceEyes 2.2s ease-in-out infinite;
     }
     @keyframes exactVideoEyeSequence {
       0%   { transform: translateX(-14px); }
@@ -495,11 +495,11 @@
       100% { transform: translateX(-14px); }
     }
     @keyframes musicDanceEyes {
-      0%   { transform: translateX(-13px) scale(1); }
-      25%  { transform: translateX(0px) scale(1.08); }
-      50%  { transform: translateX(13px) scale(1); }
-      75%  { transform: translateX(0px) scale(1.08); }
-      100% { transform: translateX(-13px) scale(1); }
+      0%   { transform: translateX(-14px) scale(1); }
+      25%  { transform: translateX(0px) scale(1.1); }
+      50%  { transform: translateX(14px) scale(1); }
+      75%  { transform: translateX(0px) scale(1.1); }
+      100% { transform: translateX(-14px) scale(1); }
     }
     @keyframes videoCenterHold {
       0%, 100% { transform: translateX(0px); }
@@ -927,7 +927,7 @@
       <button class="btn btn-sm btn-danger" onclick="toggleSideDrawer(false)">✕</button>
     </div>
     <div class="drawer-item" onclick="drawerJump('catFeedHome', 0)">🏠 Home Public Feed</div>
-    <div class="drawer-item" onclick="drawerJump('catMusicHub', -1)">🎵 Tourist Bus DJ & Add Song Link</div>
+    <div class="drawer-item" onclick="drawerJump('catMusicHub', -1)">🎵 Tourist Bus DJ & Upload / Add Song</div>
     <div class="drawer-item" onclick="drawerJump('catShopping', 1)">🛍️ Shopping & Local Stores</div>
     <div class="drawer-item" onclick="drawerJump('catVehicles', 2)">🚛 Vehicles & Heavy Trucks</div>
     <div class="drawer-item" onclick="drawerJump('catFood', 3)">🍛 10 Special Food Recipes</div>
@@ -993,22 +993,22 @@
       </div>
     </div>
 
-    <!-- TOURIST BUS VIBE & TRENDING BGM AUTO-PLAYLIST + VOLUME + ADD LINK -->
+    <!-- GUARANTEED SOUND: BUILT-IN TOURIST BUS SYNTH + CUSTOM MP3 DJ BAR -->
     <div class="bus-dj-bar">
       <div class="dj-top-row">
-        <div class="dj-track-info" id="djTrackTitle">🎵 Tourist Bus Vibe BGM • Ready</div>
+        <div class="dj-track-info" id="djTrackTitle">🎵 Komban Tourist Bus Bass Beat 01 (Ready)</div>
         <div class="dj-controls">
-          <button class="dj-btn active-dj" id="djPlayPauseBtn" onclick="toggleBusMusic(event)">▶ Play</button>
+          <button class="dj-btn" id="djPlayPauseBtn" onclick="toggleBusMusic(event)">▶ Play</button>
           <button class="dj-btn" onclick="nextBusTrack(event)" title="Next Song">⏭️</button>
-          <button class="dj-btn" onclick="openAddSongHub(event)" title="Add Song Link">+ Song</button>
+          <button class="dj-btn" onclick="openAddSongHub(event)" title="Add or Upload Song">+ Song</button>
         </div>
       </div>
       <div class="dj-vol-row">
-        <span>🔉 Sound</span>
-        <input type="range" id="djVolumeSlider" min="0" max="1" step="0.05" value="0.7" oninput="setBusVolume(this.value)" />
-        <span id="djVolPct" style="font-weight:800;color:var(--gold);">70%</span>
+        <span>🔊 Sound</span>
+        <input type="range" id="djVolumeSlider" min="0" max="1" step="0.05" value="0.85" oninput="setBusVolume(this.value)" />
+        <span id="djVolPct" style="font-weight:800;color:var(--gold);">85%</span>
       </div>
-      <audio id="busAudioPlayer" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="busAudioPlayer" preload="auto"></audio>
     </div>
 
     <!-- CINEMATIC ACTION INTRO STAGE -->
@@ -1203,20 +1203,29 @@
         <div class="cat-box" onclick="selectCategory('catPay', this)"><div class="cat-ico">💳</div><div class="cat-lbl">Pay & QR</div></div>
       </div>
 
-      <!-- TOURIST BUS DJ & LIVE CLOUD SONG LINK MANAGER -->
+      <!-- TOURIST BUS DJ & LIVE CLOUD SONG UPLOADER / LINK MANAGER -->
       <div id="catMusicHub" class="cat-panel hidden card">
         <div class="sec-head">
           <span>🎵 Tourist Bus Vibe & Trending BGM Playlist</span>
           <button class="btn btn-sm btn-outline" onclick="selectCategory('catFeedHome', document.querySelectorAll('.cat-box')[0])">Back</button>
         </div>
         <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
-          പുതിയ പാട്ടുകളുടെ നേരിട്ടുള്ള MP3 / Audio ലിങ്ക് താഴെ ചേർത്താൽ അത് ഓട്ടോമാറ്റിക്കായി എല്ലാവരുടെയും പ്ലേലിസ്റ്റിൽ കയറും:
+          നിങ്ങളുടെ ഫോണിലുള്ള <b>MP3 / Suno AI പാട്ട് ഫയൽ അപ്‌ലോഡ്</b> ചെയ്യുകയോ, അല്ലെങ്കിൽ നേരിട്ടുള്ള Audio ലിങ്ക് നൽകുകയോ ചെയ്താൽ അത് ഓട്ടോമാറ്റിക്കായി എല്ലാവരുടെയും പ്ലേലിസ്റ്റിൽ കയറും:
         </p>
         <input type="text" id="newSongTitleInput" placeholder="പാട്ടിന്റെ പേര് (ഉദാ: Komban Mass BGM 2026)" />
-        <input type="url" id="newSongUrlInput" placeholder="പാട്ടിന്റെ നേരിട്ടുള്ള Audio/MP3 URL ലിങ്ക് ഇവിടെ പേസ്റ്റ് ചെയ്യുക" />
-        <button class="btn btn-gold" style="width:100%;margin-bottom:12px;" onclick="addCloudSongLink()">➕ പ്ലേലിസ്റ്റിലേക്ക് പാട്ട് ചേർക്കുക (Auto Sync)</button>
 
-        <div class="sec-head" style="font-size:13px;color:var(--gold);">🎶 നിലവിലുള്ള ലൈവ് പ്ലേലിസ്റ്റ് (തൊട്ടാൽ പ്ലേ ആകും)</div>
+        <div class="media-upload-bar">
+          <label class="upload-label-btn">
+            🎧 ഫോണിൽ നിന്ന് MP3 / Audio തിരഞ്ഞെടുക്കുക
+            <input type="file" id="songAudioFileInput" accept="audio/*" style="display:none;" onchange="handleSongFileUpload(this)" />
+          </label>
+          <span id="selectedSongFileName" style="font-size:11px;color:var(--muted);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">ഓഡിയോ ഫയൽ</span>
+        </div>
+
+        <input type="url" id="newSongUrlInput" placeholder="അല്ലെങ്കിൽ നേരിട്ടുള്ള MP3 URL ലിങ്ക് ഇവിടെ പേസ്റ്റ് ചെയ്യുക" />
+        <button class="btn btn-gold" style="width:100%;margin-bottom:12px;" onclick="addCloudSongLink()">➕ പ്ലേലിസ്റ്റിലേക്ക് പാട്ട് ചേർക്കുക (Live Sync)</button>
+
+        <div class="sec-head" style="font-size:13px;color:var(--gold);">🎶 നിലവിലുള്ള ലൈവ് പ്ലേലിസ്റ്റ് (തൊട്ടാൽ ഉടൻ പാടും)</div>
         <div id="playlistItemsBox"></div>
       </div>
 
@@ -1536,47 +1545,184 @@
     }
 
     // ==========================================
-    // 3. TOURIST BUS VIBE & TRENDING BGM AUTO-PLAYLIST + FIREBASE SYNC
+    // 3. GUARANTEED SOUND: BUILT-IN WEB AUDIO DJ ENGINE + CUSTOM MP3/URL PLAYLIST
     // ==========================================
-    const DEFAULT_BUS_TRACKS = [
-      { id: 'def1', title: '🔥 Komban Tourist Bus Vibe Beat 01', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', addedBy: 'BAZAARO DJ' },
-      { id: 'def2', title: '⚡ Trending Kerala Mass BGM 02', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3', addedBy: 'BAZAARO DJ' },
-      { id: 'def3', title: '🎶 Highway Night Ride Bass Mix 03', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3', addedBy: 'BAZAARO DJ' },
-      { id: 'def4', title: '🥁 Festival Chenda & Electronic Vibe 04', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3', addedBy: 'BAZAARO DJ' }
+    const BUILTIN_SYNTH_TRACKS = [
+      { id: 'syn1', type: 'synth', pattern: 0, title: '🔥 Komban Tourist Bus Bass Beat 01', addedBy: 'BAZAARO DJ' },
+      { id: 'syn2', type: 'synth', pattern: 1, title: '🥁 Kerala Chenda & Electronic Fusion 02', addedBy: 'BAZAARO DJ' },
+      { id: 'syn3', type: 'synth', pattern: 2, title: '⚡ Highway Night Ride Trance Vibe 03', addedBy: 'BAZAARO DJ' },
+      { id: 'syn4', type: 'synth', pattern: 3, title: '🎶 Festival Carnival Mass Rhythm 04', addedBy: 'BAZAARO DJ' },
+      { id: 'syn5', type: 'synth', pattern: 4, title: '🚀 Super App Cyber Pulse Beat 05', addedBy: 'BAZAARO DJ' },
+      { id: 'syn6', type: 'synth', pattern: 5, title: '🌟 Royal Express Melody & Bass 06', addedBy: 'BAZAARO DJ' }
     ];
 
-    let activePlaylist = [...DEFAULT_BUS_TRACKS];
+    let activePlaylist = [...BUILTIN_SYNTH_TRACKS];
     let currentTrackIdx = Math.floor(Math.random() * activePlaylist.length);
     let userUnlockedAudio = false;
     let isBusMusicPlaying = false;
+    let currentVolume = 0.85;
+
+    // Web Audio API Synthesizer Engine (100% Zero-Block Audio directly on phone speaker)
+    let audioCtx = null;
+    let synthInterval = null;
+    let synthStep = 0;
+
+    const SYNTH_PATTERNS = [
+      // 0: Komban Tourist Bus Bass Beat
+      { tempo: 240, bass: [55, 0, 55, 65.41, 73.42, 0, 65.41, 55], lead: [220, 261.63, 329.63, 293.66, 392, 329.63, 261.63, 220] },
+      // 1: Kerala Chenda & Electronic Fusion
+      { tempo: 210, bass: [65.41, 65.41, 0, 82.41, 65.41, 98, 82.41, 65.41], lead: [261.63, 329.63, 392, 523.25, 392, 329.63, 293.66, 261.63] },
+      // 2: Highway Night Ride Trance
+      { tempo: 225, bass: [49, 0, 49, 49, 65.41, 0, 73.42, 65.41], lead: [196, 246.94, 293.66, 392, 369.99, 293.66, 246.94, 196] },
+      // 3: Festival Carnival Mass Rhythm
+      { tempo: 230, bass: [73.42, 0, 73.42, 87.31, 98, 0, 87.31, 73.42], lead: [293.66, 349.23, 440, 587.33, 440, 349.23, 329.63, 293.66] },
+      // 4: Super App Cyber Pulse
+      { tempo: 250, bass: [55, 55, 82.41, 55, 98, 82.41, 65.41, 55], lead: [440, 392, 329.63, 261.63, 329.63, 392, 440, 523.25] },
+      // 5: Royal Express Melody
+      { tempo: 260, bass: [65.41, 0, 98, 0, 82.41, 0, 73.42, 0], lead: [329.63, 392, 493.88, 523.25, 493.88, 392, 329.63, 261.63] }
+    ];
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSynthStep(patternObj) {
+      if (!audioCtx || !isBusMusicPlaying) return;
+      const now = audioCtx.currentTime;
+      const stepIdx = synthStep % 8;
+      const bassFreq = patternObj.bass[stepIdx];
+      const leadFreq = patternObj.lead[stepIdx];
+
+      // Kick / Bass Drum Punch
+      if (stepIdx % 2 === 0) {
+        const kickOsc = audioCtx.createOscillator();
+        const kickGain = audioCtx.createGain();
+        kickOsc.type = 'sine';
+        kickOsc.frequency.setValueAtTime(140, now);
+        kickOsc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
+        kickGain.gain.setValueAtTime(currentVolume * 0.75, now);
+        kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        kickOsc.connect(kickGain);
+        kickGain.connect(audioCtx.destination);
+        kickOsc.start(now);
+        kickOsc.stop(now + 0.17);
+      }
+
+      // Sub Bassline
+      if (bassFreq > 0) {
+        const bOsc = audioCtx.createOscillator();
+        const bGain = audioCtx.createGain();
+        bOsc.type = 'triangle';
+        bOsc.frequency.setValueAtTime(bassFreq, now);
+        bGain.gain.setValueAtTime(currentVolume * 0.45, now);
+        bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        bOsc.connect(bGain);
+        bGain.connect(audioCtx.destination);
+        bOsc.start(now);
+        bOsc.stop(now + 0.23);
+      }
+
+      // Tourist Bus Horn / Synth Lead
+      if (leadFreq > 0) {
+        const lOsc = audioCtx.createOscillator();
+        const lGain = audioCtx.createGain();
+        lOsc.type = 'sawtooth';
+        lOsc.frequency.setValueAtTime(leadFreq, now);
+        lGain.gain.setValueAtTime(currentVolume * 0.18, now);
+        lGain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+        lOsc.connect(lGain);
+        lGain.connect(audioCtx.destination);
+        lOsc.start(now);
+        lOsc.stop(now + 0.2);
+      }
+
+      synthStep++;
+      // Auto-advance to next track every 64 steps (~15 seconds) so songs keep changing!
+      if (synthStep >= 64) {
+        synthStep = 0;
+        loadBusTrack(currentTrackIdx + 1, true);
+      }
+    }
+
+    function stopAllAudioEngines() {
+      if (synthInterval) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+      audioEl.pause();
+    }
 
     const audioEl = document.getElementById('busAudioPlayer');
-    audioEl.volume = 0.7;
+    audioEl.volume = currentVolume;
+
+    let pendingSongData = null;
+
+    function handleSongFileUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (file.size > 3.5 * 1024 * 1024) {
+        alert('ഓഡിയോ ഫയൽ 3.5MB-യിൽ താഴെയുള്ളത് തിരഞ്ഞെടുക്കുക.');
+        input.value = '';
+        return;
+      }
+      document.getElementById('selectedSongFileName').innerText = file.name;
+      if (!document.getElementById('newSongTitleInput').value.trim()) {
+        document.getElementById('newSongTitleInput').value = file.name.replace(/\.[^/.]+$/, '');
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        pendingSongData = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
     rtdb.ref('bazaaro/songs').on('value', (snap) => {
       const cloudSongs = snap.val();
       const customList = cloudSongs ? Object.values(cloudSongs) : [];
-      activePlaylist = [...customList, ...DEFAULT_BUS_TRACKS];
+      activePlaylist = [...customList, ...BUILTIN_SYNTH_TRACKS];
       renderPlaylistUI();
-      if (!audioEl.src && activePlaylist.length > 0) {
-        currentTrackIdx = Math.floor(Math.random() * activePlaylist.length);
-        loadBusTrack(currentTrackIdx, false);
+      if (!isBusMusicPlaying && activePlaylist.length > 0) {
+        const track = activePlaylist[currentTrackIdx % activePlaylist.length];
+        document.getElementById('djTrackTitle').innerText = `🎵 ${track.title} (Ready)`;
       }
     });
 
     function loadBusTrack(idx, autoPlayNow = true) {
       if (activePlaylist.length === 0) return;
+      stopAllAudioEngines();
       currentTrackIdx = ((idx % activePlaylist.length) + activePlaylist.length) % activePlaylist.length;
       const track = activePlaylist[currentTrackIdx];
-      audioEl.src = track.url;
       document.getElementById('djTrackTitle').innerText = `🎵 ${track.title} (${currentTrackIdx + 1}/${activePlaylist.length})`;
-      if (autoPlayNow) {
+
+      if (!autoPlayNow) {
+        isBusMusicPlaying = false;
+        updateDjVisualState();
+        return;
+      }
+
+      if (track.type === 'synth') {
+        ensureAudioContext();
+        isBusMusicPlaying = true;
+        synthStep = 0;
+        const pat = SYNTH_PATTERNS[track.pattern % SYNTH_PATTERNS.length];
+        playSynthStep(pat);
+        synthInterval = setInterval(() => playSynthStep(pat), pat.tempo);
+        updateDjVisualState();
+      } else {
+        audioEl.src = track.url;
+        audioEl.volume = currentVolume;
         audioEl.play().then(() => {
           isBusMusicPlaying = true;
           updateDjVisualState();
         }).catch(() => {
-          isBusMusicPlaying = false;
-          updateDjVisualState();
+          // Fallback to built-in synth track if external link fails
+          loadBusTrack(currentTrackIdx + 1, true);
         });
       }
     }
@@ -1598,33 +1744,19 @@
     function autoUnlockBusMusic() {
       if (!userUnlockedAudio) {
         userUnlockedAudio = true;
-        if (!audioEl.src) {
-          loadBusTrack(currentTrackIdx, true);
-        } else if (audioEl.paused) {
-          audioEl.play().then(() => {
-            isBusMusicPlaying = true;
-            updateDjVisualState();
-          }).catch(() => {});
-        }
+        loadBusTrack(currentTrackIdx, true);
       }
     }
 
     function toggleBusMusic(e) {
       if (e) e.stopPropagation();
       userUnlockedAudio = true;
-      if (!audioEl.src) {
-        loadBusTrack(currentTrackIdx, true);
-        return;
-      }
-      if (audioEl.paused) {
-        audioEl.play().then(() => {
-          isBusMusicPlaying = true;
-          updateDjVisualState();
-        });
-      } else {
-        audioEl.pause();
+      if (isBusMusicPlaying) {
+        stopAllAudioEngines();
         isBusMusicPlaying = false;
         updateDjVisualState();
+      } else {
+        loadBusTrack(currentTrackIdx, true);
       }
     }
 
@@ -1635,15 +1767,15 @@
     }
 
     function setBusVolume(val) {
-      audioEl.volume = parseFloat(val);
-      document.getElementById('djVolPct').innerText = Math.round(val * 100) + '%';
+      currentVolume = parseFloat(val);
+      audioEl.volume = currentVolume;
+      document.getElementById('djVolPct').innerText = Math.round(currentVolume * 100) + '%';
     }
 
     audioEl.addEventListener('ended', () => {
       loadBusTrack(currentTrackIdx + 1, true);
     });
     audioEl.addEventListener('error', () => {
-      // Automatically skip to next working track if a URL fails
       if (isBusMusicPlaying) {
         loadBusTrack(currentTrackIdx + 1, true);
       }
@@ -1657,18 +1789,22 @@
 
     function addCloudSongLink() {
       const title = document.getElementById('newSongTitleInput').value.trim();
-      const url = document.getElementById('newSongUrlInput').value.trim();
-      if (!title || !url) return alert('പാട്ടിന്റെ പേരും MP3/Audio ലിങ്കും നൽകുക!');
+      const urlInput = document.getElementById('newSongUrlInput').value.trim();
+      const finalUrl = pendingSongData || urlInput;
+      if (!title || !finalUrl) return alert('പാട്ടിന്റെ പേരും MP3 ഫയലോ ലിങ്കോ നൽകുക!');
       const songId = Date.now();
       rtdb.ref('bazaaro/songs/' + songId).set({
         id: songId,
+        type: 'audio',
         title,
-        url,
+        url: finalUrl,
         addedBy: me ? me.name : 'BAZAARO User'
       });
       pushLiveNotification(`${me ? me.name : 'User'} പുതിയ പാട്ട് ചേർത്തു: ${title}`);
       document.getElementById('newSongTitleInput').value = '';
       document.getElementById('newSongUrlInput').value = '';
+      document.getElementById('selectedSongFileName').innerText = 'ഓഡിയോ ഫയൽ';
+      pendingSongData = null;
       alert('പാട്ട് പ്ലേലിസ്റ്റിൽ ചേർത്തു! ഇപ്പോൾ എല്ലാവർക്കും കേൾക്കാം.');
     }
 
@@ -1786,7 +1922,7 @@
       if (low.includes('ഫോട്ടോ') || low.includes('വീഡിയോ') || low.includes('photo') || low.includes('video') || low.includes('post')) {
         reply = 'Home Feed-ൽ "📷 Photo / 🎬 Video ചേർക്കുക" എന്ന ബട്ടണിൽ തൊട്ട് ഗാലറിയിൽ നിന്ന് ഫോട്ടോയോ വീഡിയോയോ തിരഞ്ഞെടുക്കുക. ശേഷം കാറ്റഗറി തിരഞ്ഞെടുത്ത് "Publish Publicly" അമർത്തിയാൽ എല്ലാവർക്കും കാണാം!';
       } else if (low.includes('പാട്ട്') || low.includes('മ്യൂസിക്') || low.includes('song') || low.includes('bgm') || low.includes('music')) {
-        reply = 'മുകളിലെ ടൂറിസ്റ്റ് ബസ് മ്യൂസിക് ബാറിലെ "+ Song" ബട്ടൺ തൊട്ടാൽ പുതിയ പാട്ടുകളുടെ MP3 ലിങ്ക് ചേർക്കാം. സൗണ്ട് കൂട്ടാനും കുറയ്ക്കാനും അവിടെയുള്ള സ്ലൈഡർ ഉപയോഗിക്കാം.';
+        reply = 'മുകളിലെ ടൂറിസ്റ്റ് ബസ് മ്യൂസിക് ബാറിലെ "+ Song" ബട്ടൺ തൊട്ടാൽ നിങ്ങളുടെ ഫോണിലുള്ള MP3 പാട്ടുകളോ ലിങ്കുകളോ ചേർക്കാം. സൗണ്ട് കൂട്ടാനും കുറയ്ക്കാനും അവിടെയുള്ള സ്ലൈഡർ ഉപയോഗിക്കാം.';
       } else if (low.includes('₹1') || low.includes('പേയ്') || low.includes('upi') || low.includes('qr') || low.includes('pay')) {
         reply = 'ആദ്യ 3 മാസം സൗജന്യമാണ്. ശേഷം പ്രതിമാസം ₹1 മാത്രം. "Pay & QR" വിഭാഗത്തിൽ പോയി Navi UPI QR സ്കാൻ ചെയ്തോ 9778197726@naviaxis എന്ന ഐഡിയിലേക്കോ പണമടയ്ക്കാം.';
       } else if (low.includes('aether') || low.includes('സേവന') || low.includes('website') || low.includes('app')) {
