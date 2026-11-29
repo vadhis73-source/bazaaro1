@@ -458,7 +458,7 @@
       background: transparent; cursor: pointer;
     }
 
-    /* SLOW MOTION SCROLLING SERVICES NEWS BAR */
+    /* SLOW MOTION SERVICES NEWS BAR */
     .news-ticker {
       background: linear-gradient(90deg, #450a0a, #991b1b, #450a0a);
       border-top: 1px solid var(--gold);
@@ -580,7 +580,7 @@
       font-size: 13px;
     }
 
-    /* 16:9 REALISTIC LIVE VIDEO & STUDIO STAGE */
+    /* SMOOTH CSS LIVING PHOTO MOTION (ZERO LAG) */
     .tv-realistic-stage {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -592,34 +592,30 @@
       box-shadow: 0 0 24px rgba(251, 191, 36, 0.32);
       margin-bottom: 8px;
     }
-    .tv-bg-photo,
-    .tv-real-video-el {
+    .tv-bg-photo {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.6s ease, filter 0.5s ease;
+      transform-origin: center center;
+      animation: photoIdleBreath 14s ease-in-out infinite alternate;
     }
-    .tv-bg-photo {
-      animation: realCamMultiAngle 18s ease-in-out infinite alternate;
+    .tv-bg-photo.photo-speaking-motion {
+      animation: photoSpeechPulse 1.1s ease-in-out infinite alternate;
     }
     .tv-bg-photo.zoom-phone-check {
-      transform: scale(1.14) translateX(4%);
+      transform: scale(1.13) translateX(12px);
     }
-    @keyframes realCamMultiAngle {
-      0%   { transform: scale(1.01) translate(0px, 0px); }
-      50%  { transform: scale(1.07) translate(-10px, -4px); }
-      100% { transform: scale(1.04) translate(8px, 2px); }
+    @keyframes photoIdleBreath {
+      0%   { transform: scale(1.01) translateX(0px); }
+      100% { transform: scale(1.06) translateX(-8px); }
     }
-    .tv-fx-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
+    @keyframes photoSpeechPulse {
+      0%   { transform: scale(1.03) translate(0px, 0px) rotate(-0.4deg); }
+      100% { transform: scale(1.07) translate(4px, -3px) rotate(0.4deg); }
     }
+
     .tv-wall-screen-badge {
       position: absolute;
       top: 18%;
@@ -644,11 +640,6 @@
       padding: 6px 8px;
       z-index: 5;
       box-shadow: 0 0 22px rgba(0, 240, 255, 0.7);
-      animation: phonePopIn 0.35s ease-out;
-    }
-    @keyframes phonePopIn {
-      0%   { opacity: 0; transform: translateY(18px) scale(0.85); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     .tv-broadcast-hud {
       position: absolute;
@@ -1192,7 +1183,7 @@
       <strong style="color:var(--gold);font-size:15px;">☰ BAZAARO ALL CATEGORIES</strong>
       <button class="btn btn-sm btn-danger" onclick="toggleSideDrawer(false)">✕</button>
     </div>
-    <div class="drawer-item" onclick="drawerJump('catFeedHome', 0)">🏠 Home & Live News TV</div>
+    <div class="drawer-item" onclick="drawerJump('catFeedHome', 0)">🏠 Home & Living Photo TV</div>
     <div class="drawer-item" style="border-color:var(--gold);" onclick="drawerJump('catAiLanguageTutor', 1)">🎓 Language Tutor (Video/Call/Chat)</div>
     <div class="drawer-item" style="border-color:#ff0055;" onclick="drawerJump('catAiPromoCaller', 2)">📢 India Promo Call & WhatsApp Inviter</div>
     <div class="drawer-item" style="border-color:var(--cyan);" onclick="drawerJump('catSmartTools5', 3)">🧰 Smart Utility Tools</div>
@@ -1217,10 +1208,8 @@
   <div class="header-shell" id="topHeaderShell">
     <div class="brand-bar">
       <div class="brand-left">
-        <!-- THREE-LINE DRAWER MENU BUTTON -->
         <button class="menu-lines-btn" onclick="toggleSideDrawer(true)" title="All Categories Menu">☰</button>
 
-        <!-- PINNED BAZAARO LOGO WITH EXISTING SIDE LED BEACON LIGHTS -->
         <div class="logo-beacon-group">
           <span class="side-bus-light"></span>
           <div class="pinned-bazaaro-logo" title="BAZAARO Official Icon">
@@ -1258,7 +1247,7 @@
 
         <div class="clock-3d-panel">
           <div class="clock-3d-time" id="uiTime">00:00:00 AM</div>
-          <div class="clock-3d-date" id="uiDate">Loading...</div>
+          <div class="clock-3d-date" id="uiDate">Nov 30, 2026</div>
         </div>
       </div>
     </div>
@@ -1327,7 +1316,6 @@
         </defs>
 
         <g class="video-eyelid-blink-group">
-          <!-- LEFT EYE -->
           <path d="M 10,12 Q 106,14 184,41 L 178,47 Q 106,24 22,22 Z" fill="var(--eye-outer)" />
           <path d="M 24,25 Q 48,64 96,67 L 94,63 Q 54,59 32,22 Z" fill="var(--eye-outer)" />
           <path d="M 32,20 Q 108,22 178,44 Q 152,66 94,65 Q 52,62 32,20 Z" fill="var(--eye-sclera)" stroke="var(--eye-outer)" stroke-width="2.5" />
@@ -1340,7 +1328,6 @@
             </g>
           </g>
 
-          <!-- RIGHT EYE -->
           <path d="M 370,12 Q 274,14 196,41 L 202,47 Q 274,24 358,22 Z" fill="var(--eye-outer)" />
           <path d="M 356,25 Q 332,64 284,67 L 286,63 Q 326,59 348,22 Z" fill="var(--eye-outer)" />
           <path d="M 348,20 Q 272,22 202,44 Q 228,66 286,65 Q 328,62 348,20 Z" fill="var(--eye-sclera)" stroke="var(--eye-outer)" stroke-width="2.5" />
@@ -1381,10 +1368,10 @@
     <div class="news-tag">BAZAARO NEWS</div>
     <div class="news-scroll">
       <span>
-        ⚡ BAZAARO NEWS 24x7 Live Video TV (1-Hour Fresh News Cycle • Comedy • Stage Show • 30-Sec Ads) • നമ്മുടെ സ്വന്തം ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) • AETHER AI CREATIVE STUDIO: +91 9778197726, +91 7012253516 ⚡
+        ⚡ BAZAARO Living Photo TV (1-Hr Fresh News ➔ Comedy & Stage Shows ➔ 30-Sec Ads) • BOSS: MUHAMMED ADHIL • AETHER AI CREATIVE STUDIO: +91 9778197726, +91 7012253516 ⚡
       </span>
       <span>
-        ⚡ BAZAARO NEWS 24x7 Live Video TV (1-Hour Fresh News Cycle • Comedy • Stage Show • 30-Sec Ads) • നമ്മുടെ സ്വന്തം ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) • AETHER AI CREATIVE STUDIO: +91 9778197726, +91 7012253516 ⚡
+        ⚡ BAZAARO Living Photo TV (1-Hr Fresh News ➔ Comedy & Stage Shows ➔ 30-Sec Ads) • BOSS: MUHAMMED ADHIL • AETHER AI CREATIVE STUDIO: +91 9778197726, +91 7012253516 ⚡
       </span>
     </div>
   </div>
@@ -1400,13 +1387,13 @@
     <div class="card">
       <div class="sec-head">BAZAARO അക്കൗണ്ട് ലോഗിൻ / രജിസ്റ്റർ</div>
       <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-        ആപ്പ് തുറക്കുമ്പോൾ തന്നെ 24x7 BAZAARO NEWS ലൈവ് വീഡിയോ, ഭാഷാ പഠനം, ഷോപ്പിംഗ്, റീൽസ് എന്നിവയെല്ലാം ലഭ്യമാണ്.
+        അനുയോജ്യമായ ഫോട്ടോ ചേർത്ത് പറയുന്ന വാക്കുകൾക്കനുസരിച്ച് ചലിപ്പിക്കുന്ന BAZAARO Living Photo TV, ഭാഷാ പഠനം, ഷോപ്പിംഗ്, റീൽസ് എന്നിവയെല്ലാം ഒരൊറ്റ ആപ്പിൽ.
       </p>
       <label style="font-size:12px;">നിങ്ങളുടെ പേര് (Full Name)</label>
       <input type="text" id="regName" placeholder="ഉദാ: Muhammed Adhil" />
       <label style="font-size:12px;">മൊബൈൽ നമ്പർ (10 അക്കം)</label>
       <input type="tel" id="regPhone" placeholder="ഉദാ: 9778197726" maxlength="10" />
-      <button class="btn" style="width:100%;" onclick="doLogin()">BAZAARO തുറക്കുക</button>
+      <button type="button" class="btn" style="width:100%;" onclick="doLogin()">BAZAARO തുറക്കുക</button>
     </div>
   </div>
 
@@ -1416,7 +1403,7 @@
     <!-- 1. HOME / SUPER HUB -->
     <div id="pageHome">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span style="font-size:11px;color:#34d399;font-weight:800;">🌐 India & Global Live • 1-Hour News & Shows</span>
+        <span style="font-size:11px;color:#34d399;font-weight:800;">🌐 India & Global Live • Smooth Living Photo</span>
         <select id="langPicker" style="width:auto;margin:0;padding:4px 8px;font-size:11px;" onchange="alert('Language changed to: ' + this.options[this.selectedIndex].text)">
           <option value="ml">മലയാളം</option>
           <option value="en">English</option>
@@ -1427,10 +1414,10 @@
         </select>
       </div>
 
-      <!-- INSTANT ON-OPEN 16:9 BAZAARO NEWS LIVE VIDEO PLAYER (ALWAYS VISIBLE RIGHT WHEN APP OPENS!) -->
+      <!-- LIVING PHOTO TV STAGE -->
       <div class="card" style="padding:10px;border-color:var(--gold);">
         <div class="sec-head" style="margin-bottom:6px;">
-          <span>📺 BAZAARO NEWS 24x7 Live Video (16:9)</span>
+          <span>📺 BAZAARO Living Photo TV (16:9)</span>
           <select id="liveTvLangSelect" style="width:auto;margin:0;padding:3px 7px;font-size:11px;" onchange="fetchFreeLiveRssNews(this.value);switchTvProgramSegment(currentTvSegIdx)">
             <option value="ml-IN">മലയാളം Live</option>
             <option value="en-US">English Live</option>
@@ -1440,27 +1427,21 @@
           </select>
         </div>
 
-        <!-- 16:9 ORIGINAL REALISTIC VIDEO / STUDIO PLAYER -->
         <div class="tv-realistic-stage">
-          <img id="tvRealisticBgPhoto" class="tv-bg-photo" src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=900&q=80" alt="BAZAARO TV Studio" />
-          <video id="tvCustomMp4VideoEl" class="tv-real-video-el hidden" autoplay loop muted playsinline></video>
-          <canvas id="tvStageFxCanvas" class="tv-fx-canvas" width="854" height="480"></canvas>
+          <img id="tvRealisticBgPhoto" class="tv-bg-photo" src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=900&q=80" alt="BAZAARO Living Photo" />
 
-          <!-- Studio Wall Screen Graphic ("BAZAARO NEWS") -->
           <div class="tv-wall-screen-badge" id="tvWallScreenBadge">
             <div style="font-size:13px;font-weight:900;color:#ffffff;letter-spacing:0.6px;" id="tvWallTitle">BAZAARO NEWS</div>
             <div style="background:#dc2626;color:#fde047;font-size:10px;font-weight:900;padding:1px 6px;border-radius:4px;margin:2px 0;" id="tvWallTag">തത്സമയ വാർത്തകൾ</div>
-            <div style="font-size:8.5px;color:#e2e8f0;font-weight:700;" id="tvWallSub">1-Hour Fresh News • Live Broadcast</div>
+            <div style="font-size:8.5px;color:#e2e8f0;font-weight:700;" id="tvWallSub">1-Hour Fresh News • Living Photo</div>
           </div>
 
-          <!-- Glowing Incoming Viewer Smartphone Card when Message Arrives -->
           <div id="tvIncomingPhoneCard" class="tv-incoming-phone-card hidden">
             <div style="font-size:8.5px;font-weight:900;color:#00f0ff;margin-bottom:2px;">📱 LIVE VIEWER MSG</div>
             <div id="tvPhoneScreenSender" style="font-size:9px;font-weight:800;color:#fde047;">Viewer</div>
             <div id="tvPhoneScreenText" style="font-size:9.5px;color:#ffffff;line-height:1.3;margin-top:2px;max-height:46px;overflow:hidden;"></div>
           </div>
 
-          <!-- Broadcast Lower-Third & Top Live HUD -->
           <div class="tv-broadcast-hud">
             <div class="tv-top-bar">
               <div>
@@ -1492,28 +1473,25 @@
           </div>
         </div>
 
-        <!-- UPLOAD REAL MP4 VIDEO OR STUDIO ANCHOR PHOTO FOR 100% ORIGINAL VIDEO -->
         <div class="media-upload-bar" style="margin-bottom:8px;">
           <label class="upload-label-btn">
-            🎬 Real MP4 Video / 📷 Studio Photo ചേർക്കുക
-            <input type="file" accept="video/*,image/*" style="display:none;" onchange="loadCustomStudioMedia(this)" />
+            📷 അനുയോജ്യമായ ഫോട്ടോ ചേർക്കുക
+            <input type="file" accept="image/*" style="display:none;" onchange="loadCustomStudioPhoto(this)" />
           </label>
-          <span id="studioPhotoStatus" style="font-size:10px;color:#34d399;">● Auto 1-Hr News Cycle Active</span>
+          <span id="studioPhotoStatus" style="font-size:10px;color:#34d399;">● Voice-Synced Photo Motion Ready</span>
         </div>
 
-        <!-- TV CONTROLS & SEGMENT SWITCHERS -->
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
-          <button class="btn btn-sm btn-gold" id="tvPlayStopBtn" onclick="toggle24x7LiveTv()">🔊 Listen Live Audio</button>
-          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(0)">📰 1-Hr News (Meera)</button>
-          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(1)">😂 Comedy (Raju Bhai)</button>
-          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(2)">🎤 Stage & Smoke (Arun)</button>
-          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(3)">📢 30-Sec Ad (Priya)</button>
+          <button type="button" class="btn btn-sm btn-gold" id="tvPlayStopBtn" onclick="toggle24x7LiveTv()">🔊 Listen Live Audio</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(0)">📰 1-Hr News (Meera)</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(1)">😂 Comedy (Raju Bhai)</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(2)">🎤 Stage Show (Arun)</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(3)">📢 30-Sec Ad (Priya)</button>
         </div>
 
-        <!-- LIVE TV LIKE & AUTO-REPLY INTERACTIVE CHAT -->
         <div class="social-action-bar" style="margin-bottom:8px;">
-          <button class="soc-pill-btn" id="tvLikeBtn" onclick="likeLiveTvChannel()">❤️ Like Live TV (<span id="tvLikeCount">0</span>)</button>
-          <button class="soc-pill-btn" onclick="shareAnyItem('BAZAARO NEWS 24x7 Live Video TV', 'നമ്മുടെ സ്വന്തം BAZAARO 16:9 ലൈവ് ടിവി കാണൂ!')">📤 Share TV</button>
+          <button type="button" class="soc-pill-btn" id="tvLikeBtn" onclick="likeLiveTvChannel()">❤️ Like Live TV (<span id="tvLikeCount">0</span>)</button>
+          <button type="button" class="soc-pill-btn" onclick="shareAnyItem('BAZAARO Living Photo TV', 'പറയുന്ന വാക്കുകൾക്കനുസരിച്ച് ചലിക്കുന്ന BAZAARO ലൈവ് ടിവി കാണൂ!')">📤 Share TV</button>
           <span id="adRestCountdownBadge" style="font-size:10.5px;color:var(--gold);font-weight:800;margin-left:auto;"></span>
         </div>
 
@@ -1524,7 +1502,7 @@
           <div id="tvAudienceChatBox" style="height:110px;overflow-y:auto;margin-bottom:6px;padding:4px;"></div>
           <div style="display:flex;gap:6px;">
             <input type="text" id="tvAudienceMsgInput" placeholder="BAZAARO, AETHER AI CREATIVE STUDIO, വാർത്ത, കോമഡി, പാട്ട് എന്നിവയെക്കുറിച്ച് ചോദിക്കൂ..." style="margin:0;" />
-            <button class="btn btn-sm" onclick="sendLiveTvAudienceMessage()">Send</button>
+            <button type="button" class="btn btn-sm" onclick="sendLiveTvAudienceMessage()">Send</button>
           </div>
         </div>
       </div>
@@ -1533,12 +1511,12 @@
       <div class="voice-help-strip">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:11.5px;font-weight:900;color:var(--cyan);">🎙️ സംശയങ്ങൾക്കുള്ള വോയിസ് സഹായി (Voice Guide):</span>
-          <button class="btn btn-sm btn-danger" onclick="stopHelpVoice()">🔇 Stop</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="stopHelpVoice()">🔇 Stop</button>
         </div>
         <div class="voice-chips">
-          <button class="voice-chip" onclick="startIndiaPromoCallVoice()">📞 ഇന്ത്യ പ്രൊമോ കോൾ കേൾക്കാം</button>
-          <button class="voice-chip" onclick="speakHelpVoice('ഇത് നമ്മുടെ സ്വന്തം BAZAARO സൂപ്പർ ആപ്പും AETHER AI CREATIVE STUDIO സംവിധാനവുമാണ്. ഞങ്ങളുടെ ബോസ് MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) ആണ്.', 'ml-IN')">🔊 ഇത് ആരുടേതാണ്?</button>
-          <button class="voice-chip" onclick="speakHelpVoice('വെബ്‌സൈറ്റ് നിർമ്മാണം, ആപ്പ് നിർമ്മാണം, വീഡിയോ, പോസ്റ്ററുകൾ, ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവയ്ക്കായി 9778197726 അല്ലെങ്കിൽ 7012253516 എന്നീ നമ്പറുകളിൽ നമ്മുടെ സ്വന്തം Aether AI Creative Studio-യുമായി ബന്ധപ്പെടുക.', 'ml-IN')">🔊 Aether AI Creative Studio</button>
+          <button type="button" class="voice-chip" onclick="startIndiaPromoCallVoice()">📞 ഇന്ത്യ പ്രൊമോ കോൾ കേൾക്കാം</button>
+          <button type="button" class="voice-chip" onclick="speakHelpVoice('ഇത് നമ്മുടെ സ്വന്തം BAZAARO സൂപ്പർ ആപ്പും AETHER AI CREATIVE STUDIO സംവിധാനവുമാണ്. ഞങ്ങളുടെ ബോസ് MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) ആണ്.', 'ml-IN')">🔊 ഇത് ആരുടേതാണ്?</button>
+          <button type="button" class="voice-chip" onclick="speakHelpVoice('വെബ്‌സൈറ്റ് നിർമ്മാണം, ആപ്പ് നിർമ്മാണം, വീഡിയോ, പോസ്റ്ററുകൾ, ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവയ്ക്കായി 9778197726 അല്ലെങ്കിൽ 7012253516 എന്നീ നമ്പറുകളിൽ നമ്മുടെ സ്വന്തം Aether AI Creative Studio-യുമായി ബന്ധപ്പെടുക.', 'ml-IN')">🔊 Aether AI Creative Studio</button>
         </div>
       </div>
 
@@ -1561,14 +1539,14 @@
         <div class="cat-box" onclick="selectCategory('catPay', this)"><div class="cat-ico">💳</div><div class="cat-lbl">Pay & QR</div></div>
       </div>
 
-      <!-- INDIA-ONLY PROMO CALLER & WHATSAPP LINK SENDER (NO MONEY MENTIONED) -->
+      <!-- INDIA-ONLY PROMO CALLER & WHATSAPP LINK SENDER -->
       <div id="catAiPromoCaller" class="cat-panel hidden card">
         <div class="sec-head">
           <span>📢 India Promo Call & WhatsApp Link Inviter</span>
           <span class="live-badge-pulse">🇮🇳 INDIA (+91) ONLY</span>
         </div>
         <p style="font-size:12px;color:#cbd5e1;margin-bottom:8px;line-height:1.5;">
-          തൽക്കാലം <b>ഇന്ത്യയിലെ ആളുകളെ (`+91`) മാത്രം</b> വിളിച്ച് നമ്മുടെ സ്വന്തം BAZAARO ആപ്പിന്റെയും AETHER AI CREATIVE STUDIO-യുടെയും എല്ലാ ഫീച്ചറുകളും (പൈസയെക്കുറിച്ച് ഒന്നും പറയാതെ) പരിചയപ്പെടുത്തുന്ന ഓട്ടോമാറ്റിക് വോയിസ് കോൾ സംവിധാനം:
+          തൽക്കാലം <b>ഇന്ത്യയിലെ ആളുകളെ (`+91`) മാത്രം</b> വിളിച്ച് നമ്മുടെ സ്വന്തം BAZAARO ആപ്പിന്റെയും AETHER AI CREATIVE STUDIO-യുടെയും എല്ലാ ഫീച്ചറുകളും പരിചയപ്പെടുത്തുന്ന ഓട്ടോമാറ്റിക് വോയിസ് കോൾ സംവിധാനം:
         </p>
 
         <div class="ai-studio-banner">
@@ -1580,8 +1558,8 @@
             <input type="tel" id="promoCalleePhone" placeholder="ഇന്ത്യൻ നമ്പർ (10 അക്കം)" maxlength="10" style="margin:0;" />
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-            <button class="btn btn-gold" onclick="startIndiaPromoCallVoice()">📞 Start India Promo Voice Call</button>
-            <button class="btn btn-sm btn-danger" onclick="stopHelpVoice()">⏹️ End Call</button>
+            <button type="button" class="btn btn-gold" onclick="startIndiaPromoCallVoice()">📞 Start India Promo Voice Call</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="stopHelpVoice()">⏹️ End Call</button>
           </div>
 
           <div style="background:#040812;border:1px solid rgba(0,240,255,0.3);border-radius:8px;padding:8px;">
@@ -1589,13 +1567,13 @@
               🗣️ വിളിച്ച ആൾ എന്താണ് പറഞ്ഞത്? (ലിങ്ക് അയക്കാൻ പറഞ്ഞാൽ WhatsApp നമ്പർ ചോദിച്ച് അയക്കാം):
             </strong>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-              <button class="btn btn-sm btn-outline" onclick="handleCalleeResponse('ലിങ്ക് അയക്കൂ (Send Link)')">📲 "ലിങ്ക് അയക്കൂ"</button>
-              <button class="btn btn-sm btn-outline" onclick="handleCalleeResponse('ആപ്പ് വളരെ നന്നായിട്ടുണ്ട്, കയറി നോക്കാം')">👍 "നന്നായിട്ടുണ്ട്"</button>
-              <button class="btn btn-sm btn-outline" onclick="handleCalleeResponse('Aether AI Creative Studio സേവനങ്ങൾ വേണം')">🎨 "നമ്മുടെ സ്റ്റുഡിയോ സേവനങ്ങൾ വേണം"</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="handleCalleeResponse('ലിങ്ക് അയക്കൂ (Send Link)')">📲 "ലിങ്ക് അയക്കൂ"</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="handleCalleeResponse('ആപ്പ് വളരെ നന്നായിട്ടുണ്ട്, കയറി നോക്കാം')">👍 "നന്നായിട്ടുണ്ട്"</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="handleCalleeResponse('Aether AI Creative Studio സേവനങ്ങൾ വേണം')">🎨 "നമ്മുടെ സ്റ്റുഡിയോ സേവനങ്ങൾ വേണം"</button>
             </div>
             <div style="display:flex;gap:6px;">
               <input type="text" id="calleeCustomFeedbackInput" placeholder="വിളിച്ച ആൾ പറഞ്ഞ കാര്യം / WhatsApp നമ്പർ ഇവിടെ രേഖപ്പെടുത്തുക..." style="margin:0;" />
-              <button class="btn btn-sm btn-success" onclick="saveCalleeFeedbackAndAskWhatsApp()">Save & Send WA Link</button>
+              <button type="button" class="btn btn-sm btn-success" onclick="saveCalleeFeedbackAndAskWhatsApp()">Save & Send WA Link</button>
             </div>
           </div>
         </div>
@@ -1604,7 +1582,7 @@
         <div id="indiaPromoCallLogsBox"></div>
       </div>
 
-      <!-- MULTI-MODE LANGUAGE TUTOR (VIDEO CALL + VOICE CALL + CHAT) -->
+      <!-- MULTI-MODE LANGUAGE TUTOR -->
       <div id="catAiLanguageTutor" class="cat-panel hidden card">
         <div class="sec-head">
           <span>🎓 Language Tutor (Video Call • Voice Call • Chat)</span>
@@ -1634,9 +1612,9 @@
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;">
-          <button class="btn btn-gold" onclick="startAiTutorCall('video')">📹 Video Call</button>
-          <button class="btn btn-success" onclick="startAiTutorCall('voice')">📞 Normal Call</button>
-          <button class="btn btn-outline" onclick="focusTutorChat()">💬 Chat Mode</button>
+          <button type="button" class="btn btn-gold" onclick="startAiTutorCall('video')">📹 Video Call</button>
+          <button type="button" class="btn btn-success" onclick="startAiTutorCall('voice')">📞 Normal Call</button>
+          <button type="button" class="btn btn-outline" onclick="focusTutorChat()">💬 Chat Mode</button>
         </div>
 
         <div id="aiCallStageBox" class="call-stage-box hidden">
@@ -1668,9 +1646,9 @@
           </div>
 
           <div class="call-controls-row">
-            <button class="btn btn-sm btn-gold" id="micListenBtn" onclick="listenUserVoiceForTutor()">🎙️ Speak Now (സംസാരിക്കുക)</button>
-            <button class="btn btn-sm btn-outline" id="camToggleBtn" onclick="toggleCallCamera()">📷 Camera On/Off</button>
-            <button class="btn btn-sm btn-danger" onclick="endAiTutorCall()">📵 End Call</button>
+            <button type="button" class="btn btn-sm btn-gold" id="micListenBtn" onclick="listenUserVoiceForTutor()">🎙️ Speak Now (സംസാരിക്കുക)</button>
+            <button type="button" class="btn btn-sm btn-outline" id="camToggleBtn" onclick="toggleCallCamera()">📷 Camera On/Off</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="endAiTutorCall()">📵 End Call</button>
           </div>
         </div>
 
@@ -1681,11 +1659,11 @@
         </div>
         <div style="display:flex;gap:6px;">
           <input type="text" id="tutorChatInput" placeholder="ഉദാ: How can I introduce myself? അല്ലെങ്കിൽ മലയാളത്തിൽ ചോദിക്കുക..." style="margin:0;" />
-          <button class="btn" onclick="sendTutorChatMessage()">Send</button>
+          <button type="button" class="btn" onclick="sendTutorChatMessage()">Send</button>
         </div>
       </div>
 
-      <!-- SMART UTILITY TOOLS HUB (DOCUMENT LOCKER, BILL MANAGER, FAMILY SPLIT) -->
+      <!-- SMART UTILITY TOOLS HUB -->
       <div id="catSmartTools5" class="cat-panel hidden card">
         <div class="sec-head">
           <span>🧰 Smart Utility Tools (Locker • Bills • Split)</span>
@@ -1697,7 +1675,7 @@
             <input type="text" id="docNameInput" placeholder="രേഖയുടെ പേര് (ഉദാ: Car Insurance)" style="margin:0;" />
             <input type="date" id="docExpiryInput" style="margin:0;" />
           </div>
-          <button class="btn btn-sm" style="margin-top:6px;width:100%;" onclick="saveSmartDocument()">+ Save Document Reminder</button>
+          <button type="button" class="btn btn-sm" style="margin-top:6px;width:100%;" onclick="saveSmartDocument()">+ Save Document Reminder</button>
           <div id="savedDocsList" style="margin-top:8px;"></div>
         </div>
 
@@ -1707,7 +1685,7 @@
             <input type="text" id="billTitleInput" placeholder="ബിൽ പേര് (ഉദാ: KSEB Home)" style="margin:0;" />
             <input type="number" id="billAmtInput" placeholder="തുക (₹)" style="margin:0;" />
           </div>
-          <button class="btn btn-sm btn-gold" style="margin-top:6px;width:100%;" onclick="saveSmartBill()">+ Add Bill Reminder</button>
+          <button type="button" class="btn btn-sm btn-gold" style="margin-top:6px;width:100%;" onclick="saveSmartBill()">+ Add Bill Reminder</button>
           <div id="savedBillsList" style="margin-top:8px;"></div>
         </div>
 
@@ -1717,7 +1695,7 @@
             <input type="number" id="splitTotalAmt" placeholder="ആകെ ചെലവ് (₹)" style="margin:0;" />
             <input type="number" id="splitPeopleCnt" placeholder="ആളുകളുടെ എണ്ണം" style="margin:0;" />
           </div>
-          <button class="btn btn-sm btn-success" style="margin-top:6px;width:100%;" onclick="calculateExpenseSplit()">Calculate Per Person</button>
+          <button type="button" class="btn btn-sm btn-success" style="margin-top:6px;width:100%;" onclick="calculateExpenseSplit()">Calculate Per Person</button>
           <div id="splitResultText" style="font-size:12px;font-weight:800;color:var(--gold);margin-top:6px;"></div>
         </div>
       </div>
@@ -1758,14 +1736,14 @@
             <option value="Reels">🎬 Reels & Videos</option>
             <option value="Jobs">💼 Jobs & Projects</option>
           </select>
-          <button class="btn" style="width:100%;" onclick="addPost()">🚀 എല്ലാവർക്കുമായി പ്രസിദ്ധീകരിക്കുക (Publish Globally)</button>
+          <button type="button" class="btn" style="width:100%;" onclick="addPost()">🚀 എല്ലാവർക്കുമായി പ്രസിദ്ധീകരിക്കുക (Publish Globally)</button>
         </div>
 
         <div class="sec-head" style="color:var(--gold);">🌐 എല്ലാവരുടെയും പബ്ലിക് പോസ്റ്റുകൾ (തൊട്ടാൽ Full View & Reel തുറക്കും)</div>
         <div id="homePostsList"></div>
       </div>
 
-      <!-- LIVE WORLD, NATIONAL, STATE & DISTRICT NEWS (100% FREE LIVE RSS AUTO-FEED + VOICE) -->
+      <!-- LIVE WORLD, NATIONAL, STATE & DISTRICT NEWS -->
       <div id="catWorldNews" class="cat-panel hidden card">
         <div class="sec-head">
           <span>📰 BAZAARO NEWS (1-Hour Auto-Refresh Feed)</span>
@@ -1785,17 +1763,17 @@
           </div>
           <div id="aiDailyNewsBox"></div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="btn btn-sm btn-gold" onclick="readNextUnheardNewsBulletin()">🔊 അടുത്ത പുതിയ വാർത്ത വായിക്കുക</button>
-            <button class="btn btn-sm" onclick="quickCreateInCategory('News')">+ Post Local News</button>
+            <button type="button" class="btn btn-sm btn-gold" onclick="readNextUnheardNewsBulletin()">🔊 അടുത്ത പുതിയ വാർത്ത വായിക്കുക</button>
+            <button type="button" class="btn btn-sm" onclick="quickCreateInCategory('News')">+ Post Local News</button>
           </div>
         </div>
 
         <div class="scope-filter-bar">
-          <button class="scope-chip active-scope" onclick="filterNewsScope('ALL', this)">🌐 All News</button>
-          <button class="scope-chip" onclick="filterNewsScope('District', this)">📍 District</button>
-          <button class="scope-chip" onclick="filterNewsScope('State', this)">🗺️ State</button>
-          <button class="scope-chip" onclick="filterNewsScope('National', this)">🇮🇳 India</button>
-          <button class="scope-chip" onclick="filterNewsScope('World', this)">🌍 World</button>
+          <button type="button" class="scope-chip active-scope" onclick="filterNewsScope('ALL', this)">🌐 All News</button>
+          <button type="button" class="scope-chip" onclick="filterNewsScope('District', this)">📍 District</button>
+          <button type="button" class="scope-chip" onclick="filterNewsScope('State', this)">🗺️ State</button>
+          <button type="button" class="scope-chip" onclick="filterNewsScope('National', this)">🇮🇳 India</button>
+          <button type="button" class="scope-chip" onclick="filterNewsScope('World', this)">🌍 World</button>
         </div>
         <div id="worldNewsUserPosts"></div>
       </div>
@@ -1804,21 +1782,21 @@
       <div id="catGlobalServices" class="cat-panel hidden card">
         <div class="sec-head">
           <span>🏛️ Courts, All Laws & Global Safety Hub</span>
-          <button class="btn btn-sm" onclick="quickCreateInCategory('Services')">+ Add Service</button>
+          <button type="button" class="btn btn-sm" onclick="quickCreateInCategory('Services')">+ Add Service</button>
         </div>
 
         <div class="ai-studio-banner" style="border-color:var(--cyan);">
           <strong style="color:var(--gold);font-size:13px;display:block;margin-bottom:4px;">⚖️ Court Laws & Legal Advisor (എല്ലാ നിയമങ്ങളും അറിയാം)</strong>
           <div class="voice-chips" style="margin-bottom:8px;">
-            <button class="voice-chip" onclick="explainCourtLawAI('cyber')">🛡️ Cyber Crime Law (1930)</button>
-            <button class="voice-chip" onclick="explainCourtLawAI('consumer')">🛒 Consumer Rights Law</button>
-            <button class="voice-chip" onclick="explainCourtLawAI('police')">👮 Police & FIR Rights</button>
-            <button class="voice-chip" onclick="explainCourtLawAI('property')">🏠 Land & Family Law</button>
-            <button class="voice-chip" onclick="explainCourtLawAI('traffic')">🚗 Motor Vehicle & Traffic Law</button>
+            <button type="button" class="voice-chip" onclick="explainCourtLawAI('cyber')">🛡️ Cyber Crime Law (1930)</button>
+            <button type="button" class="voice-chip" onclick="explainCourtLawAI('consumer')">🛒 Consumer Rights Law</button>
+            <button type="button" class="voice-chip" onclick="explainCourtLawAI('police')">👮 Police & FIR Rights</button>
+            <button type="button" class="voice-chip" onclick="explainCourtLawAI('property')">🏠 Land & Family Law</button>
+            <button type="button" class="voice-chip" onclick="explainCourtLawAI('traffic')">🚗 Motor Vehicle & Traffic Law</button>
           </div>
           <div style="display:flex;gap:6px;">
             <input type="text" id="customLawQueryInput" placeholder="ഏത് നിയമത്തെക്കുറിച്ചാണ് അറിയേണ്ടത്? (ഉദാ: ചെക്ക് കേസ്, പാസ്പോർട്ട്...)" style="margin:0;" />
-            <button class="btn btn-sm btn-gold" onclick="askCustomCourtLaw()">Ask Law</button>
+            <button type="button" class="btn btn-sm btn-gold" onclick="askCustomCourtLaw()">Ask Law</button>
           </div>
           <div id="aiLawExplanationBox" class="row-card hidden" style="margin-top:8px;border-color:var(--gold);"></div>
         </div>
@@ -1852,7 +1830,7 @@
           <span>🛍️ Shopping & Products</span>
           <div style="display:flex;gap:6px;align-items:center;">
             <span style="font-size:11px;background:var(--gold);color:#000;padding:2px 8px;border-radius:99px;">🛒 Cart: <b id="cartCount">0</b></span>
-            <button class="btn btn-sm" onclick="quickCreateInCategory('Shopping')">+ Create Product</button>
+            <button type="button" class="btn btn-sm" onclick="quickCreateInCategory('Shopping')">+ Create Product</button>
           </div>
         </div>
         <div id="shoppingList"></div>
@@ -1862,7 +1840,7 @@
       <div id="catVehicles" class="cat-panel hidden card">
         <div class="sec-head">
           <span>🚛 Vehicles & Heavy Trucks</span>
-          <button class="btn btn-sm" onclick="quickCreateInCategory('Vehicles')">+ Create Vehicle Post</button>
+          <button type="button" class="btn btn-sm" onclick="quickCreateInCategory('Vehicles')">+ Create Vehicle Post</button>
         </div>
         <div id="vehiclesList"></div>
       </div>
@@ -1871,7 +1849,7 @@
       <div id="catFood" class="cat-panel hidden card">
         <div class="sec-head">
           <span>🍛 10 Special Food Recipes (തൊട്ടാൽ Full Recipe & Like/Share)</span>
-          <button class="btn btn-sm" onclick="quickCreateInCategory('Food')">+ Post Food</button>
+          <button type="button" class="btn btn-sm" onclick="quickCreateInCategory('Food')">+ Post Food</button>
         </div>
         <div id="foodRecipesBox"></div>
         <div id="foodUserPostsList" style="margin-top:10px;"></div>
@@ -1881,7 +1859,7 @@
       <div id="catReels" class="cat-panel hidden card">
         <div class="sec-head">
           <span>🎬 Public Reels & Videos (തൊട്ടാൽ Reel Player തുറക്കും)</span>
-          <button class="btn btn-sm" onclick="quickCreateInCategory('Reels')">+ Create Reel</button>
+          <button type="button" class="btn btn-sm" onclick="quickCreateInCategory('Reels')">+ Create Reel</button>
         </div>
         <div id="reelsList"></div>
       </div>
@@ -1908,7 +1886,7 @@
         <div class="row-card">
           <strong>AI Video, Music & Website Creation Course (31 Days)</strong>
           <p style="font-size:12px;color:var(--muted);margin:4px 0;">മലയാളത്തിൽ പഠിക്കാം • Daily Live & Notes • ₹1 മാത്രം</p>
-          <button class="btn btn-sm btn-gold" onclick="selectCategory('catPay', document.querySelectorAll('.cat-box')[14])">Subscribe ₹1</button>
+          <button type="button" class="btn btn-sm btn-gold" onclick="selectCategory('catPay', document.querySelectorAll('.cat-box')[14])">Subscribe ₹1</button>
         </div>
       </div>
 
@@ -1923,14 +1901,14 @@
           <option>BSNL Prepaid</option>
         </select>
         <input type="number" id="rechAmt" placeholder="തുക നൽകുക (ഉദാ: ₹299)" />
-        <button class="btn" style="width:100%;" onclick="alert('റീചാർജ് അപേക്ഷ സ്വീകരിച്ചു! Pay & QR വഴി പണമടയ്ക്കാം.')">Proceed to Recharge</button>
+        <button type="button" class="btn" style="width:100%;" onclick="alert('റീചാർജ് അപേക്ഷ സ്വീകരിച്ചു! Pay & QR വഴി പണമടയ്ക്കാം.')">Proceed to Recharge</button>
       </div>
 
       <!-- LOCAL & GLOBAL JOBS, PROJECTS & HEALTH TRACKER -->
       <div id="catJobs" class="cat-panel hidden card">
         <div class="sec-head">
           <span>💼 Create Project, Global Jobs & Health Tracker</span>
-          <button class="btn btn-sm" onclick="quickCreateInCategory('Jobs')">+ Create Project / Job</button>
+          <button type="button" class="btn btn-sm" onclick="quickCreateInCategory('Jobs')">+ Create Project / Job</button>
         </div>
         <div class="row-card">
           <strong>💧 Daily Health & Water Reminder</strong>
@@ -1969,7 +1947,7 @@
           <div style="font-size:13px;font-weight:800;color:#1e293b;margin:4px 0 10px;">UPI ID : 9778197726@naviaxis</div>
 
           <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-sm btn-gold" onclick="navigator.clipboard.writeText('9778197726@naviaxis');alert('UPI ID (9778197726@naviaxis) കോപ്പി ചെയ്തു!')">Copy UPI ID</button>
+            <button type="button" class="btn btn-sm btn-gold" onclick="navigator.clipboard.writeText('9778197726@naviaxis');alert('UPI ID (9778197726@naviaxis) കോപ്പി ചെയ്തു!')">Copy UPI ID</button>
             <a class="btn btn-sm" style="text-decoration:none;" href="upi://pay?pa=9778197726@naviaxis&pn=Mr%20Muhammed%20Adil%20C%20A&cu=INR">Pay Directly via UPI App</a>
           </div>
 
@@ -1985,16 +1963,16 @@
       <div class="card">
         <div class="sec-head">
           <span>🤖 BAZAARO & AETHER AI CREATIVE STUDIO Assistant</span>
-          <button class="btn btn-sm btn-outline" onclick="clearAiChat()">Clear</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="clearAiChat()">Clear</button>
         </div>
         <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">
-          നമ്മുടെ സ്വന്തം BAZAARO ആപ്പിനെക്കുറിച്ചോ, AETHER AI CREATIVE STUDIO സേവനങ്ങളെക്കുറിച്ചോ, BAZAARO NEWS 24x7 Live Video TV-യെക്കുറിച്ചോ എന്തും ചോദിക്കാം:
+          നമ്മുടെ സ്വന്തം BAZAARO ആപ്പിനെക്കുറിച്ചോ, AETHER AI CREATIVE STUDIO സേവനങ്ങളെക്കുറിച്ചോ, BAZAARO Living Photo TV-യെക്കുറിച്ചോ എന്തും ചോദിക്കാം:
         </p>
 
         <div class="voice-chips" style="margin-bottom:8px;">
-          <button class="voice-chip" onclick="askAiAssistant('ഇത് ആരുടേതാണ്?')">👑 ഇത് ആരുടേതാണ്?</button>
-          <button class="voice-chip" onclick="askAiAssistant('AETHER AI CREATIVE STUDIO എന്തൊക്കെ സേവനങ്ങളാണ് ചെയ്യുന്നത്?')">🎨 Aether AI Creative Studio?</button>
-          <button class="voice-chip" onclick="askAiAssistant('BAZAARO NEWS 24x7 Live Video TV ചാനലിൽ എന്തൊക്കെ പരിപാടികളാണ് ഉള്ളത്?')">📺 BAZAARO NEWS Live TV?</button>
+          <button type="button" class="voice-chip" onclick="askAiAssistant('ഇത് ആരുടേതാണ്?')">👑 ഇത് ആരുടേതാണ്?</button>
+          <button type="button" class="voice-chip" onclick="askAiAssistant('AETHER AI CREATIVE STUDIO എന്തൊക്കെ സേവനങ്ങളാണ് ചെയ്യുന്നത്?')">🎨 Aether AI Creative Studio?</button>
+          <button type="button" class="voice-chip" onclick="askAiAssistant('BAZAARO Living Photo TV ചാനലിൽ എന്തൊക്കെ പരിപാടികളാണ് ഉള്ളത്?')">📺 BAZAARO Living Photo TV?</button>
         </div>
 
         <div id="aiChatFeedBox" class="ai-chat-feed">
@@ -2005,7 +1983,7 @@
 
         <div style="display:flex;gap:6px;">
           <input type="text" id="aiUserQuestionInput" placeholder="നിങ്ങളുടെ സംശയം ഇവിടെ എഴുതുക..." style="margin:0;" />
-          <button class="btn" onclick="sendAiQuestion()">Ask</button>
+          <button type="button" class="btn" onclick="sendAiQuestion()">Ask</button>
         </div>
       </div>
     </div>
@@ -2033,7 +2011,7 @@
         <div id="msgHistoryBox" style="background:#040710;border:1px solid var(--border);border-radius:10px;padding:10px;height:210px;overflow-y:auto;margin-bottom:8px;"></div>
         <div style="display:flex;gap:6px;">
           <input type="text" id="msgTextInput" placeholder="മെസ്സേജ് എഴുതുക..." style="margin:0;" />
-          <button class="btn" onclick="sendMsg()">Send</button>
+          <button type="button" class="btn" onclick="sendMsg()">Send</button>
         </div>
       </div>
     </div>
@@ -2053,7 +2031,7 @@
               </label>
             </div>
           </div>
-          <button class="btn btn-sm btn-danger" onclick="doLogout()">Logout</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="doLogout()">Logout</button>
         </div>
 
         <div class="stats-row">
@@ -2073,42 +2051,96 @@
 
   <!-- BOTTOM NAVIGATION (5 TABS INCLUDING AI ASSISTANT) -->
   <div id="bottomBar" class="bottom-bar hidden">
-    <button class="tab-btn active" onclick="switchPage('Home', this)">🏠<span>Home</span></button>
-    <button class="tab-btn" onclick="switchPage('Assistant', this)">🤖<span>AI Assistant</span></button>
-    <button class="tab-btn" onclick="switchPage('Follow', this)">🌐<span>Users & Alerts</span></button>
-    <button class="tab-btn" onclick="switchPage('Messages', this)">💬<span>Messages</span></button>
-    <button class="tab-btn" onclick="switchPage('Profile', this)">👤<span>Profile</span></button>
+    <button type="button" class="tab-btn active" onclick="switchPage('Home', this)">🏠<span>Home</span></button>
+    <button type="button" class="tab-btn" onclick="switchPage('Assistant', this)">🤖<span>AI Assistant</span></button>
+    <button type="button" class="tab-btn" onclick="switchPage('Follow', this)">🌐<span>Users & Alerts</span></button>
+    <button type="button" class="tab-btn" onclick="switchPage('Messages', this)">💬<span>Messages</span></button>
+    <button type="button" class="tab-btn" onclick="switchPage('Profile', this)">👤<span>Profile</span></button>
   </div>
 
   <script>
     // ==========================================
-    // 1. INITIALIZE FIREBASE REALTIME DATABASE
+    // 0. CLOCK & MILESTONE (RUNS FIRST, NEVER BLOCKED)
     // ==========================================
-    const firebaseConfig = {
-      apiKey: "AIzaSyABhzXnQARS24gboWfm8S7QGVcg7_J3mJM",
-      authDomain: "bazaaro-c507b.firebaseapp.com",
-      databaseURL: "https://bazaaro-c507b-default-rtdb.firebaseio.com",
-      projectId: "bazaaro-c507b",
-      storageBucket: "bazaaro-c507b.firebasestorage.app",
-      messagingSenderId: "1092900412084",
-      appId: "1:1092900412084:web:094ea28d524aac5be5d5e1",
-      measurementId: "G-G60MHJ1DPY"
-    };
-    firebase.initializeApp(firebaseConfig);
-    const rtdb = firebase.database();
+    const BAZAARO_LAUNCH_DATE = new Date('2026-11-28T00:00:00');
 
-    rtdb.ref('.info/connected').on('value', (snap) => {
-      const dot = document.getElementById('cloudStatusDot');
-      if (dot) {
-        if (snap.val() === true) {
-          dot.innerText = '● LIVE';
-          dot.style.color = '#34d399';
-        } else {
-          dot.innerText = '● SYNC';
-          dot.style.color = '#fbbf24';
+    function updateClockAndMilestone() {
+      try {
+        const now = new Date();
+        const tEl = document.getElementById('uiTime');
+        const dEl = document.getElementById('uiDate');
+        if (tEl) tEl.innerText = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        if (dEl) dEl.innerText = now.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+
+        const diffMs = Math.max(0, now - BAZAARO_LAUNCH_DATE);
+        const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        const years = Math.floor(totalDays / 365);
+        const months = Math.floor(totalDays / 30);
+        const weeks = Math.floor(totalDays / 7);
+
+        let badgeText = "🎉 BAZAARO LAUNCH • INDIA & WORLD SUPER APP 🎉";
+        if (years >= 1) {
+          badgeText = `🏆 ${years} YEAR${years > 1 ? 'S' : ''} ANNIVERSARY CELEBRATION • BAZAARO 🏆`;
+        } else if (months >= 1) {
+          badgeText = `🎊 ${months} MONTH${months > 1 ? 'S' : ''} COMPLETE CELEBRATION • BAZAARO 🎊`;
+        } else if (weeks >= 1) {
+          badgeText = `✨ ${weeks} WEEK${weeks > 1 ? 'S' : ''} COMPLETE • BAZAARO MILESTONE ✨`;
+        } else if (totalDays >= 1) {
+          badgeText = `🚀 DAY ${totalDays} LIVE • INDIA & WORLD SUPER APP 🚀`;
         }
+        const mEl = document.getElementById('milestoneCelebrationText');
+        if (mEl) mEl.innerText = badgeText;
+      } catch (e) {}
+    }
+    updateClockAndMilestone();
+    setInterval(updateClockAndMilestone, 1000);
+
+    // ==========================================
+    // 1. SAFE FIREBASE REALTIME DATABASE INIT
+    // ==========================================
+    let rtdb = null;
+    try {
+      const firebaseConfig = {
+        apiKey: "AIzaSyABhzXnQARS24gboWfm8S7QGVcg7_J3mJM",
+        authDomain: "bazaaro-c507b.firebaseapp.com",
+        databaseURL: "https://bazaaro-c507b-default-rtdb.firebaseio.com",
+        projectId: "bazaaro-c507b",
+        storageBucket: "bazaaro-c507b.firebasestorage.app",
+        messagingSenderId: "1092900412084",
+        appId: "1:1092900412084:web:094ea28d524aac5be5d5e1",
+        measurementId: "G-G60MHJ1DPY"
+      };
+      if (window.firebase) {
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        rtdb = firebase.database();
+        rtdb.ref('.info/connected').on('value', (snap) => {
+          const dot = document.getElementById('cloudStatusDot');
+          if (!dot) return;
+          if (snap.val() === true) {
+            dot.innerText = '● LIVE';
+            dot.style.color = '#34d399';
+          } else {
+            dot.innerText = '● SYNC';
+            dot.style.color = '#fbbf24';
+          }
+        });
       }
-    });
+    } catch (e) {
+      rtdb = null;
+    }
+
+    function safeDbRef(path) {
+      if (rtdb) return rtdb.ref(path);
+      return {
+        on: () => {},
+        once: () => Promise.resolve({ val: () => null }),
+        set: () => Promise.resolve(),
+        update: () => Promise.resolve(),
+        remove: () => Promise.resolve(),
+        limitToLast: () => ({ on: () => {} }),
+        onDisconnect: () => ({ set: () => {} })
+      };
+    }
 
     // ==========================================
     // 2. SIDE DRAWER MENU (☰) & SAFE CATEGORY SWITCHING
@@ -2137,25 +2169,20 @@
     function selectCategory(panelId, el) {
       document.querySelectorAll('.cat-panel').forEach(p => p.classList.add('hidden'));
       const targetPanel = document.getElementById(panelId);
-      if (targetPanel) {
-        targetPanel.classList.remove('hidden');
-      }
+      if (targetPanel) targetPanel.classList.remove('hidden');
       document.querySelectorAll('.cat-box').forEach(b => b.classList.remove('active-cat'));
       if (el) el.classList.add('active-cat');
     }
 
     // ==========================================
-    // 3. 1-HOUR NEWS CYCLE ➔ SHOWS ➔ 30-SEC AD BREAK ➔ 1-HOUR NEWS
+    // 3. LIVING PHOTO ENGINE (SMOOTH CSS MOTION + 1-HR NEWS + 30-SEC AD)
     // ==========================================
     let isLiveTvAudioOn = false;
-    let isTvPresenterSpeaking = false;
     let currentTvSegIdx = 0;
     let tvProgramLoopTimer = null;
     let adBreakSecondsLeft = 0;
     let adBreakInterval = null;
-    let fxTick = 0;
     let customStudioPhotoDataUrl = null;
-    let customStudioMp4Url = null;
     let newsBulletinRotationIdx = 0;
     let newsHourStartTimestamp = Date.now();
 
@@ -2178,6 +2205,13 @@
         'مرحباً بكم في BAZAARO NEWS المباشر على مدار الساعة، معكم ميرة. آخر أخبار اليوم.'
       ]
     };
+
+    function setPhotoSpeakingVisual(speaking) {
+      const photoEl = document.getElementById('tvRealisticBgPhoto');
+      if (!photoEl) return;
+      if (speaking) photoEl.classList.add('photo-speaking-motion');
+      else photoEl.classList.remove('photo-speaking-motion');
+    }
 
     async function fetchFreeLiveRssNews(langCode) {
       const langSel = document.getElementById('liveTvLangSelect');
@@ -2210,37 +2244,18 @@
     fetchFreeLiveRssNews('ml-IN');
     setInterval(() => fetchFreeLiveRssNews(), 3600000);
 
-    function loadCustomStudioMedia(input) {
+    function loadCustomStudioPhoto(input) {
       const file = input.files && input.files[0];
       if (!file) return;
-      const imgEl = document.getElementById('tvRealisticBgPhoto');
-      const vidEl = document.getElementById('tvCustomMp4VideoEl');
-      const statusEl = document.getElementById('studioPhotoStatus');
-
-      if (file.type.startsWith('video/')) {
-        customStudioMp4Url = URL.createObjectURL(file);
-        customStudioPhotoDataUrl = null;
-        if (imgEl) imgEl.classList.add('hidden');
-        if (vidEl) {
-          vidEl.classList.remove('hidden');
-          vidEl.src = customStudioMp4Url;
-          vidEl.play().catch(() => {});
-        }
-        if (statusEl) statusEl.innerText = '✅ Original MP4 Video Playing Live!';
-      } else if (file.type.startsWith('image/')) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          customStudioPhotoDataUrl = e.target.result;
-          customStudioMp4Url = null;
-          if (vidEl) { vidEl.classList.add('hidden'); vidEl.pause(); }
-          if (imgEl) {
-            imgEl.classList.remove('hidden');
-            imgEl.src = customStudioPhotoDataUrl;
-          }
-          if (statusEl) statusEl.innerText = '✅ Studio Anchor Photo Loaded!';
-        };
-        reader.readAsDataURL(file);
-      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        customStudioPhotoDataUrl = e.target.result;
+        const imgEl = document.getElementById('tvRealisticBgPhoto');
+        if (imgEl) imgEl.src = customStudioPhotoDataUrl;
+        const statusEl = document.getElementById('studioPhotoStatus');
+        if (statusEl) statusEl.innerText = '✅ Photo Brought to Life!';
+      };
+      reader.readAsDataURL(file);
     }
 
     const TV_SEGMENTS = [
@@ -2250,7 +2265,7 @@
         bgPhoto: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=900&q=80',
         wallTitle: 'BAZAARO NEWS',
         wallTag: 'തത്സമയ വാർത്തകൾ',
-        wallSub: '1-Hour Fresh News • Live Broadcast',
+        wallSub: '1-Hour Fresh News • Living Photo',
         hostTitle: 'News Anchor: Meera (1-Hour News)',
         scripts: {}
       },
@@ -2264,8 +2279,8 @@
         hostTitle: 'Comedy Host: Raju Bhai (കോമഡി)',
         scripts: {
           'ml-IN': 'ഹലോ കൂട്ടുകാരേ, ഞാൻ നിങ്ങളുടെ സ്വന്തം രാജു ഭായ്! വാർത്തകൾ കേട്ട് ടെൻഷൻ അടിക്കേണ്ട, ഇനി അല്പം ചിരിക്കാം! പണ്ടൊരുത്തൻ ഫോണിൽ അലാറം വെച്ചിട്ട് അലാറം അടിക്കുന്നതിന് അഞ്ച് മിനിറ്റ് മുൻപ് എഴുന്നേറ്റ് അലാറം ഓഫ് ആക്കി വീണ്ടും കിടന്നുറങ്ങി! അതുപോലെ മടിയന്മാരാകാതെ നമ്മുടെ സ്വന്തം BAZAARO ആപ്പിലെ പുതിയ വിശേഷങ്ങൾ നോക്കൂ, ചിരിക്കൂ, സന്തോഷിക്കൂ!',
-          'en-US': 'Hey everyone, I am Raju Bhai! Time for a quick laugh on our own BAZAARO Comedy Club! Why did the phone go to school? Because it wanted to get smarter!',
-          'hi-IN': 'नमस्ते दोस्तों, मैं हूँ राजू भाई! खबरों के बाद अब हंसने की बारी है। मुस्कुराते रहिए और BAZAARO लाइव देखते रहिए!',
+          'en-US': 'Hey everyone, I am Raju Bhai! Time for a quick laugh on our own BAZAARO Comedy Club!',
+          'hi-IN': 'नमस्ते दोस्तों, मैं हूँ राजू भाई! खबरों के बाद अब हंसने की बारी है।',
           'ta-IN': 'வணக்கம் நண்பர்களே, நான் உங்கள் ராஜு பாய்! செய்திகளுக்குப் பிறகு இப்போது சிரிக்கும் நேரம்!',
           'ar-SA': 'أهلاً أصدقائي، معكم راجو بهاي! حان وقت الضحك والمرح على قناة BAZAARO!'
         }
@@ -2279,11 +2294,11 @@
         wallSub: 'സ്റ്റേജ് ഷോ & സംഗീതം',
         hostTitle: 'Stage Singer & Host: Arun (സ്റ്റേജ് ഷോ)',
         scripts: {
-          'ml-IN': 'നമസ്കാരം പ്രിയ പ്രേക്ഷകരേ, സ്റ്റേജിൽ ഇതാ സ്മോക്ക് ലൈറ്റുകളുടെയും സംഗീതത്തിന്റെയും വർണ്ണവിസ്മയവുമായി നമ്മുടെ സ്വന്തം BAZAARO മെഗാ സ്റ്റേജ് ഷോ ആരംഭിക്കുന്നു, ഞാൻ അരുൺ! നമ്മുടെ ബോസ് മുഹമ്മദ് ആദിൽ ഒരുക്കിയ ഈ വേദിയിൽ പാട്ടും കലാപരിപാടികളും ആസ്വദിക്കൂ!',
-          'en-US': 'Welcome to the BAZAARO Mega Stage Show with live smoke effects and concert lights, I am Arun! Enjoy music and performances led by our Boss Muhammed Adhil!',
-          'hi-IN': 'BAZAARO मेगा स्टेज शो में आपका स्वागत है, मैं हूँ अरुण! स्टेज लाइट्स और संगीत की इस शाम का आनंद लें।',
-          'ta-IN': 'BAZAARO மெகா ஸ்டேஜ் ஷோவிற்கு வரவேற்கிறோம், நான் அருண்! இசை மற்றும் கலை நிகழ்ச்சிகளைக் கண்டு மகிழுங்கள்.',
-          'ar-SA': 'مرحباً بكم في العرض المسرحي المباشر مع أضواء المسرح والدخان على BAZAARO!'
+          'ml-IN': 'നമസ്കാരം പ്രിയ പ്രേക്ഷകരേ, സ്റ്റേജിൽ ഇതാ സംഗീതത്തിന്റെയും ലൈറ്റുകളുടെയും വർണ്ണവിസ്മയവുമായി നമ്മുടെ സ്വന്തം BAZAARO മെഗാ സ്റ്റേജ് ഷോ ആരംഭിക്കുന്നു, ഞാൻ അരുൺ! നമ്മുടെ ബോസ് മുഹമ്മദ് ആദിൽ ഒരുക്കിയ ഈ വേദിയിൽ പാട്ടും കലാപരിപാടികളും ആസ്വദിക്കൂ!',
+          'en-US': 'Welcome to the BAZAARO Mega Stage Show with live concert lights, I am Arun!',
+          'hi-IN': 'BAZAARO मेगा स्टेज शो में आपका स्वागत है, मैं हूँ अरुण!',
+          'ta-IN': 'BAZAARO மெகா ஸ்டேஜ் ஷோவிற்கு வரவேற்கிறோம், நான் அருண்!',
+          'ar-SA': 'مرحباً بكم في العرض المسرحي المباشر على BAZAARO!'
         }
       },
       {
@@ -2296,70 +2311,13 @@
         hostTitle: 'Ad Presenter: Priya (30-Sec Commercial)',
         scripts: {
           'ml-IN': 'ഇപ്പോൾ 30 സെക്കൻഡ് പരസ്യ ഇടവേള, ഞാൻ പ്രിയ. മികച്ച വെബ്‌സൈറ്റുകൾ, ആപ്പുകൾ, പോസ്റ്ററുകൾ, വീഡിയോകൾ, ഗാനങ്ങൾ എന്നിവയ്ക്കായി നമ്മുടെ ബോസ് മുഹമ്മദ് ആദിൽ നേതൃത്വം നൽകുന്ന നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO-യുമായി ബന്ധപ്പെടുക: 9778197726, 7012253516.',
-          'en-US': '30-second commercial break, I am Priya. Build websites, mobile apps, posters, and videos with our own AETHER AI CREATIVE STUDIO, led by Boss Muhammed Adhil: +91 9778197726.',
-          'hi-IN': '30 सेकंड का विज्ञापन ब्रेक, मैं प्रिया हूँ। वेबसाइट, ऐप और वीडियो के लिए AETHER AI CREATIVE STUDIO से संपर्क करें: 9778197726।',
+          'en-US': '30-second commercial break, I am Priya. Contact AETHER AI CREATIVE STUDIO: +91 9778197726.',
+          'hi-IN': '30 सेकंड का विज्ञापन ब्रेक, मैं प्रिया हूँ। AETHER AI CREATIVE STUDIO: 9778197726।',
           'ta-IN': '30 வினாடி விளம்பர இடைவேளை, நான் பிரியா. AETHER AI CREATIVE STUDIO: 9778197726.',
           'ar-SA': 'فاصل إعلاني لمدة 30 ثانية مع بريا. AETHER AI CREATIVE STUDIO.'
         }
       }
     ];
-
-    const stageSmokeClouds = Array.from({ length: 26 }, (_, i) => ({
-      x: (i * 35) % 854,
-      y: 280 + (i % 5) * 35,
-      r: 36 + (i % 4) * 18,
-      vy: 0.5 + (i % 3) * 0.25,
-      vx: (i % 2 === 0 ? 1 : -1) * 0.4,
-      alpha: 0.18 + (i % 3) * 0.05
-    }));
-
-    function renderStageFxOverlay() {
-      const canvas = document.getElementById('tvStageFxCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const W = canvas.width;
-      const H = canvas.height;
-      fxTick++;
-      ctx.clearRect(0, 0, W, H);
-
-      const seg = TV_SEGMENTS[currentTvSegIdx];
-
-      if (isTvPresenterSpeaking) {
-        for (let b = 0; b < 14; b++) {
-          const bh = 6 + Math.abs(Math.sin(fxTick * 0.3 + b)) * 22;
-          ctx.fillStyle = b % 2 === 0 ? '#00f0ff' : '#fbbf24';
-          ctx.fillRect(18 + b * 7, H - 72 - bh, 4, bh);
-        }
-      }
-
-      if (seg && seg.type === 'STAGE') {
-        const colors = ['rgba(0, 240, 255, 0.26)', 'rgba(255, 0, 85, 0.26)', 'rgba(251, 191, 36, 0.26)'];
-        for (let s = 0; s < 3; s++) {
-          const bx = 160 + s * 260;
-          const sway = Math.sin(fxTick * 0.05 + s * 2) * 160;
-          ctx.fillStyle = colors[s];
-          ctx.beginPath();
-          ctx.moveTo(bx, 0);
-          ctx.lineTo(bx + sway - 105, H - 55);
-          ctx.lineTo(bx + sway + 105, H - 55);
-          ctx.closePath();
-          ctx.fill();
-        }
-        stageSmokeClouds.forEach(p => {
-          p.y -= p.vy;
-          p.x += p.vx;
-          if (p.y < 120) { p.y = 410; p.x = (p.x + 140) % W; }
-          const g = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, p.r);
-          g.addColorStop(0, `rgba(248, 250, 252, ${p.alpha})`);
-          g.addColorStop(1, 'rgba(248, 250, 252, 0)');
-          ctx.fillStyle = g;
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-        });
-      }
-
-      requestAnimationFrame(renderStageFxOverlay);
-    }
-    renderStageFxOverlay();
 
     function startAdBreakCountdown(seconds) {
       if (adBreakInterval) clearInterval(adBreakInterval);
@@ -2397,14 +2355,12 @@
       const langSel = document.getElementById('liveTvLangSelect');
       const lang = langSel ? langSel.value : 'ml-IN';
 
-      if (!customStudioMp4Url) {
-        const bgImgEl = document.getElementById('tvRealisticBgPhoto');
-        if (bgImgEl) {
-          if (seg.type === 'NEWS' && customStudioPhotoDataUrl) {
-            bgImgEl.src = customStudioPhotoDataUrl;
-          } else {
-            bgImgEl.src = seg.bgPhoto;
-          }
+      const bgImgEl = document.getElementById('tvRealisticBgPhoto');
+      if (bgImgEl) {
+        if (seg.type === 'NEWS' && customStudioPhotoDataUrl) {
+          bgImgEl.src = customStudioPhotoDataUrl;
+        } else {
+          bgImgEl.src = seg.bgPhoto;
         }
       }
 
@@ -2419,12 +2375,9 @@
       if (wSub) wSub.innerText = seg.wallSub;
       if (hTag) hTag.innerText = seg.hostTitle;
 
-      let scriptText = '';
-      if (seg.type === 'NEWS') {
-        scriptText = getFreshDailyNewsText(lang);
-      } else {
-        scriptText = seg.scripts[lang] || seg.scripts['ml-IN'];
-      }
+      let scriptText = (seg.type === 'NEWS')
+        ? getFreshDailyNewsText(lang)
+        : (seg.scripts[lang] || seg.scripts['ml-IN']);
 
       const mainBanner = document.getElementById('tvSpokenMainBanner');
       const yellowTicker = document.getElementById('tvBottomYellowTicker');
@@ -2442,17 +2395,19 @@
       if (tvProgramLoopTimer) clearTimeout(tvProgramLoopTimer);
 
       if (isLiveTvAudioOn && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(scriptText);
-        utter.lang = lang;
-        utter.rate = 0.92;
-        utter.pitch = (seg.type === 'NEWS' || seg.type === 'AD_BREAK') ? 1.15 : 0.95;
-        utter.onstart = () => { isTvPresenterSpeaking = true; };
-        utter.onend = () => {
-          isTvPresenterSpeaking = false;
-          advanceTvCycleAutomatically(seg.type);
-        };
-        window.speechSynthesis.speak(utter);
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(scriptText);
+          utter.lang = lang;
+          utter.rate = 0.92;
+          utter.pitch = (seg.type === 'NEWS' || seg.type === 'AD_BREAK') ? 1.15 : 0.95;
+          utter.onstart = () => { setPhotoSpeakingVisual(true); };
+          utter.onend = () => {
+            setPhotoSpeakingVisual(false);
+            advanceTvCycleAutomatically(seg.type);
+          };
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
       } else if (seg.type !== 'AD_BREAK') {
         tvProgramLoopTimer = setTimeout(() => {
           advanceTvCycleAutomatically(seg.type);
@@ -2463,13 +2418,8 @@
     function advanceTvCycleAutomatically(currentType) {
       const elapsedMs = Date.now() - newsHourStartTimestamp;
       const ONE_HOUR_MS = 3600000;
-
       if (currentType === 'NEWS') {
-        if (elapsedMs < ONE_HOUR_MS) {
-          switchTvProgramSegment(0);
-        } else {
-          switchTvProgramSegment(1);
-        }
+        switchTvProgramSegment(elapsedMs < ONE_HOUR_MS ? 0 : 1);
       } else if (currentType === 'COMEDY') {
         switchTvProgramSegment(2);
       } else if (currentType === 'STAGE') {
@@ -2491,8 +2441,10 @@
     function toggle24x7LiveTv() {
       if (isLiveTvAudioOn) {
         isLiveTvAudioOn = false;
-        isTvPresenterSpeaking = false;
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        setPhotoSpeakingVisual(false);
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
         const btn = document.getElementById('tvPlayStopBtn');
         if (btn) {
           btn.innerText = '🔊 Listen Live Audio';
@@ -2504,107 +2456,8 @@
       }
     }
 
-    // Live TV Like & Audience Chat
-    rtdb.ref('bazaaro/liveTv/likes').on('value', (snap) => {
-      const val = snap.val() || {};
-      const cntEl = document.getElementById('tvLikeCount');
-      if (cntEl) cntEl.innerText = Object.keys(val).length;
-    });
-
-    function likeLiveTvChannel() {
-      if (!me) return;
-      rtdb.ref(`bazaaro/liveTv/likes/${me.phone}`).set(true);
-      pushLiveNotification(`${me.name} BAZAARO NEWS 24x7 Live TV ലൈക്ക് ചെയ്തു ❤️`);
-    }
-
-    rtdb.ref('bazaaro/liveTv/chat').limitToLast(20).on('value', (snap) => {
-      const data = snap.val() || {};
-      const list = Object.values(data).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-      const box = document.getElementById('tvAudienceChatBox');
-      if (!box) return;
-      box.innerHTML = list.length === 0
-        ? `<div style="font-size:11px;color:var(--muted);">പ്രേക്ഷകരുടെ മെസ്സേജുകൾ ഇവിടെ തത്സമയം കാണാം...</div>`
-        : list.map(m => `
-          <div style="font-size:11.5px;margin-bottom:5px;background:${m.isHost ? '#162647' : '#090f1f'};padding:5px 8px;border-radius:7px;border-left:2px solid ${m.isHost ? 'var(--gold)' : 'var(--cyan)'};">
-            <b style="color:${m.isHost ? 'var(--gold)' : 'var(--cyan)'};">${m.sender}:</b> ${m.text}
-          </div>
-        `).join('');
-      box.scrollTop = box.scrollHeight;
-    });
-
-    function showIncomingPhoneOnTv(senderName, msgText) {
-      const phoneCard = document.getElementById('tvIncomingPhoneCard');
-      const bgImg = document.getElementById('tvRealisticBgPhoto');
-      const sEl = document.getElementById('tvPhoneScreenSender');
-      const tEl = document.getElementById('tvPhoneScreenText');
-      if (sEl) sEl.innerText = senderName;
-      if (tEl) tEl.innerText = msgText;
-      if (phoneCard) phoneCard.classList.remove('hidden');
-      if (bgImg) bgImg.classList.add('zoom-phone-check');
-      setTimeout(() => {
-        if (phoneCard) phoneCard.classList.add('hidden');
-        if (bgImg) bgImg.classList.remove('zoom-phone-check');
-      }, 5500);
-    }
-
-    function sendLiveTvAudienceMessage() {
-      const inp = document.getElementById('tvAudienceMsgInput');
-      if (!inp) return;
-      const txt = inp.value.trim();
-      if (!txt || !me) return;
-      inp.value = '';
-      const ts = Date.now();
-      rtdb.ref(`bazaaro/liveTv/chat/${ts}`).set({
-        ts,
-        sender: me.name,
-        text: txt,
-        isHost: false
-      });
-
-      showIncomingPhoneOnTv(me.name, txt);
-
-      const low = txt.toLowerCase();
-      let hostReply = `നന്ദി ${me.name}! ഇത് നമ്മുടെ സ്വന്തം BAZAARO സൂപ്പർ ആപ്പും AETHER AI CREATIVE STUDIO സംവിധാനവുമാണ്. ഞങ്ങളുടെ ബോസ് MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) ആണ്.`;
-      let autoAction = null;
-
-      if (low.includes('aether') || low.includes('studio') || low.includes('സ്റ്റുഡിയോ') || low.includes('website') || low.includes('poster') || low.includes('video')) {
-        hostReply = `${me.name}, നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO വഴി വെബ്‌സൈറ്റ് നിർമ്മാണം, ആപ്പ് നിർമ്മാണം, പോസ്റ്റർ ഡിസൈൻ, വീഡിയോ, ഗാനങ്ങൾ, സ്ക്രിപ്റ്റ് എന്നിവ ചെയ്തു നൽകുന്നു. ബന്ധപ്പെടുക: +91 9778197726, +91 7012253516.`;
-      } else if (low.includes('ആര്') || low.includes('സ്വന്തം') || low.includes('owner') || low.includes('boss')) {
-        hostReply = `ഇത് നമ്മുടെ സ്വന്തം BAZAARO & AETHER AI CREATIVE STUDIO സംവിധാനമാണ്! ഞങ്ങളുടെ ബോസ് MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) ആണ്.`;
-      } else if (low.includes('comedy') || low.includes('കോമഡി')) {
-        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ ഇതാ കോമഡി ക്ലബ്ബ് സ്റ്റേജിലേക്ക് രാജു ഭായിയെ മാറ്റുന്നു!`;
-        autoAction = () => switchTvProgramSegment(1);
-      } else if (low.includes('news') || low.includes('വാർത്ത')) {
-        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ മീര അവതരിപ്പിക്കുന്ന BAZAARO NEWS സ്റ്റുഡിയോയിലേക്ക് മാറ്റുന്നു!`;
-        autoAction = () => { newsHourStartTimestamp = Date.now(); switchTvProgramSegment(0); };
-      } else if (low.includes('stage') || low.includes('സ്റ്റേജ്') || low.includes('song') || low.includes('പാട്ട്')) {
-        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ സ്മോക്ക് ലൈറ്റുകളോടെ അരുൺ അവതരിപ്പിക്കുന്ന കൺസേർട്ട് സ്റ്റേജിലേക്ക് മാറ്റുന്നു!`;
-        autoAction = () => switchTvProgramSegment(2);
-      } else if (low.includes('ad') || low.includes('പരസ്യം')) {
-        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ പ്രിയ അവതരിപ്പിക്കുന്ന 30 സെക്കൻഡ് പരസ്യ സ്റ്റുഡിയോയിലേക്ക് മാറ്റുന്നു!`;
-        autoAction = () => switchTvProgramSegment(3);
-      }
-
-      setTimeout(() => {
-        const rTs = Date.now();
-        rtdb.ref(`bazaaro/liveTv/chat/${rTs}`).set({
-          ts: rTs,
-          sender: '📺 BAZAARO NEWS Host',
-          text: hostReply,
-          isHost: true
-        });
-        const mainBanner = document.getElementById('tvSpokenMainBanner');
-        const yellowTicker = document.getElementById('tvBottomYellowTicker');
-        if (mainBanner) mainBanner.innerText = hostReply;
-        if (yellowTicker) yellowTicker.innerText = `🔴 LIVE REPLY : ${hostReply}`;
-        isTvPresenterSpeaking = true;
-        speakHelpVoice(hostReply, 'ml-IN');
-        if (autoAction) autoAction();
-      }, 650);
-    }
-
     // ==========================================
-    // 4. INDIA-ONLY (+91) PROMO CALLER & WHATSAPP LINK SENDER (ZERO PRICE MENTION)
+    // 4. INDIA-ONLY (+91) PROMO CALLER & WHATSAPP LINK SENDER
     // ==========================================
     function startIndiaPromoCallVoice() {
       const nameEl = document.getElementById('promoCalleeName');
@@ -2620,7 +2473,7 @@
 
       if (phoneRaw.length === 10) {
         const ts = Date.now();
-        rtdb.ref(`bazaaro/promoCalls/${ts}`).set({
+        safeDbRef(`bazaaro/promoCalls/${ts}`).set({
           ts,
           name: callee,
           phone: '+91 ' + phoneRaw,
@@ -2647,7 +2500,7 @@
       if (!feedback) return alert('വിളിച്ച ആൾ പറഞ്ഞ കാര്യം എഴുതുക.');
 
       const ts = Date.now();
-      rtdb.ref(`bazaaro/promoCalls/${ts}`).set({
+      safeDbRef(`bazaaro/promoCalls/${ts}`).set({
         ts,
         name: callee,
         phone: phoneRaw ? '+91 ' + phoneRaw : 'India (+91)',
@@ -2663,30 +2516,12 @@
           if (asked) waNum = asked.replace(/\D/g, '').slice(-10);
         }
         if (waNum && waNum.length === 10) {
-          const inviteMsg = `നമസ്കാരം ${callee}! 🌟\nനമ്മുടെ സ്വന്തം ബോസ് *MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)* നേതൃത്വം നൽകുന്ന *BAZAARO Super App*-ലേക്ക് സ്വാഗതം!\n\n✅ 24x7 BAZAARO NEWS Live Video TV (വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ)\n✅ Video Call വഴി ഭാഷാ പഠനം\n✅ ലോക-ജില്ലാ വാർത്തകൾ & കോടതി നിയമങ്ങൾ\n✅ ഷോപ്പിംഗ്, റീൽസ്, ജോലികൾ & നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO സേവനങ്ങൾ\n\nഇപ്പോൾ തന്നെ തുറന്നു നോക്കൂ 👉 https://bazaaro1.vercel.app\nബന്ധപ്പെടാൻ: +91 9778197726, +91 7012253516`;
+          const inviteMsg = `നമസ്കാരം ${callee}! 🌟\nനമ്മുടെ സ്വന്തം ബോസ് *MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)* നേതൃത്വം നൽകുന്ന *BAZAARO Super App*-ലേക്ക് സ്വാഗതം!\n\n✅ 24x7 BAZAARO Living Photo TV (വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ)\n✅ Video Call വഴി ഭാഷാ പഠനം\n✅ ലോക-ജില്ലാ വാർത്തകൾ & കോടതി നിയമങ്ങൾ\n✅ ഷോപ്പിംഗ്, റീൽസ്, ജോലികൾ & നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO സേവനങ്ങൾ\n\nഇപ്പോൾ തന്നെ തുറന്നു നോക്കൂ 👉 https://bazaaro1.vercel.app\nബന്ധപ്പെടാൻ: +91 9778197726, +91 7012253516`;
           window.open(`https://wa.me/91${waNum}?text=${encodeURIComponent(inviteMsg)}`, '_blank');
         }
       }
       if (fbEl) fbEl.value = '';
     }
-
-    rtdb.ref('bazaaro/promoCalls').limitToLast(25).on('value', (snap) => {
-      const data = snap.val() || {};
-      const list = Object.values(data).sort((a, b) => (b.ts || 0) - (a.ts || 0));
-      const box = document.getElementById('indiaPromoCallLogsBox');
-      if (!box) return;
-      box.innerHTML = list.length === 0
-        ? `<p style="font-size:11.5px;color:var(--muted);">ഇതുവരെ വിളിച്ചവരുടെ വിവരങ്ങൾ ഇവിടെ രേഖപ്പെടുത്തപ്പെടും.</p>`
-        : list.map(c => `
-          <div class="row-card" style="padding:8px 10px;">
-            <div style="display:flex;justify-content:space-between;font-size:12px;">
-              <strong style="color:var(--cyan);">${c.name} (${c.phone})</strong>
-              <span style="color:var(--muted);font-size:10px;">${c.time || ''}</span>
-            </div>
-            <div style="font-size:11.5px;color:#fde68a;margin-top:3px;">💬 പറഞ്ഞത്: ${c.feedback}</div>
-          </div>
-        `).join('');
-    });
 
     // ==========================================
     // 5. RENDER LIVE INTERNET NEWS LIST & NON-REPEATING VOICE READER
@@ -2752,7 +2587,7 @@
       box.innerHTML = `
         <strong style="color:var(--gold);font-size:13px;">${law.title}</strong>
         <p style="font-size:12px;color:#e2e8f0;margin:5px 0;line-height:1.55;">${law.body}</p>
-        <button class="btn btn-sm btn-outline" onclick="speakHelpVoice('${law.title}. ${law.body}', 'ml-IN')">🔊 നിയമം വായിച്ചു കേൾക്കുക</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="speakHelpVoice('${law.title}. ${law.body}', 'ml-IN')">🔊 നിയമം വായിച്ചു കേൾക്കുക</button>
       `;
       speakHelpVoice(`${law.title}. ${law.body}`, 'ml-IN');
     }
@@ -2768,13 +2603,13 @@
       box.innerHTML = `
         <strong style="color:var(--cyan);font-size:13px;">⚖️ Legal Guidance: ${q}</strong>
         <p style="font-size:12px;color:#e2e8f0;margin:5px 0;line-height:1.55;">${ans}</p>
-        <button class="btn btn-sm btn-outline" onclick="speakHelpVoice('${ans}', 'ml-IN')">🔊 വായിച്ചു കേൾക്കുക</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="speakHelpVoice('${ans}', 'ml-IN')">🔊 വായിച്ചു കേൾക്കുക</button>
       `;
       speakHelpVoice(ans, 'ml-IN');
     }
 
     // ==========================================
-    // 7. REAL WORKING LANGUAGE TUTOR (VIDEO CALL + VOICE CALL + CHAT + ANDROID MIC FALLBACK)
+    // 7. REAL WORKING LANGUAGE TUTOR
     // ==========================================
     let localCameraStream = null;
     let callTimerInterval = null;
@@ -2792,19 +2627,21 @@
       const avatar = document.getElementById('aiTutorAvatarCircle');
       const status = document.getElementById('aiTutorLipStatus');
       if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = langCode || 'en-US';
-        utter.rate = 0.9;
-        utter.onstart = () => {
-          if (avatar) avatar.classList.add('ai-speaking-pulse');
-          if (status) status.innerText = '🗣️ Teacher Speaking...';
-        };
-        utter.onend = () => {
-          if (avatar) avatar.classList.remove('ai-speaking-pulse');
-          if (status) status.innerText = '👂 Listening to you...';
-        };
-        window.speechSynthesis.speak(utter);
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = langCode || 'en-US';
+          utter.rate = 0.9;
+          utter.onstart = () => {
+            if (avatar) avatar.classList.add('ai-speaking-pulse');
+            if (status) status.innerText = '🗣️ Teacher Speaking...';
+          };
+          utter.onend = () => {
+            if (avatar) avatar.classList.remove('ai-speaking-pulse');
+            if (status) status.innerText = '👂 Listening to you...';
+          };
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
       }
     }
 
@@ -2882,7 +2719,9 @@
       if (speechRecInstance) {
         try { speechRecInstance.abort(); } catch (e) {}
       }
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
       const stage = document.getElementById('aiCallStageBox');
       if (stage) stage.classList.add('hidden');
       if (!silent && activeCallMode) {
@@ -2897,7 +2736,9 @@
       const transcriptBox = document.getElementById('liveSpeechTranscript');
       const btn = document.getElementById('micListenBtn');
 
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
 
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       let micStream = null;
@@ -2938,11 +2779,7 @@
           speechRecInstance.onerror = (ev) => {
             if (micStream) micStream.getTracks().forEach(t => t.stop());
             if (btn) btn.innerText = '🎙️ Speak Now (സംസാരിക്കുക)';
-            if (ev.error === 'not-allowed') {
-              if (transcriptBox) transcriptBox.innerText = '⚠️ മൈക്ക് പെർമിഷൻ ബ്ലോക്ക് ആണ്. Chrome/App Settings-ൽ Mic Allow ചെയ്യുക.';
-            } else {
-              startWebViewVoiceFallback(langCode, transcriptBox);
-            }
+            startWebViewVoiceFallback(langCode, transcriptBox);
           };
 
           speechRecInstance.onend = () => {
@@ -2979,9 +2816,9 @@
       };
       const suggested = samplePhrases[langCode] || samplePhrases['en-US'];
       transcriptBox.innerHTML = `
-        🎙️ <b>Android App Mic Mode:</b> ഈ ആപ്പ് ബ്രൗസറിൽ വോയിസ് ടെക്സ്റ്റ് ആകുന്നില്ലെങ്കിൽ താഴെ കാണുന്ന വാക്യം ഉറക്കെ വായിച്ച് <b>"Send Spoken Practice"</b> തൊടുക:<br/>
+        🎙️ <b>Voice Practice Mode:</b> താഴെ കാണുന്ന വാക്യം പറഞ്ഞ് <b>"Send Spoken Practice"</b> തൊടുക:<br/>
         <span style="color:var(--gold);font-weight:800;">"${suggested}"</span><br/>
-        <button class="btn btn-sm btn-success" style="margin-top:5px;" onclick="processTutorLanguageInput('${suggested}', true)">✅ Send Spoken Practice</button>
+        <button type="button" class="btn btn-sm btn-success" style="margin-top:5px;" onclick="processTutorLanguageInput('${suggested}', true)">✅ Send Spoken Practice</button>
       `;
     }
 
@@ -3036,19 +2873,15 @@
       }
 
       appendTutorBubble('bot', `🎓 <b>${aiSpoken}</b><br/><span style="font-size:11px;color:#fde68a;">${malayalamTip}</span>`);
-      if (speakReply) {
-        speakAsAiTutor(aiSpoken, langCode);
-      }
+      if (speakReply) speakAsAiTutor(aiSpoken, langCode);
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && activeCallMode) {
-        endAiTutorCall(true);
-      }
+      if (document.hidden && activeCallMode) endAiTutorCall(true);
     });
 
     // ==========================================
-    // 8. SMART UTILITY TOOLS (DOCUMENT LOCKER, BILLS, EXPENSE SPLIT)
+    // 8. SMART UTILITY TOOLS
     // ==========================================
     function saveSmartDocument() {
       if (!me) return;
@@ -3056,7 +2889,7 @@
       const expiry = document.getElementById('docExpiryInput').value;
       if (!name || !expiry) return alert('രേഖയുടെ പേരും കാലാവധി തീയതിയും നൽകുക.');
       const id = Date.now();
-      rtdb.ref(`bazaaro/userTools/${me.phone}/docs/${id}`).set({ id, name, expiry });
+      safeDbRef(`bazaaro/userTools/${me.phone}/docs/${id}`).set({ id, name, expiry });
       document.getElementById('docNameInput').value = '';
       document.getElementById('docExpiryInput').value = '';
     }
@@ -3067,14 +2900,14 @@
       const amt = document.getElementById('billAmtInput').value.trim();
       if (!title || !amt) return alert('ബില്ലിന്റെ പേരും തുകയും നൽകുക.');
       const id = Date.now();
-      rtdb.ref(`bazaaro/userTools/${me.phone}/bills/${id}`).set({ id, title, amt, paid: false });
+      safeDbRef(`bazaaro/userTools/${me.phone}/bills/${id}`).set({ id, title, amt, paid: false });
       document.getElementById('billTitleInput').value = '';
       document.getElementById('billAmtInput').value = '';
     }
 
     function toggleBillPaid(id, current) {
       if (!me) return;
-      rtdb.ref(`bazaaro/userTools/${me.phone}/bills/${id}`).update({ paid: !current });
+      safeDbRef(`bazaaro/userTools/${me.phone}/bills/${id}`).update({ paid: !current });
     }
 
     function calculateExpenseSplit() {
@@ -3087,7 +2920,7 @@
 
     function bindUserSmartTools() {
       if (!me) return;
-      rtdb.ref(`bazaaro/userTools/${me.phone}`).on('value', (snap) => {
+      safeDbRef(`bazaaro/userTools/${me.phone}`).on('value', (snap) => {
         const data = snap.val() || {};
         const docs = data.docs ? Object.values(data.docs) : [];
         const bills = data.bills ? Object.values(data.bills) : [];
@@ -3097,7 +2930,7 @@
           docsListEl.innerHTML = docs.map(d => `
             <div style="display:flex;justify-content:space-between;align-items:center;background:#040812;padding:6px 8px;border-radius:7px;margin-bottom:4px;font-size:11.5px;">
               <span>📄 <b>${d.name}</b> • Expiry: <span style="color:var(--gold);">${d.expiry}</span></span>
-              <button class="btn btn-sm btn-danger" onclick="rtdb.ref('bazaaro/userTools/${me.phone}/docs/${d.id}').remove()">✕</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="safeDbRef('bazaaro/userTools/${me.phone}/docs/${d.id}').remove()">✕</button>
             </div>
           `).join('');
         }
@@ -3108,8 +2941,8 @@
             <div style="display:flex;justify-content:space-between;align-items:center;background:#040812;padding:6px 8px;border-radius:7px;margin-bottom:4px;font-size:11.5px;">
               <span style="${b.paid ? 'text-decoration:line-through;opacity:0.6;' : ''}">⚡ <b>${b.title}</b> — ₹${b.amt}</span>
               <div style="display:flex;gap:4px;">
-                <button class="btn btn-sm ${b.paid ? 'btn-outline' : 'btn-success'}" onclick="toggleBillPaid(${b.id}, ${b.paid})">${b.paid ? 'Paid ✓' : 'Mark Paid'}</button>
-                <button class="btn btn-sm btn-danger" onclick="rtdb.ref('bazaaro/userTools/${me.phone}/bills/${b.id}').remove()">✕</button>
+                <button type="button" class="btn btn-sm ${b.paid ? 'btn-outline' : 'btn-success'}" onclick="toggleBillPaid(${b.id}, ${b.paid})">${b.paid ? 'Paid ✓' : 'Mark Paid'}</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="safeDbRef('bazaaro/userTools/${me.phone}/bills/${b.id}').remove()">✕</button>
               </div>
             </div>
           `).join('');
@@ -3118,64 +2951,8 @@
     }
 
     // ==========================================
-    // 9. LIVE CLOCK & AUTO MILESTONE CELEBRATION
+    // 10. BOSS EYE CUSTOMIZER
     // ==========================================
-    const BAZAARO_LAUNCH_DATE = new Date('2026-11-28T00:00:00');
-
-    function updateClockAndMilestone() {
-      const now = new Date();
-      const tEl = document.getElementById('uiTime');
-      const dEl = document.getElementById('uiDate');
-      if (tEl) tEl.innerText = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      if (dEl) dEl.innerText = now.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
-
-      const diffMs = Math.max(0, now - BAZAARO_LAUNCH_DATE);
-      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      const years = Math.floor(totalDays / 365);
-      const months = Math.floor(totalDays / 30);
-      const weeks = Math.floor(totalDays / 7);
-
-      let badgeText = "🎉 BAZAARO LAUNCH • INDIA & WORLD SUPER APP 🎉";
-      if (years >= 1) {
-        badgeText = `🏆 ${years} YEAR${years > 1 ? 'S' : ''} ANNIVERSARY CELEBRATION • BAZAARO 🏆`;
-      } else if (months >= 1) {
-        badgeText = `🎊 ${months} MONTH${months > 1 ? 'S' : ''} COMPLETE CELEBRATION • BAZAARO 🎊`;
-      } else if (weeks >= 1) {
-        badgeText = `✨ ${weeks} WEEK${weeks > 1 ? 'S' : ''} COMPLETE • BAZAARO MILESTONE ✨`;
-      } else if (totalDays >= 1) {
-        badgeText = `🚀 DAY ${totalDays} LIVE • INDIA & WORLD SUPER APP 🚀`;
-      }
-      const mEl = document.getElementById('milestoneCelebrationText');
-      if (mEl) mEl.innerText = badgeText;
-    }
-    setInterval(updateClockAndMilestone, 1000);
-    updateClockAndMilestone();
-
-    // ==========================================
-    // 10. BOSS EYE CUSTOMIZER (REAL-TIME CLOUD SYNC)
-    // ==========================================
-    rtdb.ref('bazaaro/eyeConfig').on('value', (snap) => {
-      const cfg = snap.val();
-      if (cfg) {
-        document.documentElement.style.setProperty('--eye-outer', cfg.outer || '#ff0818');
-        document.documentElement.style.setProperty('--eye-sclera', cfg.sclera || '#ffffff');
-        document.documentElement.style.setProperty('--eye-pupil', cfg.pupil || '#050505');
-        document.documentElement.style.setProperty('--eye-anim', cfg.anim || 'exactVideoEyeSequence 7.2s ease-in-out infinite');
-        const pOut = document.getElementById('pickOuter');
-        const pScl = document.getElementById('pickSclera');
-        const pPup = document.getElementById('pickPupil');
-        const eTxt = document.getElementById('eyeTextInput');
-        const svgL = document.getElementById('eyeSvgTextL');
-        const svgR = document.getElementById('eyeSvgTextR');
-        if (pOut) pOut.value = cfg.outer || '#ff0818';
-        if (pScl) pScl.value = cfg.sclera || '#ffffff';
-        if (pPup) pPup.value = cfg.pupil || '#050505';
-        if (eTxt) eTxt.value = cfg.label || '';
-        if (svgL) svgL.textContent = cfg.label || '';
-        if (svgR) svgR.textContent = cfg.label || '';
-      }
-    });
-
     function applyEyeCustom() {
       const outer = document.getElementById('pickOuter').value;
       const sclera = document.getElementById('pickSclera').value;
@@ -3183,7 +2960,13 @@
       const label = document.getElementById('eyeTextInput').value.trim().toUpperCase();
       const anim = getComputedStyle(document.documentElement).getPropertyValue('--eye-anim') || 'exactVideoEyeSequence 7.2s ease-in-out infinite';
 
-      rtdb.ref('bazaaro/eyeConfig').set({ outer, sclera, pupil, label, anim });
+      document.documentElement.style.setProperty('--eye-outer', outer);
+      document.documentElement.style.setProperty('--eye-sclera', sclera);
+      document.documentElement.style.setProperty('--eye-pupil', pupil);
+      document.getElementById('eyeSvgTextL').textContent = label;
+      document.getElementById('eyeSvgTextR').textContent = label;
+
+      safeDbRef('bazaaro/eyeConfig').set({ outer, sclera, pupil, label, anim });
     }
 
     function setKombanMotion(mode) {
@@ -3194,7 +2977,11 @@
     }
 
     function resetEyeDefaults() {
-      rtdb.ref('bazaaro/eyeConfig').set({
+      document.documentElement.style.setProperty('--eye-outer', '#ff0818');
+      document.documentElement.style.setProperty('--eye-sclera', '#ffffff');
+      document.documentElement.style.setProperty('--eye-pupil', '#050505');
+      document.documentElement.style.setProperty('--eye-anim', 'exactVideoEyeSequence 7.2s ease-in-out infinite');
+      safeDbRef('bazaaro/eyeConfig').set({
         outer: '#ff0818',
         sclera: '#ffffff',
         pupil: '#050505',
@@ -3204,20 +2991,27 @@
     }
 
     // ==========================================
-    // 11. BAZAARO & AETHER AI CREATIVE STUDIO ASSISTANT ("നമ്മുടെ സ്വന്തം" ONLY)
+    // 11. BAZAARO & AETHER AI CREATIVE STUDIO ASSISTANT
     // ==========================================
     function speakHelpVoice(text, langCode) {
       if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = langCode || 'ml-IN';
-        utter.rate = 0.92;
-        window.speechSynthesis.speak(utter);
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = langCode || 'ml-IN';
+          utter.rate = 0.92;
+          utter.onstart = () => setPhotoSpeakingVisual(true);
+          utter.onend = () => setPhotoSpeakingVisual(false);
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
       }
     }
 
     function stopHelpVoice() {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      setPhotoSpeakingVisual(false);
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
     }
 
     function askAiAssistant(presetText) {
@@ -3241,7 +3035,7 @@
       if (low.includes('aether') || low.includes('studio') || low.includes('സ്റ്റുഡിയോ') || low.includes('website') || low.includes('poster')) {
         reply = 'നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO വഴി ബിസിനസ്സ് വെബ്‌സൈറ്റുകൾ, മൊബൈൽ ആപ്പുകൾ, പോസ്റ്ററുകൾ, YouTube തംബ്നെയിലുകൾ, വീഡിയോകൾ, മലയാളം ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവ നിർമ്മിച്ചു നൽകുന്നു. ബന്ധപ്പെടുക: +91 9778197726, +91 7012253516.';
       } else if (low.includes('tv') || low.includes('ടിവി') || low.includes('live') || low.includes('കോമഡി')) {
-        reply = 'നമ്മുടെ സ്വന്തം BAZAARO NEWS 24x7 Live Video TV ചാനലിൽ 1 മണിക്കൂർ പുതിയ വാർത്തകൾ (Meera), കോമഡി ഷോ (Raju Bhai), സ്മോക്ക് ലൈറ്റുകളോടെ സ്റ്റേജ് ഷോ (Arun), 30 സെക്കൻഡ് പരസ്യ ഇടവേള (Priya) എന്നിവ 16:9 സ്ക്രീനിൽ 24 മണിക്കൂറും കാണാനും ലൈക്ക്/ചാറ്റ് ചെയ്യാനും സാധിക്കും!';
+        reply = 'നമ്മുടെ സ്വന്തം BAZAARO Living Photo TV ചാനലിൽ നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന ഫോട്ടോയെ പറയുന്ന വാക്കുകൾക്കനുസരിച്ച് ചലിപ്പിച്ച് വാർത്തകൾ, കോമഡി ഷോ, സ്റ്റേജ് ഷോ, 30 സെക്കൻഡ് പരസ്യ ഇടവേള എന്നിവ സംപ്രേഷണം ചെയ്യുന്നു!';
       }
 
       if (feed) {
@@ -3336,7 +3130,7 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, 140, 140);
           const avatarUrl = canvas.toDataURL('image/jpeg', 0.75);
-          rtdb.ref('bazaaro/users/' + me.phone).update({ avatar: avatarUrl });
+          safeDbRef('bazaaro/users/' + me.phone).update({ avatar: avatarUrl });
           me.avatar = avatarUrl;
           localStorage.setItem('bz3_me', JSON.stringify(me));
           renderAll();
@@ -3449,11 +3243,11 @@
           ${r.steps}
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-          <button class="soc-pill-btn ${isLiked ? 'liked-active' : ''}" onclick="toggleEntityLike('${r.id}', '${r.name.replace(/'/g, '')}');openRecipeDetailModal(${idx})">
+          <button type="button" class="soc-pill-btn ${isLiked ? 'liked-active' : ''}" onclick="toggleEntityLike('${r.id}', '${r.name.replace(/'/g, '')}');openRecipeDetailModal(${idx})">
             ${isLiked ? '❤️ Liked' : '🤍 Like'} (${likeCount})
           </button>
-          <button class="soc-pill-btn" onclick="shareAnyItem('${r.name.replace(/'/g, '')}', '${r.ingredients.slice(0, 80).replace(/'/g, '')}')">📤 Share</button>
-          <button class="soc-pill-btn" onclick="speakHelpVoice('${r.name}. ചേരുവകൾ: ${r.ingredients}. ഉണ്ടാക്കുന്ന വിധം: ${r.steps}', 'ml-IN')">🔊 Listen Audio</button>
+          <button type="button" class="soc-pill-btn" onclick="shareAnyItem('${r.name.replace(/'/g, '')}', '${r.ingredients.slice(0, 80).replace(/'/g, '')}')">📤 Share</button>
+          <button type="button" class="soc-pill-btn" onclick="speakHelpVoice('${r.name}. ചേരുവകൾ: ${r.ingredients}. ഉണ്ടാക്കുന്ന വിധം: ${r.steps}', 'ml-IN')">🔊 Listen Audio</button>
         </div>
         <div style="border-top:1px solid var(--border);padding-top:8px;">
           <strong style="font-size:12px;color:var(--cyan);">💬 Comments (${commentsList.length})</strong>
@@ -3464,7 +3258,7 @@
           </div>
           <div style="display:flex;gap:6px;">
             <input type="text" id="modalCommentInput" placeholder="നിങ്ങളുടെ അഭിപ്രായം എഴുതുക..." style="margin:0;" />
-            <button class="btn btn-sm" onclick="submitModalComment('${r.id}', '${r.name.replace(/'/g, '')}', 'recipe', ${idx})">Post</button>
+            <button type="button" class="btn btn-sm" onclick="submitModalComment('${r.id}', '${r.name.replace(/'/g, '')}', 'recipe', ${idx})">Post</button>
           </div>
         </div>
       `;
@@ -3489,12 +3283,12 @@
               </div>
             </div>
             <div class="social-action-bar">
-              <button class="soc-pill-btn ${isLiked ? 'liked-active' : ''}" onclick="toggleEntityLike('${r.id}', '${r.name.replace(/'/g, '')}')">
+              <button type="button" class="soc-pill-btn ${isLiked ? 'liked-active' : ''}" onclick="toggleEntityLike('${r.id}', '${r.name.replace(/'/g, '')}')">
                 ${isLiked ? '❤️' : '🤍'} Like (${likeCount})
               </button>
-              <button class="soc-pill-btn" onclick="openRecipeDetailModal(${idx})">💬 Comment (${commCount})</button>
-              <button class="soc-pill-btn" onclick="openRecipeDetailModal(${idx})">📖 Full Recipe</button>
-              <button class="soc-pill-btn" onclick="shareAnyItem('${r.name.replace(/'/g, '')}', '${r.ingredients.slice(0, 80).replace(/'/g, '')}')">📤 Share</button>
+              <button type="button" class="soc-pill-btn" onclick="openRecipeDetailModal(${idx})">💬 Comment (${commCount})</button>
+              <button type="button" class="soc-pill-btn" onclick="openRecipeDetailModal(${idx})">📖 Full Recipe</button>
+              <button type="button" class="soc-pill-btn" onclick="shareAnyItem('${r.name.replace(/'/g, '')}', '${r.ingredients.slice(0, 80).replace(/'/g, '')}')">📤 Share</button>
             </div>
           </div>
         `;
@@ -3533,7 +3327,7 @@
     }
 
     // ==========================================
-    // 14. REAL-TIME PUBLIC FIREBASE LISTENERS
+    // 14. SAFE FIREBASE LISTENERS & APP STATE
     // ==========================================
     const BOSS_NUMBERS = ['9778197726', '7012253516'];
     let shoppingCartCount = 0;
@@ -3554,41 +3348,175 @@
     let cloudCommentsMap = {};
     let initialLoadDone = false;
 
-    rtdb.ref('bazaaro/users').on('value', (snap) => {
+    let me = null;
+    try {
+      me = JSON.parse(localStorage.getItem('bz3_me') || 'null');
+    } catch (e) {
+      me = null;
+    }
+
+    function pushLiveNotification(msg) {
+      const ts = Date.now();
+      safeDbRef('bazaaro/notifications/' + ts).set({
+        ts,
+        actorPhone: me ? me.phone : '',
+        msg,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+    }
+
+    const getUsers = () => Object.values(cloudUsersMap);
+    const getPosts = () => Object.values(cloudPostsMap).sort((a, b) => {
+      if ((b.pinned ? 1 : 0) !== (a.pinned ? 1 : 0)) return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+      return b.id - a.id;
+    });
+    const getFollows = () => Object.values(cloudFollowsMap);
+    const getChats = () => Object.values(cloudChatsMap).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+    function doLogin() {
+      const nameEl = document.getElementById('regName');
+      const phoneEl = document.getElementById('regPhone');
+      const name = nameEl ? nameEl.value.trim() : '';
+      const phone = phoneEl ? phoneEl.value.trim().replace(/\D/g, '') : '';
+      if (!name || phone.length < 10) {
+        return alert('ശരിയായ പേരും 10 അക്ക മൊബൈൽ നമ്പറും നൽകുക.');
+      }
+      const existing = cloudUsersMap[phone] || {};
+      const userObj = {
+        phone,
+        name,
+        online: true,
+        avatar: existing.avatar || ''
+      };
+      me = userObj;
+      try { localStorage.setItem('bz3_me', JSON.stringify(me)); } catch (e) {}
+      safeDbRef('bazaaro/users/' + phone).set(userObj);
+      safeDbRef('bazaaro/users/' + phone + '/online').onDisconnect().set(false);
+      pushLiveNotification(`${name} ഇപ്പോൾ BAZAARO-യിൽ ഓൺലൈൻ വന്നിട്ടുണ്ട്!`);
+      bindUserSmartTools();
+      renderAll();
+      newsHourStartTimestamp = Date.now();
+      switchTvProgramSegment(0);
+    }
+
+    function doLogout() {
+      endAiTutorCall(true);
+      if (isLiveTvAudioOn) toggle24x7LiveTv();
+      stopHelpVoice();
+      if (me) safeDbRef('bazaaro/users/' + me.phone).update({ online: false });
+      try { localStorage.removeItem('bz3_me'); } catch (e) {}
+      me = null;
+      document.getElementById('loginBox').classList.remove('hidden');
+      document.getElementById('appBody').classList.add('hidden');
+      document.getElementById('bottomBar').classList.add('hidden');
+      document.getElementById('bossEyeEditor').classList.add('hidden');
+    }
+
+    function likeLiveTvChannel() {
+      if (!me) return;
+      safeDbRef(`bazaaro/liveTv/likes/${me.phone}`).set(true);
+      pushLiveNotification(`${me.name} BAZAARO Living Photo TV ലൈക്ക് ചെയ്തു ❤️`);
+    }
+
+    function sendLiveTvAudienceMessage() {
+      const inp = document.getElementById('tvAudienceMsgInput');
+      if (!inp) return;
+      const txt = inp.value.trim();
+      if (!txt || !me) return;
+      inp.value = '';
+      const ts = Date.now();
+      safeDbRef(`bazaaro/liveTv/chat/${ts}`).set({
+        ts,
+        sender: me.name,
+        text: txt,
+        isHost: false
+      });
+
+      const phoneCard = document.getElementById('tvIncomingPhoneCard');
+      const bgImg = document.getElementById('tvRealisticBgPhoto');
+      if (document.getElementById('tvPhoneScreenSender')) document.getElementById('tvPhoneScreenSender').innerText = me.name;
+      if (document.getElementById('tvPhoneScreenText')) document.getElementById('tvPhoneScreenText').innerText = txt;
+      if (phoneCard) phoneCard.classList.remove('hidden');
+      if (bgImg) bgImg.classList.add('zoom-phone-check');
+      setTimeout(() => {
+        if (phoneCard) phoneCard.classList.add('hidden');
+        if (bgImg) bgImg.classList.remove('zoom-phone-check');
+      }, 5500);
+
+      const low = txt.toLowerCase();
+      let hostReply = `നന്ദി ${me.name}! ഇത് നമ്മുടെ സ്വന്തം BAZAARO സൂപ്പർ ആപ്പും AETHER AI CREATIVE STUDIO സംവിധാനവുമാണ്. ഞങ്ങളുടെ ബോസ് MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) ആണ്.`;
+      let autoAction = null;
+
+      if (low.includes('aether') || low.includes('studio') || low.includes('സ്റ്റുഡിയോ') || low.includes('website') || low.includes('poster') || low.includes('video')) {
+        hostReply = `${me.name}, നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO വഴി വെബ്‌സൈറ്റ് നിർമ്മാണം, ആപ്പ് നിർമ്മാണം, പോസ്റ്റർ ഡിസൈൻ, വീഡിയോ, ഗാനങ്ങൾ, സ്ക്രിപ്റ്റ് എന്നിവ ചെയ്തു നൽകുന്നു. ബന്ധപ്പെടുക: +91 9778197726, +91 7012253516.`;
+      } else if (low.includes('comedy') || low.includes('കോമഡി')) {
+        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ ഇതാ കോമഡി ഷോയിലേക്ക് രാജു ഭായിയെ മാറ്റുന്നു!`;
+        autoAction = () => switchTvProgramSegment(1);
+      } else if (low.includes('news') || low.includes('വാർത്ത')) {
+        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ മീര അവതരിപ്പിക്കുന്ന BAZAARO NEWS വാർത്തകളിലേക്ക് മാറ്റുന്നു!`;
+        autoAction = () => { newsHourStartTimestamp = Date.now(); switchTvProgramSegment(0); };
+      } else if (low.includes('stage') || low.includes('സ്റ്റേജ്') || low.includes('song') || low.includes('പാട്ട്')) {
+        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ അരുൺ അവതരിപ്പിക്കുന്ന സ്റ്റേജ് ഷോയിലേക്ക് മാറ്റുന്നു!`;
+        autoAction = () => switchTvProgramSegment(2);
+      } else if (low.includes('ad') || low.includes('പരസ്യം')) {
+        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ പ്രിയ അവതരിപ്പിക്കുന്ന 30 സെക്കൻഡ് പരസ്യത്തിലേക്ക് മാറ്റുന്നു!`;
+        autoAction = () => switchTvProgramSegment(3);
+      }
+
+      setTimeout(() => {
+        const rTs = Date.now();
+        safeDbRef(`bazaaro/liveTv/chat/${rTs}`).set({
+          ts: rTs,
+          sender: '📺 BAZAARO NEWS Host',
+          text: hostReply,
+          isHost: true
+        });
+        const mainBanner = document.getElementById('tvSpokenMainBanner');
+        const yellowTicker = document.getElementById('tvBottomYellowTicker');
+        if (mainBanner) mainBanner.innerText = hostReply;
+        if (yellowTicker) yellowTicker.innerText = `🔴 LIVE REPLY : ${hostReply}`;
+        setPhotoSpeakingVisual(true);
+        speakHelpVoice(hostReply, 'ml-IN');
+        if (autoAction) autoAction();
+      }, 650);
+    }
+
+    // Attach Firebase listeners safely
+    safeDbRef('bazaaro/users').on('value', (snap) => {
       cloudUsersMap = snap.val() || {};
       if (me && cloudUsersMap[me.phone]) {
         me = cloudUsersMap[me.phone];
-        localStorage.setItem('bz3_me', JSON.stringify(me));
+        try { localStorage.setItem('bz3_me', JSON.stringify(me)); } catch (e) {}
       }
       renderAll();
     });
 
-    rtdb.ref('bazaaro/posts').on('value', (snap) => {
+    safeDbRef('bazaaro/posts').on('value', (snap) => {
       cloudPostsMap = snap.val() || {};
       renderAll();
     });
 
-    rtdb.ref('bazaaro/likes').on('value', (snap) => {
+    safeDbRef('bazaaro/likes').on('value', (snap) => {
       cloudLikesMap = snap.val() || {};
       renderAll();
     });
 
-    rtdb.ref('bazaaro/comments').on('value', (snap) => {
+    safeDbRef('bazaaro/comments').on('value', (snap) => {
       cloudCommentsMap = snap.val() || {};
       renderAll();
     });
 
-    rtdb.ref('bazaaro/follows').on('value', (snap) => {
+    safeDbRef('bazaaro/follows').on('value', (snap) => {
       cloudFollowsMap = snap.val() || {};
       renderAll();
     });
 
-    rtdb.ref('bazaaro/chats').on('value', (snap) => {
+    safeDbRef('bazaaro/chats').on('value', (snap) => {
       cloudChatsMap = snap.val() || {};
       renderMessages();
     });
 
-    rtdb.ref('bazaaro/notifications').limitToLast(25).on('value', (snap) => {
+    safeDbRef('bazaaro/notifications').limitToLast(25).on('value', (snap) => {
       cloudNotifsMap = snap.val() || {};
       const list = Object.values(cloudNotifsMap).sort((a, b) => (b.ts || 0) - (a.ts || 0));
       const tNotif = document.getElementById('topNotifCount');
@@ -3609,69 +3537,73 @@
       renderAll();
     });
 
-    function pushLiveNotification(msg) {
-      const ts = Date.now();
-      rtdb.ref('bazaaro/notifications/' + ts).set({
-        ts,
-        actorPhone: me ? me.phone : '',
-        msg,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      });
-    }
-
-    const getUsers = () => Object.values(cloudUsersMap);
-    const getPosts = () => Object.values(cloudPostsMap).sort((a, b) => {
-      if ((b.pinned ? 1 : 0) !== (a.pinned ? 1 : 0)) return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
-      return b.id - a.id;
+    safeDbRef('bazaaro/liveTv/likes').on('value', (snap) => {
+      const val = snap.val() || {};
+      const cntEl = document.getElementById('tvLikeCount');
+      if (cntEl) cntEl.innerText = Object.keys(val).length;
     });
-    const getFollows = () => Object.values(cloudFollowsMap);
-    const getChats = () => Object.values(cloudChatsMap).sort((a, b) => (a.ts || 0) - (b.ts || 0));
 
-    let me = JSON.parse(localStorage.getItem('bz3_me') || 'null');
+    safeDbRef('bazaaro/liveTv/chat').limitToLast(20).on('value', (snap) => {
+      const data = snap.val() || {};
+      const list = Object.values(data).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      const box = document.getElementById('tvAudienceChatBox');
+      if (!box) return;
+      box.innerHTML = list.length === 0
+        ? `<div style="font-size:11px;color:var(--muted);">പ്രേക്ഷകരുടെ മെസ്സേജുകൾ ഇവിടെ തത്സമയം കാണാം...</div>`
+        : list.map(m => `
+          <div style="font-size:11.5px;margin-bottom:5px;background:${m.isHost ? '#162647' : '#090f1f'};padding:5px 8px;border-radius:7px;border-left:2px solid ${m.isHost ? 'var(--gold)' : 'var(--cyan)'};">
+            <b style="color:${m.isHost ? 'var(--gold)' : 'var(--cyan)'};">${m.sender}:</b> ${m.text}
+          </div>
+        `).join('');
+      box.scrollTop = box.scrollHeight;
+    });
 
-    function doLogin() {
-      const name = document.getElementById('regName').value.trim();
-      const phone = document.getElementById('regPhone').value.trim();
-      if (!name || phone.length < 10) return alert('ശരിയായ പേരും 10 അക്ക മൊബൈൽ നമ്പറും നൽകുക.');
-      const existing = cloudUsersMap[phone] || {};
-      const userObj = {
-        phone,
-        name,
-        online: true,
-        avatar: existing.avatar || ''
-      };
-      rtdb.ref('bazaaro/users/' + phone).set(userObj);
-      rtdb.ref('bazaaro/users/' + phone + '/online').onDisconnect().set(false);
-      me = userObj;
-      localStorage.setItem('bz3_me', JSON.stringify(me));
-      pushLiveNotification(`${name} ഇപ്പോൾ BAZAARO-യിൽ ഓൺലൈൻ വന്നിട്ടുണ്ട്!`);
-      bindUserSmartTools();
-      renderAll();
-      newsHourStartTimestamp = Date.now();
-      switchTvProgramSegment(0);
-    }
+    safeDbRef('bazaaro/promoCalls').limitToLast(25).on('value', (snap) => {
+      const data = snap.val() || {};
+      const list = Object.values(data).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      const box = document.getElementById('indiaPromoCallLogsBox');
+      if (!box) return;
+      box.innerHTML = list.length === 0
+        ? `<p style="font-size:11.5px;color:var(--muted);">ഇതുവരെ വിളിച്ചവരുടെ വിവരങ്ങൾ ഇവിടെ രേഖപ്പെടുത്തപ്പെടും.</p>`
+        : list.map(c => `
+          <div class="row-card" style="padding:8px 10px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;">
+              <strong style="color:var(--cyan);">${c.name} (${c.phone})</strong>
+              <span style="color:var(--muted);font-size:10px;">${c.time || ''}</span>
+            </div>
+            <div style="font-size:11.5px;color:#fde68a;margin-top:3px;">💬 പറഞ്ഞത്: ${c.feedback}</div>
+          </div>
+        `).join('');
+    });
 
-    function doLogout() {
-      endAiTutorCall(true);
-      if (isLiveTvAudioOn) toggle24x7LiveTv();
-      stopHelpVoice();
-      if (me) {
-        rtdb.ref('bazaaro/users/' + me.phone).update({ online: false });
+    safeDbRef('bazaaro/eyeConfig').on('value', (snap) => {
+      const cfg = snap.val();
+      if (cfg) {
+        document.documentElement.style.setProperty('--eye-outer', cfg.outer || '#ff0818');
+        document.documentElement.style.setProperty('--eye-sclera', cfg.sclera || '#ffffff');
+        document.documentElement.style.setProperty('--eye-pupil', cfg.pupil || '#050505');
+        document.documentElement.style.setProperty('--eye-anim', cfg.anim || 'exactVideoEyeSequence 7.2s ease-in-out infinite');
+        const pOut = document.getElementById('pickOuter');
+        const pScl = document.getElementById('pickSclera');
+        const pPup = document.getElementById('pickPupil');
+        const eTxt = document.getElementById('eyeTextInput');
+        const svgL = document.getElementById('eyeSvgTextL');
+        const svgR = document.getElementById('eyeSvgTextR');
+        if (pOut) pOut.value = cfg.outer || '#ff0818';
+        if (pScl) pScl.value = cfg.sclera || '#ffffff';
+        if (pPup) pPup.value = cfg.pupil || '#050505';
+        if (eTxt) eTxt.value = cfg.label || '';
+        if (svgL) svgL.textContent = cfg.label || '';
+        if (svgR) svgR.textContent = cfg.label || '';
       }
-      localStorage.removeItem('bz3_me');
-      me = null;
-      document.getElementById('loginBox').classList.remove('hidden');
-      document.getElementById('appBody').classList.add('hidden');
-      document.getElementById('bottomBar').classList.add('hidden');
-      document.getElementById('bossEyeEditor').classList.add('hidden');
-    }
+    });
 
     // ==========================================
-    // 15. LIKE, COMMENT, REPOST, SHARE & FULL-SCREEN REEL/DETAIL VIEWER
+    // 15. LIKE, COMMENT, REPOST, SHARE & FULL-SCREEN MODAL
     // ==========================================
     function toggleEntityLike(entityId, labelTitle) {
       if (!me) return;
-      const likeRef = rtdb.ref(`bazaaro/likes/${entityId}/${me.phone}`);
+      const likeRef = safeDbRef(`bazaaro/likes/${entityId}/${me.phone}`);
       const already = cloudLikesMap[entityId] && cloudLikesMap[entityId][me.phone];
       if (already) {
         likeRef.remove();
@@ -3687,7 +3619,7 @@
       const text = inp.value.trim();
       if (!text) return;
       const ts = Date.now();
-      rtdb.ref(`bazaaro/comments/${entityId}/${ts}`).set({
+      safeDbRef(`bazaaro/comments/${entityId}/${ts}`).set({
         ts,
         userPhone: me.phone,
         userName: me.name,
@@ -3705,7 +3637,7 @@
       if (!orig || !me) return;
       if (!confirm('ഈ പോസ്റ്റ് നിങ്ങളുടെ അക്കൗണ്ടിൽ Repost ചെയ്യണോ?')) return;
       const newId = Date.now();
-      rtdb.ref('bazaaro/posts/' + newId).set({
+      safeDbRef('bazaaro/posts/' + newId).set({
         id: newId,
         ownerPhone: me.phone,
         ownerName: me.name,
@@ -3727,16 +3659,14 @@
       const shareText = `🔥 BAZAARO Super App:\n${title}\n${desc}\n👉 https://bazaaro1.vercel.app`;
       if (navigator.share) {
         navigator.share({ title: 'BAZAARO', text: shareText, url: 'https://bazaaro1.vercel.app' }).catch(() => {});
-      } else {
-        navigator.clipboard.writeText(shareText);
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareText).catch(() => {});
         alert('ലിങ്കും വിവരങ്ങളും കോപ്പി ചെയ്തു! WhatsApp-ലോ മറ്റെവിടെയെങ്കിലുമോ പേസ്റ്റ് ചെയ്ത് Share ചെയ്യാം.');
       }
     }
 
     function closeDetailModal(e) {
-      if (e.target.id === 'detailModalBackdrop') {
-        forceCloseDetailModal();
-      }
+      if (e.target.id === 'detailModalBackdrop') forceCloseDetailModal();
     }
 
     function forceCloseDetailModal() {
@@ -3783,13 +3713,13 @@
         <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">Published: ${p.time} • 🌐 Global Public</div>
 
         <div class="social-action-bar">
-          <button class="soc-pill-btn ${isLiked ? 'liked-active' : ''}" onclick="toggleEntityLike('${key}', '${(p.text || p.cat).slice(0, 25).replace(/'/g, '')}');openPostDetailModal(${p.id})">
+          <button type="button" class="soc-pill-btn ${isLiked ? 'liked-active' : ''}" onclick="toggleEntityLike('${key}', '${(p.text || p.cat).slice(0, 25).replace(/'/g, '')}');openPostDetailModal(${p.id})">
             ${isLiked ? '❤️ Liked' : '🤍 Like'} (${likeCount})
           </button>
-          <button class="soc-pill-btn" onclick="repostItem(${p.id})">🔁 Repost</button>
-          <button class="soc-pill-btn" onclick="shareAnyItem('${p.ownerName.replace(/'/g, '')}', '${(p.text || p.cat).slice(0, 80).replace(/'/g, '')}')">📤 Share</button>
-          ${p.cat === 'Shopping' ? `<button class="soc-pill-btn" style="border-color:var(--gold);color:var(--gold);" onclick="addToCart()">🛒 Add Cart</button>` : ''}
-          ${p.ownerPhone !== me.phone ? `<button class="soc-pill-btn" style="border-color:var(--green);color:#6ee7b7;" onclick="forceCloseDetailModal();openChat('${p.ownerPhone}')">✉️ Message</button>` : ''}
+          <button type="button" class="soc-pill-btn" onclick="repostItem(${p.id})">🔁 Repost</button>
+          <button type="button" class="soc-pill-btn" onclick="shareAnyItem('${p.ownerName.replace(/'/g, '')}', '${(p.text || p.cat).slice(0, 80).replace(/'/g, '')}')">📤 Share</button>
+          ${p.cat === 'Shopping' ? `<button type="button" class="soc-pill-btn" style="border-color:var(--gold);color:var(--gold);" onclick="addToCart()">🛒 Add Cart</button>` : ''}
+          ${p.ownerPhone !== me.phone ? `<button type="button" class="soc-pill-btn" style="border-color:var(--green);color:#6ee7b7;" onclick="forceCloseDetailModal();openChat('${p.ownerPhone}')">✉️ Message</button>` : ''}
         </div>
 
         <div style="margin-top:10px;border-top:1px solid var(--border);padding-top:8px;">
@@ -3801,7 +3731,7 @@
           </div>
           <div style="display:flex;gap:6px;">
             <input type="text" id="modalCommentInput" placeholder="കമന്റ് എഴുതുക..." style="margin:0;" />
-            <button class="btn btn-sm" onclick="submitModalComment('${key}', '${(p.text || p.cat).slice(0, 25).replace(/'/g, '')}', 'post', ${p.id})">Send</button>
+            <button type="button" class="btn btn-sm" onclick="submitModalComment('${key}', '${(p.text || p.cat).slice(0, 25).replace(/'/g, '')}', 'post', ${p.id})">Send</button>
           </div>
         </div>
       `;
@@ -3831,7 +3761,7 @@
         pinned: false,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
-      rtdb.ref('bazaaro/posts/' + postId).set(postObj);
+      safeDbRef('bazaaro/posts/' + postId).set(postObj);
       pushLiveNotification(`${me.name} പുതിയ ${cat} (${location || scope}) പങ്കുവെച്ചു!`);
       document.getElementById('newPostText').value = '';
       document.getElementById('newPostLocation').value = '';
@@ -3842,7 +3772,7 @@
       if (!me || !BOSS_NUMBERS.includes(me.phone)) return;
       const post = cloudPostsMap[postId];
       if (!post) return;
-      rtdb.ref('bazaaro/posts/' + postId).update({ pinned: !post.pinned });
+      safeDbRef('bazaaro/posts/' + postId).update({ pinned: !post.pinned });
     }
 
     function editMyPost(postId) {
@@ -3852,7 +3782,7 @@
       }
       const updated = prompt('നിങ്ങളുടെ പോസ്റ്റ് എഡിറ്റ് ചെയ്യുക:', post.text);
       if (updated !== null) {
-        rtdb.ref('bazaaro/posts/' + postId).update({
+        safeDbRef('bazaaro/posts/' + postId).update({
           text: updated.trim(),
           time: 'Edited ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         });
@@ -3865,7 +3795,7 @@
         return alert('നിങ്ങൾ പോസ്റ്റ് ചെയ്തവ മാത്രമേ ഡിലീറ്റ് ചെയ്യാൻ സാധിക്കുകയുള്ളൂ!');
       }
       if (confirm('ഈ പോസ്റ്റ് ഡിലീറ്റ് ചെയ്യണോ?')) {
-        rtdb.ref('bazaaro/posts/' + postId).remove();
+        safeDbRef('bazaaro/posts/' + postId).remove();
       }
     }
 
@@ -3912,23 +3842,22 @@
 
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
             <span style="font-size:10px;color:var(--muted);">${p.time} • 🌐 Global Public</span>
-            <button class="btn btn-sm btn-outline" onclick="openPostDetailModal(${p.id})">🔍 Open Full View</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="openPostDetailModal(${p.id})">🔍 Open Full View</button>
           </div>
 
-          <!-- LIKE, COMMENT, REPOST, SHARE, CHAT & OWNER CONTROLS -->
           <div class="social-action-bar">
-            <button class="soc-pill-btn ${isLiked ? 'liked-active' : ''}" onclick="toggleEntityLike('${key}', '${(p.text || p.cat).slice(0, 25).replace(/'/g, '')}')">
+            <button type="button" class="soc-pill-btn ${isLiked ? 'liked-active' : ''}" onclick="toggleEntityLike('${key}', '${(p.text || p.cat).slice(0, 25).replace(/'/g, '')}')">
               ${isLiked ? '❤️' : '🤍'} Like (${likeCount})
             </button>
-            <button class="soc-pill-btn" onclick="openPostDetailModal(${p.id})">💬 Comment (${commCount})</button>
-            <button class="soc-pill-btn" onclick="repostItem(${p.id})">🔁 Repost</button>
-            <button class="soc-pill-btn" onclick="shareAnyItem('${p.ownerName.replace(/'/g, '')}', '${(p.text || p.cat).slice(0, 80).replace(/'/g, '')}')">📤 Share</button>
-            ${showCartBtn ? `<button class="soc-pill-btn" style="border-color:var(--gold);color:var(--gold);" onclick="addToCart()">🛒 Cart</button>` : ''}
-            ${!isOwner ? `<button class="soc-pill-btn" style="border-color:var(--green);color:#6ee7b7;" onclick="openChat('${p.ownerPhone}')">✉️ Message</button>` : ''}
-            ${isBoss ? `<button class="soc-pill-btn" style="border-color:var(--gold);color:var(--gold);" onclick="togglePinPost(${p.id})">${p.pinned ? 'Unpin' : '📌 Pin'}</button>` : ''}
+            <button type="button" class="soc-pill-btn" onclick="openPostDetailModal(${p.id})">💬 Comment (${commCount})</button>
+            <button type="button" class="soc-pill-btn" onclick="repostItem(${p.id})">🔁 Repost</button>
+            <button type="button" class="soc-pill-btn" onclick="shareAnyItem('${p.ownerName.replace(/'/g, '')}', '${(p.text || p.cat).slice(0, 80).replace(/'/g, '')}')">📤 Share</button>
+            ${showCartBtn ? `<button type="button" class="soc-pill-btn" style="border-color:var(--gold);color:var(--gold);" onclick="addToCart()">🛒 Cart</button>` : ''}
+            ${!isOwner ? `<button type="button" class="soc-pill-btn" style="border-color:var(--green);color:#6ee7b7;" onclick="openChat('${p.ownerPhone}')">✉️ Message</button>` : ''}
+            ${isBoss ? `<button type="button" class="soc-pill-btn" style="border-color:var(--gold);color:var(--gold);" onclick="togglePinPost(${p.id})">${p.pinned ? 'Unpin' : '📌 Pin'}</button>` : ''}
             ${isOwner ? `
-              <button class="soc-pill-btn" onclick="editMyPost(${p.id})">✏️ Edit</button>
-              <button class="soc-pill-btn" style="border-color:#ef4444;color:#fca5a5;" onclick="deleteMyPost(${p.id})">🗑️ Delete</button>
+              <button type="button" class="soc-pill-btn" onclick="editMyPost(${p.id})">✏️ Edit</button>
+              <button type="button" class="soc-pill-btn" style="border-color:#ef4444;color:#fca5a5;" onclick="deleteMyPost(${p.id})">🗑️ Delete</button>
             ` : ''}
           </div>
         </div>
@@ -3941,9 +3870,9 @@
     function toggleFollowUser(targetPhone) {
       const key = me.phone + '_' + targetPhone;
       if (cloudFollowsMap[key]) {
-        rtdb.ref('bazaaro/follows/' + key).remove();
+        safeDbRef('bazaaro/follows/' + key).remove();
       } else {
-        rtdb.ref('bazaaro/follows/' + key).set({
+        safeDbRef('bazaaro/follows/' + key).set({
           from: me.phone,
           to: targetPhone,
           status: 'following'
@@ -3975,12 +3904,12 @@
           </div>
           <div style="display:flex;gap:6px;">
             ${targetPhone !== me.phone ? `
-              <button class="btn btn-sm ${isFollowing ? 'btn-outline' : 'btn-gold'}" onclick="toggleFollowUser('${targetPhone}');viewProfile('${targetPhone}')">
+              <button type="button" class="btn btn-sm ${isFollowing ? 'btn-outline' : 'btn-gold'}" onclick="toggleFollowUser('${targetPhone}');viewProfile('${targetPhone}')">
                 ${isFollowing ? 'Following ✓' : '+ Follow'}
               </button>
-              <button class="btn btn-sm" onclick="openChat('${targetPhone}')">💬 Message</button>
+              <button type="button" class="btn btn-sm" onclick="openChat('${targetPhone}')">💬 Message</button>
             ` : ''}
-            <button class="btn btn-sm btn-outline" onclick="document.getElementById('inspectProfileCard').classList.add('hidden')">Close</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('inspectProfileCard').classList.add('hidden')">Close</button>
           </div>
         </div>
         <div class="stats-row">
@@ -4013,7 +3942,7 @@
       if (!to) return alert('ചാറ്റ് ചെയ്യാൻ ഒരാളെ തിരഞ്ഞെടുക്കുക!');
       if (!text) return;
       const ts = Date.now();
-      rtdb.ref('bazaaro/chats/' + ts).set({
+      safeDbRef('bazaaro/chats/' + ts).set({
         ts,
         from: me.phone,
         to,
@@ -4047,128 +3976,127 @@
     }
 
     // ==========================================
-    // 19. RENDER ALL SECTIONS (100% PUBLIC VISIBILITY)
+    // 19. RENDER ALL SECTIONS
     // ==========================================
     function renderAll() {
-      if (!me) return;
-      document.getElementById('loginBox').classList.add('hidden');
-      document.getElementById('appBody').classList.remove('hidden');
-      document.getElementById('bottomBar').classList.remove('hidden');
+      try {
+        if (!me) return;
+        document.getElementById('loginBox').classList.add('hidden');
+        document.getElementById('appBody').classList.remove('hidden');
+        document.getElementById('bottomBar').classList.remove('hidden');
 
-      const isBoss = BOSS_NUMBERS.includes(me.phone);
-      const bossEd = document.getElementById('bossEyeEditor');
-      if (bossEd) {
-        if (isBoss) bossEd.classList.remove('hidden');
-        else bossEd.classList.add('hidden');
-      }
-
-      renderFoodSection();
-      renderAiDailyNewsFeed();
-
-      const posts = getPosts();
-      const users = getUsers();
-      const follows = getFollows();
-
-      const avatarBox = document.getElementById('myAvatarBox');
-      if (avatarBox) {
-        if (me.avatar) {
-          avatarBox.innerHTML = `<img src="${me.avatar}" style="width:100%;height:100%;object-fit:cover;" />`;
-        } else {
-          avatarBox.innerText = me.name.charAt(0).toUpperCase();
+        const isBoss = BOSS_NUMBERS.includes(me.phone);
+        const bossEd = document.getElementById('bossEyeEditor');
+        if (bossEd) {
+          if (isBoss) bossEd.classList.remove('hidden');
+          else bossEd.classList.add('hidden');
         }
-      }
 
-      const myPosts = posts.filter(p => p.ownerPhone === me.phone);
-      const myFollowers = follows.filter(f => f.to === me.phone);
-      const myFollowing = follows.filter(f => f.from === me.phone);
+        renderFoodSection();
+        renderAiDailyNewsFeed();
 
-      document.getElementById('myProfName').innerText = me.name;
-      document.getElementById('myProfPhone').innerText = '+91 ' + me.phone;
-      document.getElementById('statMyPosts').innerText = myPosts.length;
-      document.getElementById('statMyFollowers').innerText = myFollowers.length;
-      document.getElementById('statMyFollowing').innerText = myFollowing.length;
+        const posts = getPosts();
+        const users = getUsers();
+        const follows = getFollows();
 
-      document.getElementById('myPlanNote').innerText = isBoss
-        ? '👑 Boss Account (Muhammed Adhil): എല്ലാ ഫീച്ചറുകളും സൗജന്യവും പൂർണ്ണ അധികാരവും'
-        : '✅ BAZAARO Active Account • 24x7 BAZAARO NEWS Live TV & All Services Enabled';
+        const avatarBox = document.getElementById('myAvatarBox');
+        if (avatarBox) {
+          if (me.avatar) avatarBox.innerHTML = `<img src="${me.avatar}" style="width:100%;height:100%;object-fit:cover;" />`;
+          else avatarBox.innerText = me.name.charAt(0).toUpperCase();
+        }
 
-      document.getElementById('myProfilePostsList').innerHTML = myPosts.length === 0
-        ? `<p style="font-size:12px;color:var(--muted);">നിങ്ങൾ ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ചെയ്തിട്ടില്ല (0 Posts).</p>`
-        : myPosts.map(p => buildPostCardHTML(p)).join('');
+        const myPosts = posts.filter(p => p.ownerPhone === me.phone);
+        const myFollowers = follows.filter(f => f.to === me.phone);
+        const myFollowing = follows.filter(f => f.from === me.phone);
 
-      document.getElementById('homePostsList').innerHTML = posts.length === 0
-        ? `<div class="card" style="font-size:12px;color:var(--muted);">ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ഇല്ല. മുകളിൽ പുതിയ വാർത്തയോ ഫോട്ടോയോ വീഡിയോയോ പോസ്റ്റോ ഇടൂ!</div>`
-        : posts.map(p => buildPostCardHTML(p)).join('');
+        document.getElementById('myProfName').innerText = me.name;
+        document.getElementById('myProfPhone').innerText = '+91 ' + me.phone;
+        document.getElementById('statMyPosts').innerText = myPosts.length;
+        document.getElementById('statMyFollowers').innerText = myFollowers.length;
+        document.getElementById('statMyFollowing').innerText = myFollowing.length;
 
-      let newsFiltered = posts.filter(p => p.cat === 'News');
-      if (currentNewsScopeFilter !== 'ALL') {
-        newsFiltered = newsFiltered.filter(p => p.scope === currentNewsScopeFilter);
-      }
-      document.getElementById('worldNewsUserPosts').innerHTML = newsFiltered.length === 0
-        ? `<div style="font-size:12px;color:var(--muted);">ഈ വിഭാഗത്തിൽ നിലവിൽ യൂസർ വാർത്തകൾ ഒന്നും ചേർത്തിട്ടില്ല. മുകളിലുള്ള <b>+ Post Local News</b> തൊട്ട് ജില്ലാ/സംസ്ഥാന/ലോക വാർത്തകൾ ഇടാം.</div>`
-        : newsFiltered.map(p => buildPostCardHTML(p)).join('');
+        document.getElementById('myPlanNote').innerText = isBoss
+          ? '👑 Boss Account (Muhammed Adhil): എല്ലാ ഫീച്ചറുകളും സൗജന്യവും പൂർണ്ണ അധികാരവും'
+          : '✅ BAZAARO Active Account • Living Photo TV & All Services Enabled';
 
-      const svcFiltered = posts.filter(p => p.cat === 'Services');
-      document.getElementById('globalServicesUserPosts').innerHTML = svcFiltered.length === 0
-        ? `<div style="font-size:12px;color:var(--muted);">പുതിയ സേവനങ്ങൾ ചേർക്കാൻ മുകളിലുള്ള <b>+ Add Service</b> ബട്ടൺ ഉപയോഗിക്കുക.</div>`
-        : svcFiltered.map(p => buildPostCardHTML(p)).join('');
+        document.getElementById('myProfilePostsList').innerHTML = myPosts.length === 0
+          ? `<p style="font-size:12px;color:var(--muted);">നിങ്ങൾ ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ചെയ്തിട്ടില്ല (0 Posts).</p>`
+          : myPosts.map(p => buildPostCardHTML(p)).join('');
 
-      const renderCatFilter = (catName, targetId, isShop = false) => {
-        const el = document.getElementById(targetId);
-        if (!el) return;
-        const filtered = posts.filter(p => p.cat === catName);
-        el.innerHTML = filtered.length === 0
-          ? `<div style="font-size:12px;color:var(--muted);">നിലവിൽ ഈ വിഭാഗത്തിൽ ഒന്നും ചേർത്തിട്ടില്ല. മുകളിലുള്ള <b>+ Create</b> ബട്ടൺ തൊട്ട് പുതിയത് ചേർക്കാം.</div>`
-          : filtered.map(p => buildPostCardHTML(p, isShop)).join('');
-      };
-      renderCatFilter('Shopping', 'shoppingList', true);
-      renderCatFilter('Vehicles', 'vehiclesList', false);
-      renderCatFilter('Reels', 'reelsList', false);
-      renderCatFilter('Jobs', 'jobsList', false);
+        document.getElementById('homePostsList').innerHTML = posts.length === 0
+          ? `<div class="card" style="font-size:12px;color:var(--muted);">ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ഇല്ല. മുകളിൽ പുതിയ വാർത്തയോ ഫോട്ടോയോ വീഡിയോയോ പോസ്റ്റോ ഇടൂ!</div>`
+          : posts.map(p => buildPostCardHTML(p)).join('');
 
-      const foodUserPosts = posts.filter(p => p.cat === 'Food');
-      document.getElementById('foodUserPostsList').innerHTML = foodUserPosts.map(p => buildPostCardHTML(p)).join('');
+        let newsFiltered = posts.filter(p => p.cat === 'News');
+        if (currentNewsScopeFilter !== 'ALL') {
+          newsFiltered = newsFiltered.filter(p => p.scope === currentNewsScopeFilter);
+        }
+        document.getElementById('worldNewsUserPosts').innerHTML = newsFiltered.length === 0
+          ? `<div style="font-size:12px;color:var(--muted);">ഈ വിഭാഗത്തിൽ നിലവിൽ യൂസർ വാർത്തകൾ ഒന്നും ചേർത്തിട്ടില്ല. മുകളിലുള്ള <b>+ Post Local News</b> തൊട്ട് ജില്ലാ/സംസ്ഥാന/ലോക വാർത്തകൾ ഇടാം.</div>`
+          : newsFiltered.map(p => buildPostCardHTML(p)).join('');
 
-      const notifs = Object.values(cloudNotifsMap).sort((a, b) => (b.ts || 0) - (a.ts || 0));
-      document.getElementById('liveNotifListBox').innerHTML = notifs.length === 0
-        ? `<p style="font-size:12px;color:var(--muted);">പുതിയ നോട്ടിഫിക്കേഷനുകൾ ഒന്നും ഇല്ല.</p>`
-        : notifs.slice(0, 12).map(n => `
-          <div class="row-card" style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;">
-            <span style="font-size:12px;">🔔 ${n.msg}</span>
-            <span style="font-size:10px;color:var(--muted);">${n.time || ''}</span>
-          </div>
-        `).join('');
+        const svcFiltered = posts.filter(p => p.cat === 'Services');
+        document.getElementById('globalServicesUserPosts').innerHTML = svcFiltered.length === 0
+          ? `<div style="font-size:12px;color:var(--muted);">പുതിയ സേവനങ്ങൾ ചേർക്കാൻ മുകളിലുള്ള <b>+ Add Service</b> ബട്ടൺ ഉപയോഗിക്കുക.</div>`
+          : svcFiltered.map(p => buildPostCardHTML(p)).join('');
 
-      const others = users.filter(u => u.phone !== me.phone);
-      document.getElementById('usersListContainer').innerHTML = others.length === 0
-        ? `<p style="font-size:12px;color:var(--muted);">മറ്റ് യൂസർമാർ ലോഗിൻ ചെയ്യുമ്പോൾ അവരുടെ Online സ്റ്റാറ്റസും പ്രൊഫൈലും ഇവിടെ കാണാം.</p>`
-        : others.map(u => {
-          const isFollowing = follows.some(f => f.from === me.phone && f.to === u.phone);
-          return `
-            <div class="row-card" style="display:flex;justify-content:space-between;align-items:center;">
-              <div>
-                <div style="font-size:13px;font-weight:700;">
-                  <span class="online-dot" style="background:${u.online ? '#10b981' : '#64748b'};"></span>${u.name}
-                </div>
-                <div style="font-size:11px;color:var(--muted);">${u.online ? 'Online Now' : 'Offline'} • Public 🌐</div>
-              </div>
-              <div style="display:flex;gap:5px;">
-                <button class="btn btn-sm btn-outline" onclick="viewProfile('${u.phone}')">Profile</button>
-                <button class="btn btn-sm ${isFollowing ? 'btn-outline' : 'btn-gold'}" onclick="toggleFollowUser('${u.phone}')">${isFollowing ? 'Following' : '+ Follow'}</button>
-                <button class="btn btn-sm btn-success" onclick="openChat('${u.phone}')">Chat</button>
-              </div>
+        const renderCatFilter = (catName, targetId, isShop = false) => {
+          const el = document.getElementById(targetId);
+          if (!el) return;
+          const filtered = posts.filter(p => p.cat === catName);
+          el.innerHTML = filtered.length === 0
+            ? `<div style="font-size:12px;color:var(--muted);">നിലവിൽ ഈ വിഭാഗത്തിൽ ഒന്നും ചേർത്തിട്ടില്ല. മുകളിലുള്ള <b>+ Create</b> ബട്ടൺ തൊട്ട് പുതിയത് ചേർക്കാം.</div>`
+            : filtered.map(p => buildPostCardHTML(p, isShop)).join('');
+        };
+        renderCatFilter('Shopping', 'shoppingList', true);
+        renderCatFilter('Vehicles', 'vehiclesList', false);
+        renderCatFilter('Reels', 'reelsList', false);
+        renderCatFilter('Jobs', 'jobsList', false);
+
+        const foodUserPosts = posts.filter(p => p.cat === 'Food');
+        document.getElementById('foodUserPostsList').innerHTML = foodUserPosts.map(p => buildPostCardHTML(p)).join('');
+
+        const notifs = Object.values(cloudNotifsMap).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        document.getElementById('liveNotifListBox').innerHTML = notifs.length === 0
+          ? `<p style="font-size:12px;color:var(--muted);">പുതിയ നോട്ടിഫിക്കേഷനുകൾ ഒന്നും ഇല്ല.</p>`
+          : notifs.slice(0, 12).map(n => `
+            <div class="row-card" style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;">
+              <span style="font-size:12px;">🔔 ${n.msg}</span>
+              <span style="font-size:10px;color:var(--muted);">${n.time || ''}</span>
             </div>
-          `;
-        }).join('');
+          `).join('');
 
-      const sel = document.getElementById('msgRecipient');
-      if (sel) {
-        const prev = sel.value;
-        sel.innerHTML = `<option value="">-- ചാറ്റ് ചെയ്യാൻ തിരഞ്ഞെടുക്കുക (${others.length}) --</option>` +
-          others.map(f => `<option value="${f.phone}">${f.name}</option>`).join('');
-        if (prev) sel.value = prev;
-      }
-      renderMessages();
+        const others = users.filter(u => u.phone !== me.phone);
+        document.getElementById('usersListContainer').innerHTML = others.length === 0
+          ? `<p style="font-size:12px;color:var(--muted);">മറ്റ് യൂസർമാർ ലോഗിൻ ചെയ്യുമ്പോൾ അവരുടെ Online സ്റ്റാറ്റസും പ്രൊഫൈലും ഇവിടെ കാണാം.</p>`
+          : others.map(u => {
+            const isFollowing = follows.some(f => f.from === me.phone && f.to === u.phone);
+            return `
+              <div class="row-card" style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:13px;font-weight:700;">
+                    <span class="online-dot" style="background:${u.online ? '#10b981' : '#64748b'};"></span>${u.name}
+                  </div>
+                  <div style="font-size:11px;color:var(--muted);">${u.online ? 'Online Now' : 'Offline'} • Public 🌐</div>
+                </div>
+                <div style="display:flex;gap:5px;">
+                  <button type="button" class="btn btn-sm btn-outline" onclick="viewProfile('${u.phone}')">Profile</button>
+                  <button type="button" class="btn btn-sm ${isFollowing ? 'btn-outline' : 'btn-gold'}" onclick="toggleFollowUser('${u.phone}')">${isFollowing ? 'Following' : '+ Follow'}</button>
+                  <button type="button" class="btn btn-sm btn-success" onclick="openChat('${u.phone}')">Chat</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+        const sel = document.getElementById('msgRecipient');
+        if (sel) {
+          const prev = sel.value;
+          sel.innerHTML = `<option value="">-- ചാറ്റ് ചെയ്യാൻ തിരഞ്ഞെടുക്കുക (${others.length}) --</option>` +
+            others.map(f => `<option value="${f.phone}">${f.name}</option>`).join('');
+          if (prev) sel.value = prev;
+        }
+        renderMessages();
+      } catch (e) {}
     }
 
     function switchPage(page, btn) {
@@ -4183,10 +4111,9 @@
       renderAll();
     }
 
-    // Initialize if already logged in
     if (me) {
-      rtdb.ref('bazaaro/users/' + me.phone + '/online').set(true);
-      rtdb.ref('bazaaro/users/' + me.phone + '/online').onDisconnect().set(false);
+      safeDbRef('bazaaro/users/' + me.phone + '/online').set(true);
+      safeDbRef('bazaaro/users/' + me.phone + '/online').onDisconnect().set(false);
       bindUserSmartTools();
       renderAll();
       newsHourStartTimestamp = Date.now();
