@@ -46,15 +46,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
-    .brand-left { display: flex; align-items: center; gap: 9px; }
+    .brand-left { display: flex; align-items: center; gap: 8px; }
 
     /* PINNED ORIGINAL BAZAARO LOGO BADGE */
     .pinned-bazaaro-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
       background: #0b1936;
       border: 1.5px solid rgba(251, 191, 36, 0.65);
       box-shadow: 0 0 14px rgba(14, 165, 233, 0.45);
@@ -66,11 +66,37 @@
     }
 
     .brand-name {
-      font-size: 19px; font-weight: 900; letter-spacing: 1px;
+      font-size: 18px; font-weight: 900; letter-spacing: 1px;
       background: linear-gradient(90deg, #00f0ff, #fbbf24, #ff2a5f);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .boss-badge { font-size: 8.5px; font-weight: 800; color: var(--gold); }
+    .boss-badge { font-size: 8px; font-weight: 800; color: var(--gold); }
+
+    .header-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .notif-bell-btn {
+      position: relative;
+      background: #111b33;
+      border: 1px solid var(--gold);
+      color: #fde047;
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .notif-dot-badge {
+      position: absolute;
+      top: -5px; right: -5px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 99px;
+    }
 
     /* 3D DIGITAL CLOCK & DATE */
     .clock-3d-panel {
@@ -78,21 +104,21 @@
       border: 1.5px solid #00f0ff;
       box-shadow: 0 4px 12px rgba(0, 240, 255, 0.25);
       border-radius: 10px;
-      padding: 4px 8px;
+      padding: 4px 7px;
       text-align: right;
     }
     .clock-3d-time {
-      font-size: 13px; font-weight: 900;
+      font-size: 12px; font-weight: 900;
       background: linear-gradient(90deg, #00f0ff, #fbbf24, #ff4d8d);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .clock-3d-date { font-size: 9px; font-weight: 700; color: #38bdf8; }
+    .clock-3d-date { font-size: 8.5px; font-weight: 700; color: #38bdf8; }
 
     /* CINEMATIC ACTION INTRO STAGE */
     .cinema-action-box {
       margin: 6px auto 0;
       max-width: 360px;
-      height: 48px;
+      height: 46px;
       background: #000000;
       border: 1.5px solid rgba(251, 191, 36, 0.6);
       border-radius: 11px;
@@ -137,8 +163,8 @@
     .intro-gun-wrap {
       position: absolute;
       z-index: 4;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       animation: gunAimThenVanish 8s ease-in-out infinite;
     }
     @keyframes gunAimThenVanish {
@@ -179,7 +205,7 @@
       77%, 100% { opacity: 0; transform: scale(1.08); }
     }
     .bazaaro-3d-main {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
       letter-spacing: 3px;
       background: linear-gradient(90deg, #00f0ff, #ffffff, #fbbf24, #ff0055);
@@ -247,7 +273,7 @@
       background: #000000;
       border: 1.5px solid rgba(255, 8, 24, 0.55);
       border-radius: 16px;
-      padding: 6px 8px 6px;
+      padding: 5px 8px 5px;
       box-shadow: 0 0 24px rgba(255, 8, 24, 0.45), inset 0 0 24px #000;
       position: relative;
       overflow: hidden;
@@ -286,7 +312,7 @@
     .komban-full-eyes-box {
       width: 100%;
       max-width: 350px;
-      height: 68px;
+      height: 64px;
       margin: 0 auto;
       display: block;
       filter: drop-shadow(0 0 12px var(--eye-outer));
@@ -394,6 +420,19 @@
       100% { transform: translateX(-50%); }
     }
 
+    /* LIVE NOTIFICATION TOAST BANNER */
+    .live-toast-bar {
+      background: linear-gradient(90deg, #064e3b, #047857);
+      border-bottom: 1px solid #34d399;
+      color: #ecfdf5;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     /* CONTAINERS & CARDS */
     .container { padding: 12px 14px; max-width: 640px; margin: auto; }
     .card {
@@ -464,6 +503,31 @@
       font-size: 13px;
     }
 
+    /* VOICE DOUBT HELPER BOX */
+    .voice-help-strip {
+      background: linear-gradient(135deg, #111b36, #1a1033);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .voice-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .voice-chip {
+      background: #091124;
+      border: 1px solid var(--gold);
+      color: #fde68a;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
     /* NAVI UPI QR SCANNER CARD */
     .navi-qr-card {
       background: #ffffff;
@@ -498,7 +562,7 @@
       border-radius: 14px;
     }
 
-    /* MEDIA UPLOAD PICKER BOX */
+    /* MEDIA UPLOAD PICKER BOX & FULL UNCROPPED PHOTO DISPLAY */
     .media-upload-bar {
       display: flex;
       align-items: center;
@@ -525,11 +589,13 @@
     }
     .post-media-preview {
       width: 100%;
-      max-height: 260px;
-      object-fit: cover;
+      max-height: 420px;
+      object-fit: contain;
+      background: #03060d;
       border-radius: 9px;
       margin-top: 6px;
       border: 1px solid var(--border);
+      display: block;
     }
 
     .row-card {
@@ -537,7 +603,32 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .pinned-post-card {
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(145deg, #10172b, #070c18);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.18);
+    }
+
+    /* FOOD RECIPE ACCORDION & STEPS */
+    .recipe-img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 9px;
+      margin: 6px 0;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .recipe-steps-box {
+      background: #040710;
+      border-left: 3px solid var(--gold);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-top: 7px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #e2e8f0;
     }
 
     /* KIDS AUDIO BOARD */
@@ -596,15 +687,6 @@
     }
     .s-val { font-size: 18px; font-weight: 900; color: var(--cyan); }
     .s-lbl { font-size: 11px; color: var(--muted); }
-
-    .lock-panel {
-      background: rgba(255, 0, 85, 0.1);
-      border: 1px dashed #ff0055;
-      border-radius: 10px;
-      padding: 14px;
-      text-align: center;
-      margin-top: 8px;
-    }
 
     /* BOTTOM NAV */
     .bottom-bar {
@@ -671,9 +753,17 @@
           <div class="boss-badge">MY BOSS: MUHAMMED ADHIL • <span id="cloudStatusDot" style="color:#34d399;">● LIVE CLOUD</span></div>
         </div>
       </div>
-      <div class="clock-3d-panel">
-        <div class="clock-3d-time" id="uiTime">00:00:00 AM</div>
-        <div class="clock-3d-date" id="uiDate">Loading...</div>
+
+      <div class="header-right-tools">
+        <!-- LIVE NOTIFICATION BELL BUTTON -->
+        <button class="notif-bell-btn" onclick="openNotificationsPanel()" title="Live Notifications">
+          🔔<span id="topNotifCount" class="notif-dot-badge">0</span>
+        </button>
+
+        <div class="clock-3d-panel">
+          <div class="clock-3d-time" id="uiTime">00:00:00 AM</div>
+          <div class="clock-3d-date" id="uiDate">Loading...</div>
+        </div>
       </div>
     </div>
 
@@ -803,12 +893,18 @@
     </div>
   </div>
 
+  <!-- LIVE INSTANT NOTIFICATION BAR -->
+  <div id="liveToastBar" class="live-toast-bar hidden">
+    <span id="liveToastText">🔔 പുതിയ അപ്‌ഡേറ്റ് വന്നിട്ടുണ്ട്!</span>
+    <button class="btn btn-sm btn-gold" onclick="document.getElementById('liveToastBar').classList.add('hidden')">OK</button>
+  </div>
+
   <!-- LOGIN / REGISTER -->
   <div id="loginBox" class="container">
     <div class="card">
       <div class="sec-head">BAZAARO അക്കൗണ്ട് ലോഗിൻ / രജിസ്റ്റർ</div>
       <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-        ആദ്യ 3 മാസം സൗജന്യം (Free Trial). ശേഷം പ്രതിമാസം ₹1 മാത്രം.
+        ആദ്യ 3 മാസം സൗജന്യം (Free Trial). ശേഷം പ്രതിമാസം ₹1 മാത്രം. എല്ലാവർക്കും പബ്ലിക് ആയി ഫോട്ടോകളും വീഡിയോകളും കാണാം.
       </p>
       <label style="font-size:12px;">നിങ്ങളുടെ പേര് (Full Name)</label>
       <input type="text" id="regName" placeholder="ഉദാ: Muhammed Adhil" />
@@ -824,7 +920,7 @@
     <!-- 1. HOME / SUPER HUB -->
     <div id="pageHome">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span style="font-size:11px;color:#34d399;font-weight:800;">🛡️ 3-Month Free Trial • Firebase Real-Time</span>
+        <span style="font-size:11px;color:#34d399;font-weight:800;">🌐 100% Public Live • 3-Month Free Trial</span>
         <select id="langPicker" style="width:auto;margin:0;padding:4px 8px;font-size:11px;" onchange="alert('Language changed to: ' + this.options[this.selectedIndex].text)">
           <option value="ml">മലയാളം</option>
           <option value="en">English</option>
@@ -833,6 +929,20 @@
           <option value="kn">ಕನ್ನಡ</option>
           <option value="ar">العربية</option>
         </select>
+      </div>
+
+      <!-- VOICE DOUBT HELPER FOR USERS (സംശയങ്ങൾക്കുള്ള വോയിസ് സഹായി) -->
+      <div class="voice-help-strip">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:11.5px;font-weight:900;color:var(--cyan);">🎙️ സംശയങ്ങൾക്കുള്ള വോയിസ് സഹായി (Voice Guide):</span>
+          <button class="btn btn-sm btn-danger" onclick="window.speechSynthesis && window.speechSynthesis.cancel()">🔇 Stop</button>
+        </div>
+        <div class="voice-chips">
+          <button class="voice-chip" onclick="speakOut('ബസാറോ സൂപ്പർ ആപ്പിലേക്ക് സ്വാഗതം. ഇതിൽ എല്ലാവർക്കും പബ്ലിക് ആയി ഫോട്ടോകളും വീഡിയോകളും റീൽസും വാർത്തകളും കാണാനും പോസ്റ്റ് ചെയ്യാനും സാധിക്കും. ഫോളോ ചെയ്യാതെ തന്നെ എല്ലാവരുടെയും പോസ്റ്റുകൾ കാണാം.', 'ml-IN')">🔊 ആപ്പ് എങ്ങനെ ഉപയോഗിക്കാം?</button>
+          <button class="voice-chip" onclick="speakOut('ഫോട്ടോയോ വീഡിയോയോ ഇടാൻ താഴെ കാണുന്ന ഫോട്ടോ അല്ലെങ്കിൽ വീഡിയോ ബട്ടണിൽ തൊട്ട് ഫയൽ തിരഞ്ഞെടുക്കുക. ശേഷം കാറ്റഗറി തിരഞ്ഞെടുത്ത് പബ്ലിഷ് ബട്ടൺ അമർത്തുക. നിങ്ങൾ ഇട്ട പോസ്റ്റുകൾ നിങ്ങൾക്ക് മാത്രം എഡിറ്റ് ചെയ്യാനും ഡിലീറ്റ് ചെയ്യാനും സാധിക്കും.', 'ml-IN')">🔊 ഫോട്ടോ & വീഡിയോ എങ്ങനെ ഇടാം?</button>
+          <button class="voice-chip" onclick="speakOut('ബസാറോ ആപ്പ് ആദ്യത്തെ മൂന്ന് മാസം പൂർണ്ണമായും സൗജന്യമാണ്. അതിനുശേഷം പ്രതിമാസം ഒരു രൂപ മാത്രമാണ് നിരക്ക്. പേ ആൻഡ് ക്യൂ ആർ വിഭാഗത്തിൽ പോയി നവി യുപിഐ ക്യൂ ആർ സ്കാൻ ചെയ്തോ 9778197726 അറ്റ് നവി ആക്സിസ് എന്ന ഐഡിയിലേക്കോ പണമടയ്ക്കാം.', 'ml-IN')">🔊 ₹1 സബ്‌സ്ക്രിപ്ഷൻ & പേയ്‌മെന്റ്</button>
+          <button class="voice-chip" onclick="speakOut('വെബ്‌സൈറ്റ് നിർമ്മാണം, ആപ്പ് നിർമ്മാണം, എഐ വീഡിയോ, പോസ്റ്ററുകൾ, ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവയ്ക്കായി 9778197726 അല്ലെങ്കിൽ 7012253516 എന്നീ നമ്പറുകളിൽ ഏഥർ എഐ ക്രിയേറ്റീവുമായി ബന്ധപ്പെടുക.', 'ml-IN')">🔊 Aether AI സേവനങ്ങൾ</button>
+        </div>
       </div>
 
       <!-- ALL 10 CATEGORIES GRID -->
@@ -849,11 +959,11 @@
         <div class="cat-box" onclick="selectCategory('catPay', this)"><div class="cat-ico">💳</div><div class="cat-lbl">Pay & QR</div></div>
       </div>
 
-      <!-- HOME FEED CATEGORY -->
+      <!-- HOME FEED CATEGORY (100% PUBLIC LIVE FEED) -->
       <div id="catFeedHome" class="cat-panel">
         <div class="card">
-          <div class="sec-head">✍️ പുതിയ ഫോട്ടോ / വീഡിയോ / പോസ്റ്റ് ഇടുക</div>
-          <textarea id="newPostText" rows="2" placeholder="നിങ്ങളുടെ പോസ്റ്റ്, പരസ്യം അല്ലെങ്കിൽ വിശേഷങ്ങൾ എഴുതുക..."></textarea>
+          <div class="sec-head">✍️ പുതിയ ഫോട്ടോ / വീഡിയോ / വാർത്ത ചേർക്കുക (Create Project / Post)</div>
+          <textarea id="newPostText" rows="2" placeholder="നിങ്ങളുടെ പോസ്റ്റ്, പരസ്യം, വാർത്ത അല്ലെങ്കിൽ പ്രോജക്റ്റ് വിവരങ്ങൾ എഴുതുക..."></textarea>
 
           <div class="media-upload-bar">
             <label class="upload-label-btn">
@@ -866,17 +976,17 @@
           <div id="liveMediaPreviewWrap" class="hidden" style="margin-bottom:9px;"></div>
 
           <select id="newPostCat">
-            <option value="General">General / News</option>
-            <option value="Shopping">Shopping & Deals</option>
-            <option value="Vehicles">Vehicles & Heavy Trucks</option>
-            <option value="Food">Food & Catering</option>
-            <option value="Reels">Reels & AI Videos</option>
-            <option value="Jobs">Jobs & Services</option>
+            <option value="General">General / News (പൊതു വാർത്തകൾ)</option>
+            <option value="Shopping">Shopping & Deals (ഷോപ്പിംഗ്)</option>
+            <option value="Vehicles">Vehicles & Heavy Trucks (വാഹനങ്ങൾ)</option>
+            <option value="Food">Food & Catering (ഭക്ഷണം)</option>
+            <option value="Reels">Reels & AI Videos (വീഡിയോ & റീൽസ്)</option>
+            <option value="Jobs">Jobs & Projects (ജോലി & പ്രോജക്റ്റുകൾ)</option>
           </select>
-          <button class="btn" style="width:100%;" onclick="addPost()">പ്രസിദ്ധീകരിക്കുക (Publish Live)</button>
+          <button class="btn" style="width:100%;" onclick="addPost()">🚀 എല്ലാവർക്കുമായി പ്രസിദ്ധീകരിക്കുക (Publish Publicly)</button>
         </div>
 
-        <div class="sec-head" style="color:var(--gold);">📰 ലൈവ് ഫോട്ടോ & വീഡിയോ പോസ്റ്റുകൾ (ഉടമയ്ക്ക് മാത്രം Edit/Delete)</div>
+        <div class="sec-head" style="color:var(--gold);">🌐 എല്ലാവരുടെയും പബ്ലിക് ഫോട്ടോ & വീഡിയോ പോസ്റ്റുകൾ</div>
         <div id="homePostsList"></div>
       </div>
 
@@ -884,26 +994,41 @@
       <div id="catShopping" class="cat-panel hidden card">
         <div class="sec-head">
           <span>🛍️ Shopping & Local Stores</span>
-          <span style="font-size:11px;background:var(--gold);color:#000;padding:2px 8px;border-radius:99px;">🛒 Cart: <b id="cartCount">0</b></span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span style="font-size:11px;background:var(--gold);color:#000;padding:2px 8px;border-radius:99px;">🛒 Cart: <b id="cartCount">0</b></span>
+            <button class="btn btn-sm" onclick="quickCreateInCategory('Shopping')">+ Create Product</button>
+          </div>
         </div>
         <div id="shoppingList"></div>
       </div>
 
       <!-- VEHICLES & HEAVY TRUCKS CATEGORY -->
       <div id="catVehicles" class="cat-panel hidden card">
-        <div class="sec-head">🚛 Vehicles & Heavy Trucks</div>
+        <div class="sec-head">
+          <span>🚛 Vehicles & Heavy Trucks</span>
+          <button class="btn btn-sm" onclick="quickCreateInCategory('Vehicles')">+ Create Vehicle Post</button>
+        </div>
         <div id="vehiclesList"></div>
       </div>
 
-      <!-- FOOD & 5 KERALA RECIPES -->
+      <!-- FOOD & 10 FULL KERALA + ARABIAN RECIPES -->
       <div id="catFood" class="cat-panel hidden card">
-        <div class="sec-head">🍛 Kerala Food & 5 Special Recipes</div>
+        <div class="sec-head">
+          <span>🍛 10 Special Food Recipes (ചേരുവകളും ഉണ്ടാക്കുന്ന വിധവും)</span>
+          <button class="btn btn-sm" onclick="quickCreateInCategory('Food')">+ Post Food</button>
+        </div>
+        <p style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">
+          ഓരോ വിഭവത്തിന്റെയും ഫോട്ടോയും ചേരുവകളും ഉണ്ടാക്കുന്ന പൂർണ്ണ വിവരങ്ങളും താഴെ കാണാം (ശബ്ദത്തിൽ കേൾക്കാനും സാധിക്കും):
+        </p>
         <div id="foodRecipesBox"></div>
       </div>
 
       <!-- REELS & VIDEOS CATEGORY -->
       <div id="catReels" class="cat-panel hidden card">
-        <div class="sec-head">🎬 Reels & AI Videos</div>
+        <div class="sec-head">
+          <span>🎬 Public Reels & AI Videos</span>
+          <button class="btn btn-sm" onclick="quickCreateInCategory('Reels')">+ Create Video / Reel</button>
+        </div>
         <div id="reelsList"></div>
       </div>
 
@@ -947,9 +1072,12 @@
         <button class="btn" style="width:100%;" onclick="alert('റീചാർജ് അപേക്ഷ സ്വീകരിച്ചു! Pay & QR വഴി പണമടയ്ക്കാം.')">Proceed to Recharge</button>
       </div>
 
-      <!-- LOCAL JOBS & HEALTH TRACKER -->
+      <!-- LOCAL JOBS, PROJECTS & HEALTH TRACKER -->
       <div id="catJobs" class="cat-panel hidden card">
-        <div class="sec-head">💼 Local Jobs & Health Tracker</div>
+        <div class="sec-head">
+          <span>💼 Create Project, Jobs & Health Tracker</span>
+          <button class="btn btn-sm" onclick="quickCreateInCategory('Jobs')">+ Create Project / Job</button>
+        </div>
         <div class="row-card">
           <strong>💧 Daily Health & Water Reminder</strong>
           <p style="font-size:12px;color:#34d399;margin-top:4px;">ഇന്നത്തെ ലക്ഷ്യം: 8 ഗ്ലാസ് വെള്ളം കുടിക്കുക & 30 മിനിറ്റ് നടക്കുക.</p>
@@ -964,7 +1092,6 @@
           3 മാസത്തെ സൗജന്യ ട്രയലിന് ശേഷമുള്ള ₹1 സബ്‌സ്ക്രിപ്ഷനും ബുക്കുകൾക്കും താഴെ കാണുന്ന QR സ്കാൻ ചെയ്തോ UPI ID വഴിയോ പണമടയ്ക്കാം:
         </p>
 
-        <!-- NAVI UPI QR SCANNER CARD -->
         <div class="navi-qr-card">
           <div class="navi-brand-head">
             <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:#10b981;color:#fff;border-radius:6px;font-weight:900;font-size:16px;">n</span>
@@ -995,28 +1122,26 @@
       </div>
     </div>
 
-    <!-- 2. ONLINE USERS, FOLLOW REQUESTS & ACCEPT -->
+    <!-- 2. PUBLIC COMMUNITY, NOTIFICATIONS & FOLLOW -->
     <div id="pageFollow" class="hidden">
       <div class="card">
-        <div class="sec-head">🔔 Follow Requests <span id="reqCounter" class="pill-cnt">0</span></div>
-        <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">
-          നിങ്ങൾ Accept ചെയ്താൽ മാത്രമേ മറ്റുള്ളവർക്ക് നിങ്ങളുടെ Followers എണ്ണം, Posts എണ്ണം, ഫോട്ടോ/വീഡിയോ പോസ്റ്റുകൾ, Message എന്നിവ കാണാൻ സാധിക്കുകയുള്ളൂ.
-        </p>
-        <div id="incomingReqBox"></div>
+        <div class="sec-head">🔔 Live Notifications & Activity Feed <span id="reqCounter" class="pill-cnt">0</span></div>
+        <div id="liveNotifListBox"></div>
       </div>
 
       <div class="card">
-        <div class="sec-head" style="color:var(--gold);">🟢 Online & Registered Users (Live)</div>
+        <div class="sec-head" style="color:var(--gold);">🌐 Public Users & Creators (എല്ലാവരുടെയും പ്രൊഫൈൽ കാണാം)</div>
         <div id="usersListContainer"></div>
       </div>
 
+      <!-- PUBLIC USER PROFILE VIEWER (100% OPEN TO EVERYONE) -->
       <div id="inspectProfileCard" class="card hidden" style="border-color:var(--cyan);"></div>
     </div>
 
-    <!-- 3. PRIVATE MESSAGES -->
+    <!-- 3. PUBLIC / DIRECT MESSAGES -->
     <div id="pageMessages" class="hidden">
       <div class="card">
-        <div class="sec-head">💬 പ്രൈവറ്റ് മെസ്സേജുകൾ (Accepted Connections)</div>
+        <div class="sec-head">💬 ഡയറക്ട് മെസ്സേജുകൾ (Direct Chat)</div>
         <select id="msgRecipient" onchange="renderMessages()"></select>
         <div id="msgHistoryBox" style="background:#040710;border:1px solid var(--border);border-radius:10px;padding:10px;height:210px;overflow-y:auto;margin-bottom:8px;"></div>
         <div style="display:flex;gap:6px;">
@@ -1061,8 +1186,8 @@
 
   <!-- BOTTOM NAVIGATION -->
   <div id="bottomBar" class="bottom-bar hidden">
-    <button class="tab-btn active" onclick="switchPage('Home', this)">🏠<span>Home & Categories</span></button>
-    <button class="tab-btn" onclick="switchPage('Follow', this)">👥<span>Online & Follow</span></button>
+    <button class="tab-btn active" onclick="switchPage('Home', this)">🏠<span>Home & Feed</span></button>
+    <button class="tab-btn" onclick="switchPage('Follow', this)">🌐<span>Users & Alerts</span></button>
     <button class="tab-btn" onclick="switchPage('Messages', this)">💬<span>Messages</span></button>
     <button class="tab-btn" onclick="switchPage('Profile', this)">👤<span>My Profile</span></button>
   </div>
@@ -1190,13 +1315,13 @@
           const img = new Image();
           img.onload = function() {
             const canvas = document.createElement('canvas');
-            const maxW = 680;
+            const maxW = 720;
             const scale = Math.min(1, maxW / img.width);
             canvas.width = img.width * scale;
             canvas.height = img.height * scale;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            pendingMediaData = canvas.toDataURL('image/jpeg', 0.72);
+            pendingMediaData = canvas.toDataURL('image/jpeg', 0.78);
             pendingMediaType = 'image';
             const wrap = document.getElementById('liveMediaPreviewWrap');
             wrap.classList.remove('hidden');
@@ -1256,23 +1381,99 @@
       reader.readAsDataURL(file);
     }
 
+    function quickCreateInCategory(catValue) {
+      selectCategory('catFeedHome', document.querySelectorAll('.cat-box')[0]);
+      document.getElementById('newPostCat').value = catValue;
+      document.getElementById('newPostText').focus();
+    }
+
     // ==========================================
-    // 5. FOOD RECIPES & KIDS MULTI-LANGUAGE AUDIO
+    // 5. 10 FULL KERALA & ARABIAN FOOD RECIPES WITH PHOTOS & STEPS
     // ==========================================
     const KERALA_RECIPES = [
-      { name: '1. Malabar Chicken Biryani (ചിക്കൻ ബിരിയാണി)', info: 'കൈമ അരി, മസാലയിൽ വേവിച്ച ചിക്കൻ, നെയ്യ്, വറുത്ത ഉള്ളി എന്നിവ ചേർത്ത തനത് മലബാർ ബിരിയാണി.' },
-      { name: '2. Arabian Kuzhi Mandi (കുഴി മന്തി)', info: 'ബസ്മതി റൈസും സ്മോക്കി ചിക്കനും മയോണൈസും തക്കാളി ചട്ണിയും ചേർന്ന സ്പെഷ്യൽ മന്തി.' },
-      { name: '3. Charcoal Alfaham Chicken (അൽഫാം ചിക്കൻ)', info: 'പ്രത്യേക അറബിക് മസാല പുരട്ടി കനലിൽ ചുട്ടെടുത്ത രുചികരമായ അൽഫാം.' },
-      { name: '4. Kerala Chicken Pollichathu (ചിക്കൻ പൊള്ളിച്ചത്)', info: 'വാഴയിലയിൽ തേങ്ങാപ്പാലും കുരുമുളകും ചേർത്ത് പൊള്ളിച്ചെടുത്ത നാടൻ വിഭവം.' },
-      { name: '5. Fresh Fruit Juices & Shakes (ജ്യൂസ് & ഷേക്ക്)', info: 'പൈനാപ്പിൾ, മാംഗോ, ഷാർജ ഷേക്ക് എന്നിവ തണുപ്പോടെ തയ്യാറാക്കാം.' }
+      {
+        name: '1. Malabar Dum Chicken Biryani (മലബാർ ചിക്കൻ ദം ബിരിയാണി)',
+        img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80',
+        ingredients: 'കൈമ/ജീരകശാല അരി - 2 കപ്പ്, ചിക്കൻ - 1 കിലോ, സവാള - 4 എണ്ണം, തക്കാളി - 2 എണ്ണം, ഇഞ്ചി-വെളുത്തുള്ളി പേസ്റ്റ് - 2 ടേബിൾസ്പൂൺ, തൈര് - ½ കപ്പ്, നെയ്യ്, ഗരം മസാല, മല്ലിയില, പുതിനയില, അണ്ടിപ്പരിപ്പ്, മുന്തിരി.',
+        steps: '1) ചിക്കനിൽ തൈര്, ഇഞ്ചി-വെളുത്തുള്ളി പേസ്റ്റ്, മഞ്ഞൾപ്പൊടി, മല്ലിപ്പൊടി, ഗരം മസാല, ഉപ്പ് എന്നിവ പുരട്ടി 30 മിനിറ്റ് വെക്കുക. 2) നെയ്യിൽ സവാള ഗോൾഡൻ ബ്രൗൺ നിറത്തിൽ വറുത്ത് കോരുക. 3) അതേ നെയ്യിൽ മസാല പുരട്ടിയ ചിക്കനും തക്കാളിയും ചേർത്ത് നന്നായി വേവിച്ച് മസാല തയ്യാറാക്കുക. 4) അരി ഏലയ്ക്ക, ഗ്രാമ്പൂ, പട്ട എന്നിവ ഇട്ട് 90% വേവിച്ച് ഊറ്റിയെടുക്കുക. 5) വലിയ പാത്രത്തിൽ ചിക്കൻ മസാലയ്ക്ക് മുകളിൽ ചോറും വറുത്ത സവാളയും മല്ലിയിലയും നെയ്യും ലെയറുകളായി ഇട്ട് അടച്ചുവെച്ച് 15 മിനിറ്റ് ചെറുതീയിൽ ദം ചെയ്ത് എടുക്കുക.'
+      },
+      {
+        name: '2. Arabian Kuzhi Mandi (അറേബ്യൻ കുഴി മന്തി)',
+        img: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=700&q=80',
+        ingredients: 'ബസ്മതി അരി - 2 കപ്പ്, വലിയ കഷ്ണങ്ങളാക്കിയ ചിക്കൻ - 1 കിലോ, മന്തി മസാല - 2 ടേബിൾസ്പൂൺ, ഉണക്ക നാരങ്ങ (Loomi) - 2 എണ്ണം, വെളുത്തുള്ളി - 6 അല്ലി, സൺഫ്ലവർ ഓയിൽ - ½ കപ്പ്, ചിക്കൻ സ്റ്റോക്ക് ക്യൂബ് - 2 എണ്ണം, കനൽ (Charcoal).',
+        steps: '1) ചിക്കനിൽ മന്തി മസാല, ഉപ്പ്, അല്പം ഓയിൽ, ഫുഡ് കളർ എന്നിവ പുരട്ടി 1 മണിക്കൂർ വെക്കുക. 2) കുക്കറിലോ വലിയ പാത്രത്തിലോ ഓയിൽ ഒഴിച്ച് ഉണക്ക നാരങ്ങ, ഏലയ്ക്ക, കുരുമുളക്, ചിക്കൻ എന്നിവ ഇട്ട് വേവിക്കുക. 3) വെന്ത ചിക്കൻ മാറ്റി ഓവനിലോ പാനിലോ ഇട്ട് ചെറുതായി മൊരിച്ചെടുക്കുക. 4) ചിക്കൻ വെന്ത വെള്ളത്തിൽ കുതിർത്ത ബസ്മതി അരി ഇട്ട് വേവിച്ചെടുക്കുക. 5) ചോറിന് മുകളിൽ ചിക്കൻ വെച്ച് നടുവിൽ ഒരു ചെറിയ പാത്രത്തിൽ കത്തുന്ന കനലും അല്പം നെയ്യും ഒഴിച്ച് 10 മിനിറ്റ് മൂടിവെച്ച് സ്മോക്കി മന്തി തയ്യാറാക്കുക.'
+      },
+      {
+        name: '3. Charcoal Alfaham Chicken (ചാർക്കോൾ അൽഫാം ചിക്കൻ)',
+        img: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=700&q=80',
+        ingredients: 'ചിക്കൻ - 1 കിലോ (വലിയ കഷ്ണങ്ങൾ), തക്കാളി - 2, സവാള - 1, ഇഞ്ചി-വെളുത്തുള്ളി - 2 ടേബിൾസ്പൂൺ, പച്ചമുളക് - 4, കുരുമുളകുപൊടി - 1 ടേബിൾസ്പൂൺ, നാരങ്ങാനീര് - 2 ടേബിൾസ്പൂൺ, തൈര് - 3 ടേബിൾസ്പൂൺ, ഒലിവ് ഓയിൽ.',
+        steps: '1) തക്കാളി, സവാള, ഇഞ്ചി, വെളുത്തുള്ളി, പച്ചമുളക്, മല്ലിയില എന്നിവ മിക്സിയിൽ നന്നായി അരച്ചെടുക്കുക. 2) ഇതിലേക്ക് തൈര്, നാരങ്ങാനീര്, കുരുമുളകുപൊടി, ജീരകപ്പൊടി, ഉപ്പ്, ഒലിവ് ഓയിൽ എന്നിവ ചേർത്ത് യോജിപ്പിക്കുക. 3) വരയിട്ട ചിക്കൻ കഷ്ണങ്ങളിൽ ഈ മസാല നന്നായി തേച്ചുപിടിപ്പിച്ച് 3 മണിക്കൂർ ഫ്രിഡ്ജിൽ വെക്കുക. 4) കനലിലോ ഗ്രിൽ പാനിലോ തിരിച്ചും മറിച്ചും ഇട്ട് ഓയിൽ ബ്രഷ് ചെയ്ത് 25-30 മിനിറ്റ് ചുട്ടെടുക്കുക.'
+      },
+      {
+        name: '4. Kerala Chicken Pollichathu (വാഴയിലയിൽ ചിക്കൻ പൊള്ളിച്ചത്)',
+        img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80',
+        ingredients: 'ചിക്കൻ - 750 ഗ്രാം, ചെറിയ ഉള്ളി - 1 കപ്പ്, തക്കാളി - 2, കട്ടിയുള്ള തേങ്ങാപ്പാൽ - 1 കപ്പ്, കാശ്മീരി മുളകുപൊടി - 2 ടേബിൾസ്പൂൺ, മല്ലിപ്പൊടി - 1.5 ടേബിൾസ്പൂൺ, കുരുമുളകുപൊടി - 1 ടീസ്പൂൺ, കറിവേപ്പില, വെളിച്ചെണ്ണ, വാഴയില.',
+        steps: '1) മുളകുപൊടി, മഞ്ഞൾപ്പൊടി, ഉപ്പ്, നാരങ്ങാനീര് എന്നിവ പുരട്ടിയ ചിക്കൻ വെളിച്ചെണ്ണയിൽ പകുതി വേവിൽ വറുത്തെടുക്കുക. 2) അതേ എണ്ണയിൽ ചെറിയ ഉള്ളി, ഇഞ്ചി, വെളുത്തുള്ളി, കറിവേപ്പില എന്നിവ വഴറ്റി മസാലപ്പൊടികളും തക്കാളിയും ചേർത്ത് വഴറ്റുക. 3) ഇതിലേക്ക് വറുത്ത ചിക്കനും തേങ്ങാപ്പാലും ഒഴിച്ച് ഗ്രേവി കുറുകുന്നത് വരെ വേവിക്കുക. 4) വാട്ടിയ വാഴയിലയിൽ ഈ ചിക്കൻ മസാല വെച്ച് പൊതിഞ്ഞ് ദോശക്കല്ലിൽ അല്പം വെളിച്ചെണ്ണ ഒഴിച്ച് ഇരുവശവും 5 മിനിറ്റ് പൊള്ളിച്ചെടുക്കുക.'
+      },
+      {
+        name: '5. Kerala Beef Roast & Porotta (നാടൻ ബീഫ് റോസ്റ്റും പൊറോട്ടയും)',
+        img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80',
+        ingredients: 'ബീഫ് - 1 കിലോ, സവാള - 3, ചെറിയ ഉള്ളി - 15 എണ്ണം, തേങ്ങാക്കൊത്ത് - ½ കപ്പ്, മുളകുപൊടി - 2 ടേബിൾസ്പൂൺ, മല്ലിപ്പൊടി - 2 ടേബിൾസ്പൂൺ, കുരുമുളകുപൊടി - 1.5 ടേബിൾസ്പൂൺ, ഗരം മസാല, കറിവേപ്പില, വെളിച്ചെണ്ണ.',
+        steps: '1) ബീഫ് കഷ്ണങ്ങൾ മഞ്ഞൾപ്പൊടി, മുളകുപൊടി, മല്ലിപ്പൊടി, ഇഞ്ചി-വെളുത്തുള്ളി, ഉപ്പ് എന്നിവ ചേർത്ത് കുക്കറിൽ 4-5 വിസിൽ വേവിച്ചെടുക്കുക. 2) ഉരുളിയിൽ വെളിച്ചെണ്ണ ഒഴിച്ച് തേങ്ങാക്കൊത്തും കറിവേപ്പിലയും വറുക്കുക. 3) സവാളയും ചെറിയ ഉള്ളിയും ചേർത്ത് ബ്രൗൺ നിറമാകുന്നത് വരെ നന്നായി വഴറ്റുക. 4) വേവിച്ച ബീഫും കുരുമുളകുപൊടിയും ഗരം മസാലയും ചേർത്ത് വെള്ളം വറ്റി നല്ല കറുത്ത നിറത്തിൽ റോസ്റ്റ് ആകുന്നത് വരെ വരട്ടിയെടുക്കുക.'
+      },
+      {
+        name: '6. Karimeen Pollichathu (കുട്ടനാടൻ കരിമീൻ പൊള്ളിച്ചത്)',
+        img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80',
+        ingredients: 'കരിമീൻ - 2 എണ്ണം (വലുത്), ചെറിയ ഉള്ളി - 20 എണ്ണം, തക്കാളി - 1, ഇഞ്ചി-വെളുത്തുള്ളി ചതച്ചത് - 1.5 ടേബിൾസ്പൂൺ, തേങ്ങാപ്പാൽ - ½ കപ്പ്, കാശ്മീരി മുളകുപൊടി - 2 ടേബിൾസ്പൂൺ, കുരുമുളകുപൊടി, കറിവേപ്പില, വാഴയില.',
+        steps: '1) വൃത്തിയാക്കി വരയിട്ട കരിമീനിൽ മുളകുപൊടി, മഞ്ഞൾപ്പൊടി, കുരുമുളകുപൊടി, നാരങ്ങാനീര്, ഉപ്പ് എന്നിവ പുരട്ടി വെളിച്ചെണ്ണയിൽ ഇരുവശവും ചെറുതായി വറുത്തെടുക്കുക. 2) ചട്ടിയിൽ ചെറിയ ഉള്ളി, ഇഞ്ചി, വെളുത്തുള്ളി, തക്കാളി, മസാലപ്പൊടികൾ എന്നിവ വഴറ്റി തേങ്ങാപ്പാൽ ഒഴിച്ച് കുറുക്കുക. 3) വാഴയിലയിൽ പകുതി മസാല വെച്ച് അതിന് മുകളിൽ കരിമീനും ബാക്കി മസാലയും വെച്ച് ഇല കെട്ടുക. 4) തവയിൽ അല്പം വെളിച്ചെണ്ണ ഒഴിച്ച് 10 മിനിറ്റ് ചെറുതീയിൽ പൊള്ളിച്ചെടുക്കുക.'
+      },
+      {
+        name: '7. Kerala Fish Molee (കേരള ഫിഷ് മോളി)',
+        img: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=700&q=80',
+        ingredients: 'നെയ്മീൻ (King Fish) - 500 ഗ്രാം, ഒന്നാം പാൽ - 1 കപ്പ്, രണ്ടാം പാൽ - 2 കപ്പ്, സവാള - 2, പച്ചമുളക് - 5 (നെടുകെ കീറിയത്), ഇഞ്ചി നീളത്തിൽ അരിഞ്ഞത്, തക്കാളി - 1 (വട്ടത്തിൽ അരിഞ്ഞത്), കറിവേപ്പില, വെളിച്ചെണ്ണ.',
+        steps: '1) മീൻ കഷ്ണങ്ങളിൽ മഞ്ഞൾപ്പൊടി, കുരുമുളകുപൊടി, നാരങ്ങാനീര്, ഉപ്പ് എന്നിവ പുരട്ടി വെളിച്ചെണ്ണയിൽ പകുതി വേവിൽ വറുത്തെടുക്കുക. 2) മൺചട്ടിയിൽ വെളിച്ചെണ്ണ ഒഴിച്ച് ഇഞ്ചി, വെളുത്തുള്ളി, പച്ചമുളക്, സവാള, കറിവേപ്പില എന്നിവ വഴറ്റുക (ബ്രൗൺ നിറമാകരുത്). 3) രണ്ടാം പാൽ ഒഴിച്ച് തിളപ്പിക്കുക. 4) വറുത്ത മീൻ കഷ്ണങ്ങൾ ഇതിലേക്ക് ഇട്ട് 5 മിനിറ്റ് വേവിച്ച ശേഷം തക്കാളി കഷ്ണങ്ങളും ഒന്നാം പാലും ഒഴിച്ച് ചെറുതായി ചൂടാക്കി തീ അണയ്ക്കുക.'
+      },
+      {
+        name: '8. Vellayappam & Kerala Chicken Stew (വെള്ളയപ്പവും ചിക്കൻ സ്റ്റൂവും)',
+        img: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=80',
+        ingredients: 'ചിക്കൻ - 500 ഗ്രാം, ഉരുളക്കിഴങ്ങ് - 2, ക്യാരറ്റ് - 1, സവാള - 2, പച്ചമുളക് - 4, ഇഞ്ചി, ഏലയ്ക്ക, ഗ്രാമ്പൂ, പട്ട, ഒന്നാം പാൽ - 1 കപ്പ്, രണ്ടാം പാൽ - 1.5 കപ്പ്, കുരുമുളകുപൊടി.',
+        steps: '1) ചട്ടിയിൽ വെളിച്ചെണ്ണ ചൂടാക്കി ഏലയ്ക്ക, ഗ്രാമ്പൂ, പട്ട എന്നിവ മൂപ്പിക്കുക. 2) സവാള, ഇഞ്ചി, പച്ചമുളക്, കറിവേപ്പില എന്നിവ വഴറ്റുക. 3) ചിക്കൻ കഷ്ണങ്ങളും ഉരുളക്കിഴങ്ങും ക്യാരറ്റും ഉപ്പും രണ്ടാം പാലും ചേർത്ത് നന്നായി വേവിക്കുക. 4) കഷ്ണങ്ങൾ വെന്തുടഞ്ഞ് ഗ്രേവി കുറുകുമ്പോൾ കുരുമുളകുപൊടിയും കട്ടിയുള്ള ഒന്നാം പാലും ചേർത്ത് തിള വരുന്നതിന് മുൻപ് വാങ്ങുക. ചൂട് വെള്ളയപ്പത്തിനൊപ്പം വിളമ്പാം.'
+      },
+      {
+        name: '9. Palada Payasam (മലബാർ പാലട പായസം)',
+        img: 'https://images.unsplash.com/photo-1605197161470-5d2a9af0ac7e?auto=format&fit=crop&w=700&q=80',
+        ingredients: 'പാൽ - 2 ലിറ്റർ, റൈസ് അട - 1 കപ്പ്, പഞ്ചസാര - 1.5 കപ്പ്, നെയ്യ് - 3 ടേബിൾസ്പൂൺ, ഏലയ്ക്കാപ്പൊടി - ½ ടീസ്പൂൺ, അണ്ടിപ്പരിപ്പ്, ഉണക്കമുന്തിരി.',
+        steps: '1) അട തിളച്ച വെള്ളത്തിൽ ഇട്ട് 15 മിനിറ്റ് വേവിച്ച ശേഷം തണുത്ത വെള്ളത്തിൽ നന്നായി കഴുകി ഊറ്റിയെടുക്കുക. 2) ഉരുളിയിൽ നെയ്യ് ഒഴിച്ച് വേവിച്ച അട 3 മിനിറ്റ് വഴറ്റുക. 3) ഇതിലേക്ക് 2 ലിറ്റർ പാൽ ഒഴിച്ച് ചെറുതീയിൽ ഇളക്കിക്കൊണ്ടിരിക്കുക. 4) പാൽ പകുതിയായി കുറുകി ഇളം പിങ്ക് നിറമാകുമ്പോൾ പഞ്ചസാര ചേർത്ത് 10 മിനിറ്റ് കൂടി കുറുക്കുക. 5) ഏലയ്ക്കാപ്പൊടിയും നെയ്യിൽ വറുത്ത അണ്ടിപ്പരിപ്പും മുന്തിരിയും ചേർത്ത് വിളമ്പാം.'
+      },
+      {
+        name: '10. Sharjah Shake & Fresh Pineapple Juice (ഷാർജ ഷേക്ക് & ഫ്രഷ് ജ്യൂസ്)',
+        img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80',
+        ingredients: 'തണുപ്പിച്ച് കട്ടിയാക്കിയ പാൽ - 2 കപ്പ്, ഞാലിപ്പൂവൻ പഴം - 3 എണ്ണം, ബൂസ്റ്റ്/ഹോർലിക്സ് - 3 ടേബിൾസ്പൂൺ, പഞ്ചസാര - 3 ടേബിൾസ്പൂൺ, വറുത്ത നിലക്കടല/അണ്ടിപ്പരിപ്പ്, വാനില ഐസ്ക്രീം - 2 സ്കൂപ്പ്.',
+        steps: '1) ഫ്രീസറിൽ വെച്ച് കട്ടിയാക്കിയ പാൽ ചെറുതായി പൊടിച്ച് മിക്സിയുടെ ജാറിലേക്ക് ഇടുക. 2) ഇതിലേക്ക് പഴം, പഞ്ചസാര, ബൂസ്റ്റ്, വറുത്ത നിലക്കടല എന്നിവ ചേർത്ത് നന്നായി അടിച്ചെടുക്കുക. 3) ഗ്ലാസിലേക്ക് ഒഴിച്ച് മുകളിൽ ഒരു സ്കൂപ്പ് വാനില ഐസ്ക്രീമും അല്പം ബൂസ്റ്റും നട്സും വിതറി തണുപ്പോടെ കുടിക്കാം.'
+      }
     ];
 
+    function toggleRecipeDetails(idx) {
+      const box = document.getElementById('recipeDetail_' + idx);
+      box.classList.toggle('hidden');
+    }
+
     function renderFoodSection() {
-      document.getElementById('foodRecipesBox').innerHTML = KERALA_RECIPES.map(r => `
+      document.getElementById('foodRecipesBox').innerHTML = KERALA_RECIPES.map((r, idx) => `
         <div class="row-card">
-          <strong>${r.name}</strong>
-          <p style="font-size:12px;color:var(--muted);margin:4px 0;">${r.info}</p>
-          <button class="btn btn-sm btn-outline" onclick="speakOut('${r.name}. ${r.info}', 'ml-IN')">🔊 വായിച്ചു കേൾക്കുക</button>
+          <strong style="font-size:14px;color:var(--gold);">${r.name}</strong>
+          <img src="${r.img}" alt="${r.name}" class="recipe-img" loading="lazy" />
+          <div style="font-size:12px;color:#cbd5e1;margin-top:4px;">
+            <b style="color:var(--cyan);">ചേരുവകൾ (Ingredients):</b> ${r.ingredients}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn btn-sm btn-gold" onclick="toggleRecipeDetails(${idx})">📖 ഉണ്ടാക്കുന്ന വിധം (Full Recipe)</button>
+            <button class="btn btn-sm btn-outline" onclick="speakOut('${r.name}. ചേരുവകൾ: ${r.ingredients}. ഉണ്ടാക്കുന്ന വിധം: ${r.steps}', 'ml-IN')">🔊 വായിച്ചു കേൾക്കുക</button>
+          </div>
+          <div id="recipeDetail_${idx}" class="recipe-steps-box hidden">
+            <strong style="color:var(--gold);display:block;margin-bottom:4px;">ഉണ്ടാക്കുന്ന വിധം (Step-by-Step):</strong>
+            ${r.steps}
+          </div>
         </div>
       `).join('');
     }
@@ -1314,8 +1515,12 @@
       if (el) el.classList.add('active-cat');
     }
 
+    function openNotificationsPanel() {
+      switchPage('Follow', document.querySelectorAll('.tab-btn')[1]);
+    }
+
     // ==========================================
-    // 6. REAL-TIME FIREBASE DATA LISTENERS
+    // 6. REAL-TIME PUBLIC FIREBASE LISTENERS (NO FOLLOW LOCK!)
     // ==========================================
     const BOSS_NUMBERS = ['9778197726', '7012253516'];
     let shoppingCartCount = 0;
@@ -1330,25 +1535,8 @@
     let cloudPostsMap = {};
     let cloudFollowsMap = {};
     let cloudChatsMap = {};
-
-    rtdb.ref('bazaaro/initialized').once('value', (snap) => {
-      if (!snap.exists()) {
-        rtdb.ref('bazaaro/users/9778197726').set({
-          phone: '9778197726',
-          name: 'MUHAMMED ADHIL (Boss)',
-          online: true
-        });
-        const initialBossPosts = {
-          1: { id: 1, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'General', text: 'BAZAARO സൂപ്പർ ആപ്പിലേക്ക് സ്വാഗതം! ആദ്യ 3 മാസം സൗജന്യം.', time: 'Today' },
-          2: { id: 2, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Reels', text: 'Aether AI Creative വഴി വെബ്‌സൈറ്റ്, ആപ്പ്, AI വീഡിയോ, പോസ്റ്റർ, മ്യൂസിക് എന്നിവ ചെയ്തു നൽകുന്നു.', time: 'Today' },
-          3: { id: 3, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Vehicles', text: 'BAZAARO Vehicles വിഭാഗത്തിൽ നിങ്ങളുടെ വാഹനങ്ങളുടെ വിവരങ്ങളും ഫോട്ടോകളും പോസ്റ്റ് ചെയ്യാം.', time: 'Today' },
-          4: { id: 4, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'Shopping', text: 'ലോക്കൽ കടകളുടെയും ഉൽപ്പന്നങ്ങളുടെയും ഫോട്ടോകളും പരസ്യങ്ങളും സൗജന്യമായി പോസ്റ്റ് ചെയ്യാം.', time: 'Today' },
-          5: { id: 5, ownerPhone: '9778197726', ownerName: 'MUHAMMED ADHIL (Boss)', cat: 'General', text: 'Follow Request Accept ചെയ്താൽ മാത്രമേ പ്രൊഫൈലും മെസ്സേജും തുറക്കുകയുള്ളൂ.', time: 'Today' }
-        };
-        rtdb.ref('bazaaro/posts').set(initialBossPosts);
-        rtdb.ref('bazaaro/initialized').set(true);
-      }
-    });
+    let cloudNotifsMap = {};
+    let initialLoadDone = false;
 
     rtdb.ref('bazaaro/users').on('value', (snap) => {
       cloudUsersMap = snap.val() || {};
@@ -1374,8 +1562,38 @@
       renderMessages();
     });
 
+    rtdb.ref('bazaaro/notifications').limitToLast(25).on('value', (snap) => {
+      cloudNotifsMap = snap.val() || {};
+      const list = Object.values(cloudNotifsMap).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      document.getElementById('topNotifCount').innerText = list.length;
+      document.getElementById('reqCounter').innerText = list.length;
+
+      if (initialLoadDone && list.length > 0 && me) {
+        const latest = list[0];
+        if (latest.actorPhone !== me.phone) {
+          document.getElementById('liveToastText').innerText = '🔔 ' + latest.msg;
+          document.getElementById('liveToastBar').classList.remove('hidden');
+        }
+      }
+      initialLoadDone = true;
+      renderAll();
+    });
+
+    function pushLiveNotification(msg) {
+      const ts = Date.now();
+      rtdb.ref('bazaaro/notifications/' + ts).set({
+        ts,
+        actorPhone: me ? me.phone : '',
+        msg,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+    }
+
     const getUsers = () => Object.values(cloudUsersMap);
-    const getPosts = () => Object.values(cloudPostsMap).sort((a, b) => b.id - a.id);
+    const getPosts = () => Object.values(cloudPostsMap).sort((a, b) => {
+      if ((b.pinned ? 1 : 0) !== (a.pinned ? 1 : 0)) return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+      return b.id - a.id;
+    });
     const getFollows = () => Object.values(cloudFollowsMap);
     const getChats = () => Object.values(cloudChatsMap).sort((a, b) => (a.ts || 0) - (b.ts || 0));
 
@@ -1396,6 +1614,7 @@
       rtdb.ref('bazaaro/users/' + phone + '/online').onDisconnect().set(false);
       me = userObj;
       localStorage.setItem('bz3_me', JSON.stringify(me));
+      pushLiveNotification(`${name} ഇപ്പോൾ BAZAARO-യിൽ ഓൺലൈൻ വന്നിട്ടുണ്ട്!`);
       renderAll();
     }
 
@@ -1412,7 +1631,7 @@
     }
 
     // ==========================================
-    // 7. CREATE, OWNER-ONLY EDIT & DELETE POSTS
+    // 7. CREATE (100% PUBLIC), OWNER-ONLY EDIT/DELETE & BOSS PIN
     // ==========================================
     function addPost() {
       const text = document.getElementById('newPostText').value.trim();
@@ -1427,11 +1646,20 @@
         text: text || '',
         mediaData: pendingMediaData || '',
         mediaType: pendingMediaType || '',
+        pinned: false,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
       rtdb.ref('bazaaro/posts/' + postId).set(postObj);
+      pushLiveNotification(`${me.name} പുതിയ ${pendingMediaType === 'video' ? 'വീഡിയോ' : (pendingMediaType === 'image' ? 'ഫോട്ടോ' : 'പോസ്റ്റ്')} (${cat}) പങ്കുവെച്ചു!`);
       document.getElementById('newPostText').value = '';
       clearSelectedMedia();
+    }
+
+    function togglePinPost(postId) {
+      if (!me || !BOSS_NUMBERS.includes(me.phone)) return;
+      const post = cloudPostsMap[postId];
+      if (!post) return;
+      rtdb.ref('bazaaro/posts/' + postId).update({ pinned: !post.pinned });
     }
 
     function editMyPost(postId) {
@@ -1460,6 +1688,7 @@
 
     function buildPostCardHTML(p, showCartBtn = false) {
       const isOwner = (me && p.ownerPhone === me.phone);
+      const isBoss = (me && BOSS_NUMBERS.includes(me.phone));
       let mediaHTML = '';
       if (p.mediaData && p.mediaType === 'image') {
         mediaHTML = `<img src="${p.mediaData}" class="post-media-preview" alt="Post Photo" />`;
@@ -1468,21 +1697,23 @@
       }
 
       return `
-        <div class="row-card">
+        <div class="row-card ${p.pinned ? 'pinned-post-card' : ''}">
+          ${p.pinned ? `<div style="font-size:10px;font-weight:900;color:var(--gold);margin-bottom:4px;">📌 PINNED PUBLIC POST</div>` : ''}
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <strong style="font-size:13px;color:var(--cyan);">${p.ownerName}</strong>
+            <strong style="font-size:13px;color:var(--cyan);cursor:pointer;" onclick="switchPage('Follow', document.querySelectorAll('.tab-btn')[1]);viewProfile('${p.ownerPhone}')">${p.ownerName}</strong>
             <span style="font-size:10px;color:var(--gold);background:var(--card2);padding:2px 6px;border-radius:5px;">${p.cat}</span>
           </div>
           ${p.text ? `<p style="font-size:13px;line-height:1.45;">${p.text}</p>` : ''}
           ${mediaHTML}
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-            <span style="font-size:10px;color:var(--muted);">${p.time}</span>
-            <div style="display:flex;gap:6px;align-items:center;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:6px;">
+            <span style="font-size:10px;color:var(--muted);">${p.time} • 🌐 Public</span>
+            <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+              ${isBoss ? `<button class="btn btn-sm btn-gold" onclick="togglePinPost(${p.id})">${p.pinned ? 'Unpin' : '📌 Pin'}</button>` : ''}
               ${showCartBtn ? `<button class="btn btn-sm btn-gold" onclick="addToCart()">+ Add to Cart</button>` : ''}
               ${isOwner ? `
                 <button class="btn btn-sm btn-outline" onclick="editMyPost(${p.id})">✏️ Edit</button>
                 <button class="btn btn-sm btn-danger" onclick="deleteMyPost(${p.id})">🗑️ Delete</button>
-              ` : `<span style="font-size:10px;color:var(--muted);">🔒 Read Only</span>`}
+              ` : `<button class="btn btn-sm btn-outline" onclick="openChat('${p.ownerPhone}')">💬 Chat</button>`}
             </div>
           </div>
         </div>
@@ -1490,86 +1721,66 @@
     }
 
     // ==========================================
-    // 8. FOLLOW, ACCEPT & PRIVATE PROFILE VIEW
+    // 8. PUBLIC FOLLOW & PUBLIC PROFILE VIEW (NO LOCKS!)
     // ==========================================
-    function sendFollow(targetPhone) {
+    function toggleFollowUser(targetPhone) {
       const key = me.phone + '_' + targetPhone;
-      rtdb.ref('bazaaro/follows/' + key).set({
-        from: me.phone,
-        to: targetPhone,
-        status: 'pending'
-      });
-    }
-
-    function acceptFollow(fromPhone) {
-      const key = fromPhone + '_' + me.phone;
-      rtdb.ref('bazaaro/follows/' + key).update({ status: 'accepted' });
-    }
-
-    function declineFollow(fromPhone) {
-      const key = fromPhone + '_' + me.phone;
-      rtdb.ref('bazaaro/follows/' + key).remove();
+      if (cloudFollowsMap[key]) {
+        rtdb.ref('bazaaro/follows/' + key).remove();
+      } else {
+        rtdb.ref('bazaaro/follows/' + key).set({
+          from: me.phone,
+          to: targetPhone,
+          status: 'following'
+        });
+        const target = cloudUsersMap[targetPhone];
+        pushLiveNotification(`${me.name} ഇപ്പോൾ ${target ? target.name : targetPhone}-നെ Follow ചെയ്യുന്നു!`);
+      }
     }
 
     function viewProfile(targetPhone) {
       const target = cloudUsersMap[targetPhone];
       if (!target) return;
       const follows = getFollows();
-      const rel = follows.find(f => f.from === me.phone && f.to === targetPhone);
-      const unlocked = (targetPhone === me.phone) || (rel && rel.status === 'accepted');
+      const isFollowing = follows.some(f => f.from === me.phone && f.to === targetPhone);
 
       const theirPosts = getPosts().filter(p => p.ownerPhone === targetPhone);
-      const followers = follows.filter(f => f.to === targetPhone && f.status === 'accepted').length;
-      const following = follows.filter(f => f.from === targetPhone && f.status === 'accepted').length;
+      const followers = follows.filter(f => f.to === targetPhone).length;
+      const following = follows.filter(f => f.from === targetPhone).length;
 
       const box = document.getElementById('inspectProfileCard');
       box.classList.remove('hidden');
 
-      if (!unlocked) {
-        box.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="color:var(--cyan);">${target.name}</strong>
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <div>
+            <strong style="color:var(--cyan);font-size:15px;">${target.name} 🌐</strong>
+            <div style="font-size:11px;color:#10b981;">Public Creator Profile</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            ${targetPhone !== me.phone ? `
+              <button class="btn btn-sm ${isFollowing ? 'btn-outline' : 'btn-gold'}" onclick="toggleFollowUser('${targetPhone}');viewProfile('${targetPhone}')">
+                ${isFollowing ? 'Following ✓' : '+ Follow'}
+              </button>
+              <button class="btn btn-sm" onclick="openChat('${targetPhone}')">💬 Message</button>
+            ` : ''}
             <button class="btn btn-sm btn-outline" onclick="document.getElementById('inspectProfileCard').classList.add('hidden')">Close</button>
           </div>
-          <div class="lock-panel">
-            <div style="font-size:22px;">🔒</div>
-            <div style="font-weight:800;margin-top:4px;">പ്രൈവറ്റ് അക്കൗണ്ട്</div>
-            <p style="font-size:12px;color:var(--muted);margin:6px 0 10px;">
-              ${target.name} നിങ്ങളുടെ Follow Request Accept ചെയ്താൽ മാത്രമേ Followers എണ്ണം, Posts എണ്ണം, ഫോട്ടോ/വീഡിയോ പോസ്റ്റുകൾ, Message എന്നിവ കാണാൻ സാധിക്കുകയുള്ളൂ.
-            </p>
-            ${rel && rel.status === 'pending'
-              ? `<button class="btn btn-sm btn-outline" disabled>Requested (Accept കാത്തിരിക്കുന്നു)</button>`
-              : `<button class="btn btn-sm" onclick="sendFollow('${targetPhone}');viewProfile('${targetPhone}')">+ Follow Request അയക്കുക</button>`
-            }
-          </div>
-        `;
-      } else {
-        box.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div>
-              <strong style="color:var(--cyan);">${target.name} ✅</strong>
-              <div style="font-size:11px;color:#10b981;">Accepted Friend</div>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-sm" onclick="openChat('${targetPhone}')">💬 Message</button>
-              <button class="btn btn-sm btn-outline" onclick="document.getElementById('inspectProfileCard').classList.add('hidden')">Close</button>
-            </div>
-          </div>
-          <div class="stats-row">
-            <div><div class="s-val">${theirPosts.length}</div><div class="s-lbl">Posts</div></div>
-            <div><div class="s-val">${followers}</div><div class="s-lbl">Followers</div></div>
-            <div><div class="s-val">${following}</div><div class="s-lbl">Following</div></div>
-          </div>
-          ${theirPosts.length === 0
-            ? `<p style="font-size:12px;color:var(--muted);">ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ചെയ്തിട്ടില്ല.</p>`
-            : theirPosts.map(p => buildPostCardHTML(p)).join('')
-          }
-        `;
-      }
+        </div>
+        <div class="stats-row">
+          <div><div class="s-val">${theirPosts.length}</div><div class="s-lbl">Posts</div></div>
+          <div><div class="s-val">${followers}</div><div class="s-lbl">Followers</div></div>
+          <div><div class="s-val">${following}</div><div class="s-lbl">Following</div></div>
+        </div>
+        ${theirPosts.length === 0
+          ? `<p style="font-size:12px;color:var(--muted);">ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ചെയ്തിട്ടില്ല.</p>`
+          : theirPosts.map(p => buildPostCardHTML(p)).join('')
+        }
+      `;
     }
 
     // ==========================================
-    // 9. REAL-TIME PRIVATE MESSAGES
+    // 9. DIRECT PRIVATE MESSAGES (OPEN TO ALL USERS)
     // ==========================================
     function openChat(phone) {
       switchPage('Messages', document.querySelectorAll('.tab-btn')[2]);
@@ -1580,7 +1791,7 @@
     function sendMsg() {
       const to = document.getElementById('msgRecipient').value;
       const text = document.getElementById('msgTextInput').value.trim();
-      if (!to) return alert('ചാറ്റ് ചെയ്യാൻ ഒരു സുഹൃത്തിനെ തിരഞ്ഞെടുക്കുക!');
+      if (!to) return alert('ചാറ്റ് ചെയ്യാൻ ഒരാളെ തിരഞ്ഞെടുക്കുക!');
       if (!text) return;
       const ts = Date.now();
       rtdb.ref('bazaaro/chats/' + ts).set({
@@ -1598,7 +1809,7 @@
       const to = document.getElementById('msgRecipient').value;
       const box = document.getElementById('msgHistoryBox');
       if (!to) {
-        box.innerHTML = `<div style="font-size:12px;color:var(--muted);text-align:center;margin-top:75px;">മുകളിൽ നിന്ന് Accept ചെയ്ത അക്കൗണ്ട് തിരഞ്ഞെടുക്കുക.</div>`;
+        box.innerHTML = `<div style="font-size:12px;color:var(--muted);text-align:center;margin-top:75px;">മുകളിൽ നിന്ന് സംസാരിക്കേണ്ട ആളെ തിരഞ്ഞെടുക്കുക.</div>`;
         return;
       }
       const list = getChats().filter(c => (c.from === me.phone && c.to === to) || (c.from === to && c.to === me.phone));
@@ -1615,7 +1826,7 @@
     }
 
     // ==========================================
-    // 10. RENDER ALL SECTIONS
+    // 10. RENDER ALL SECTIONS (100% PUBLIC VISIBILITY)
     // ==========================================
     function renderAll() {
       if (!me) return;
@@ -1623,7 +1834,8 @@
       document.getElementById('appBody').classList.remove('hidden');
       document.getElementById('bottomBar').classList.remove('hidden');
 
-      if (BOSS_NUMBERS.includes(me.phone)) {
+      const isBoss = BOSS_NUMBERS.includes(me.phone);
+      if (isBoss) {
         document.getElementById('bossEyeEditor').classList.remove('hidden');
       } else {
         document.getElementById('bossEyeEditor').classList.add('hidden');
@@ -1641,8 +1853,8 @@
       }
 
       const myPosts = posts.filter(p => p.ownerPhone === me.phone);
-      const myFollowers = follows.filter(f => f.to === me.phone && f.status === 'accepted');
-      const myFollowing = follows.filter(f => f.from === me.phone && f.status === 'accepted');
+      const myFollowers = follows.filter(f => f.to === me.phone);
+      const myFollowing = follows.filter(f => f.from === me.phone);
 
       document.getElementById('myProfName').innerText = me.name;
       document.getElementById('myProfPhone').innerText = '+91 ' + me.phone;
@@ -1650,25 +1862,23 @@
       document.getElementById('statMyFollowers').innerText = myFollowers.length;
       document.getElementById('statMyFollowing').innerText = myFollowing.length;
 
-      document.getElementById('myPlanNote').innerText = BOSS_NUMBERS.includes(me.phone)
-        ? '👑 Boss Account (Muhammed Adhil): സൗജന്യ ആജീവനാന്ത ആക്‌സസ് & Live Eye Editor'
+      document.getElementById('myPlanNote').innerText = isBoss
+        ? '👑 Boss Account (Muhammed Adhil): പൂർണ്ണ അധികാരം, Pin Post & Live Eye Editor'
         : '✅ 3 മാസത്തെ സൗജന്യ ട്രയൽ ആക്റ്റീവ് ആണ് (ശേഷം ₹1/മാസം)';
 
       document.getElementById('myProfilePostsList').innerHTML = myPosts.length === 0
         ? `<p style="font-size:12px;color:var(--muted);">നിങ്ങൾ ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ചെയ്തിട്ടില്ല (0 Posts).</p>`
         : myPosts.map(p => buildPostCardHTML(p)).join('');
 
-      const visibleOwners = [me.phone, ...myFollowing.map(f => f.to)];
-      const visiblePosts = posts.filter(p => visibleOwners.includes(p.ownerPhone));
-
-      document.getElementById('homePostsList').innerHTML = visiblePosts.length === 0
-        ? `<div class="card" style="font-size:12px;color:var(--muted);">ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ഇല്ല. മുകളിൽ പുതിയ ഫോട്ടോയോ പോസ്റ്റോ ഇടൂ!</div>`
-        : visiblePosts.map(p => buildPostCardHTML(p)).join('');
+      // EVERY USER SEES ALL PUBLIC POSTS, PHOTOS, VIDEOS & REELS WITHOUT ANY FOLLOW LOCK
+      document.getElementById('homePostsList').innerHTML = posts.length === 0
+        ? `<div class="card" style="font-size:12px;color:var(--muted);">ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ഇല്ല. മുകളിൽ പുതിയ ഫോട്ടോയോ വീഡിയോയോ പോസ്റ്റോ ഇടൂ!</div>`
+        : posts.map(p => buildPostCardHTML(p)).join('');
 
       const renderCatFilter = (catName, targetId, isShop = false) => {
-        const filtered = visiblePosts.filter(p => p.cat === catName);
+        const filtered = posts.filter(p => p.cat === catName);
         document.getElementById(targetId).innerHTML = filtered.length === 0
-          ? `<div style="font-size:12px;color:var(--muted);">ഈ വിഭാഗത്തിൽ നിലവിൽ പോസ്റ്റുകൾ ഒന്നും ഇല്ല. Home Feed-ൽ പോയി ഫോട്ടോ സഹിതം പുതിയ പോസ്റ്റ് ഇടാം.</div>`
+          ? `<div style="font-size:12px;color:var(--muted);">നിലവിൽ ഈ വിഭാഗത്തിൽ ഒന്നും ചേർത്തിട്ടില്ല. മുകളിലുള്ള <b>+ Create</b> ബട്ടൺ തൊട്ട് പുതിയത് ചേർക്കാം.</div>`
           : filtered.map(p => buildPostCardHTML(p, isShop)).join('');
       };
       renderCatFilter('Shopping', 'shoppingList', true);
@@ -1676,55 +1886,45 @@
       renderCatFilter('Reels', 'reelsList', false);
       renderCatFilter('Jobs', 'jobsList', false);
 
-      const reqs = follows.filter(f => f.to === me.phone && f.status === 'pending');
-      document.getElementById('reqCounter').innerText = reqs.length;
-      document.getElementById('incomingReqBox').innerHTML = reqs.length === 0
-        ? `<p style="font-size:12px;color:var(--muted);">പുതിയ Follow Request-കൾ ഒന്നും ഇല്ല.</p>`
-        : reqs.map(r => {
-          const sender = cloudUsersMap[r.from] || { name: r.from };
-          return `
-            <div class="row-card" style="display:flex;justify-content:space-between;align-items:center;">
-              <strong style="font-size:13px;">${sender.name}</strong>
-              <div style="display:flex;gap:6px;">
-                <button class="btn btn-sm btn-success" onclick="acceptFollow('${r.from}')">Accept</button>
-                <button class="btn btn-sm btn-danger" onclick="declineFollow('${r.from}')">Decline</button>
-              </div>
-            </div>
-          `;
-        }).join('');
+      // Live Notifications List
+      const notifs = Object.values(cloudNotifsMap).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      document.getElementById('liveNotifListBox').innerHTML = notifs.length === 0
+        ? `<p style="font-size:12px;color:var(--muted);">പുതിയ നോട്ടിഫിക്കേഷനുകൾ ഒന്നും ഇല്ല.</p>`
+        : notifs.slice(0, 12).map(n => `
+          <div class="row-card" style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;">
+            <span style="font-size:12px;">🔔 ${n.msg}</span>
+            <span style="font-size:10px;color:var(--muted);">${n.time || ''}</span>
+          </div>
+        `).join('');
 
+      // Public Users List (Anyone can view profile, follow, or message)
       const others = users.filter(u => u.phone !== me.phone);
       document.getElementById('usersListContainer').innerHTML = others.length === 0
-        ? `<p style="font-size:12px;color:var(--muted);">മറ്റ് യൂസർമാർ ലോഗിൻ ചെയ്യുമ്പോൾ അവരുടെ Online സ്റ്റാറ്റസ് ഇവിടെ തത്സമയം കാണാം.</p>`
+        ? `<p style="font-size:12px;color:var(--muted);">മറ്റ് യൂസർമാർ ലോഗിൻ ചെയ്യുമ്പോൾ അവരുടെ Online സ്റ്റാറ്റസും പ്രൊഫൈലും ഇവിടെ കാണാം.</p>`
         : others.map(u => {
-          const rel = follows.find(f => f.from === me.phone && f.to === u.phone);
-          let actBtn = `<button class="btn btn-sm" onclick="sendFollow('${u.phone}')">+ Follow</button>`;
-          if (rel && rel.status === 'pending') actBtn = `<button class="btn btn-sm btn-outline" disabled>Requested</button>`;
-          if (rel && rel.status === 'accepted') actBtn = `<button class="btn btn-sm btn-success" onclick="openChat('${u.phone}')">Message</button>`;
+          const isFollowing = follows.some(f => f.from === me.phone && f.to === u.phone);
           return `
             <div class="row-card" style="display:flex;justify-content:space-between;align-items:center;">
               <div>
                 <div style="font-size:13px;font-weight:700;">
                   <span class="online-dot" style="background:${u.online ? '#10b981' : '#64748b'};"></span>${u.name}
                 </div>
-                <div style="font-size:11px;color:var(--muted);">${u.online ? 'Online Now' : 'Offline'} • ${rel && rel.status === 'accepted' ? 'Connected ✅' : 'Private 🔒'}</div>
+                <div style="font-size:11px;color:var(--muted);">${u.online ? 'Online Now' : 'Offline'} • Public 🌐</div>
               </div>
-              <div style="display:flex;gap:6px;">
+              <div style="display:flex;gap:5px;">
                 <button class="btn btn-sm btn-outline" onclick="viewProfile('${u.phone}')">Profile</button>
-                ${actBtn}
+                <button class="btn btn-sm ${isFollowing ? 'btn-outline' : 'btn-gold'}" onclick="toggleFollowUser('${u.phone}')">${isFollowing ? 'Following' : '+ Follow'}</button>
+                <button class="btn btn-sm btn-success" onclick="openChat('${u.phone}')">Chat</button>
               </div>
             </div>
           `;
         }).join('');
 
-      const friends = users.filter(u =>
-        u.phone !== me.phone &&
-        follows.some(f => ((f.from === me.phone && f.to === u.phone) || (f.from === u.phone && f.to === me.phone)) && f.status === 'accepted')
-      );
+      // All registered users available for direct messaging
       const sel = document.getElementById('msgRecipient');
       const prev = sel.value;
-      sel.innerHTML = `<option value="">-- ചാറ്റ് ചെയ്യാൻ തിരഞ്ഞെടുക്കുക (${friends.length}) --</option>` +
-        friends.map(f => `<option value="${f.phone}">${f.name}</option>`).join('');
+      sel.innerHTML = `<option value="">-- ചാറ്റ് ചെയ്യാൻ തിരഞ്ഞെടുക്കുക (${others.length}) --</option>` +
+        others.map(f => `<option value="${f.phone}">${f.name}</option>`).join('');
       if (prev) sel.value = prev;
       renderMessages();
     }
