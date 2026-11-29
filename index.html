@@ -33,11 +33,49 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 84px; overflow-x: hidden; }
 
+    /* THREE-LINE SIDE DRAWER MENU (☰) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 400;
+      backdrop-filter: blur(3px);
+    }
+    .side-drawer {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: 270px;
+      background: linear-gradient(180deg, #080f22 0%, #050811 100%);
+      border-right: 1.5px solid var(--cyan);
+      z-index: 410;
+      padding: 14px 12px;
+      overflow-y: auto;
+      box-shadow: 6px 0 28px rgba(0, 240, 255, 0.25);
+    }
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: #0d162c;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+    .drawer-item:hover, .drawer-item:active {
+      border-color: var(--gold);
+      background: #162344;
+    }
+
     /* TOP HEADER */
     .header-shell {
       background: linear-gradient(135deg, #080d1c 0%, #141e38 50%, #080d1c 100%);
       border-bottom: 1.5px solid rgba(0, 240, 255, 0.3);
-      padding: 8px 12px;
+      padding: 8px 10px;
       position: sticky;
       top: 0;
       z-index: 200;
@@ -46,45 +84,90 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
-    .brand-left { display: flex; align-items: center; gap: 8px; }
+    .brand-left { display: flex; align-items: center; gap: 6px; }
 
-    /* PINNED ORIGINAL BAZAARO LOGO BADGE */
-    .pinned-bazaaro-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
-      background: #0b1936;
-      border: 1.5px solid rgba(251, 191, 36, 0.65);
-      box-shadow: 0 0 14px rgba(14, 165, 233, 0.45);
-      padding: 3px;
+    /* THREE-LINE MENU BUTTON (☰) */
+    .menu-lines-btn {
+      background: #0f1933;
+      border: 1.5px solid var(--cyan);
+      color: var(--cyan);
+      border-radius: 9px;
+      width: 34px;
+      height: 38px;
+      font-size: 18px;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
       flex-shrink: 0;
     }
 
+    /* PINNED BAZAARO LOGO + SIDE BUS LED BEACON LIGHTS */
+    .logo-beacon-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .side-bus-light {
+      width: 6px;
+      height: 28px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #ff0044, #fbbf24, #00f0ff);
+      box-shadow: 0 0 8px #ff0044, 0 0 12px #00f0ff;
+      animation: sideBeaconFlash 1.2s ease-in-out infinite alternate;
+    }
+    .side-bus-light.right-beacon {
+      animation-delay: 0.6s;
+    }
+    .music-playing .side-bus-light {
+      animation: sideBeaconBeat 0.42s ease-in-out infinite alternate;
+    }
+    @keyframes sideBeaconFlash {
+      0%   { opacity: 0.45; transform: scaleY(0.88); }
+      100% { opacity: 1; transform: scaleY(1.06); }
+    }
+    @keyframes sideBeaconBeat {
+      0%   { opacity: 0.4; transform: scaleY(0.75); box-shadow: 0 0 4px #fbbf24; }
+      100% { opacity: 1; transform: scaleY(1.15); box-shadow: 0 0 14px #00f0ff, 0 0 18px #ff0055; }
+    }
+
+    .pinned-bazaaro-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #0b1936;
+      border: 1.5px solid rgba(251, 191, 36, 0.75);
+      box-shadow: 0 0 14px rgba(14, 165, 233, 0.45);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .brand-name {
-      font-size: 18px; font-weight: 900; letter-spacing: 1px;
+      font-size: 16.5px; font-weight: 900; letter-spacing: 0.8px;
       background: linear-gradient(90deg, #00f0ff, #fbbf24, #ff2a5f);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .boss-badge { font-size: 8px; font-weight: 800; color: var(--gold); }
+    .boss-badge { font-size: 7.5px; font-weight: 800; color: var(--gold); }
 
     .header-right-tools {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .notif-bell-btn {
       position: relative;
       background: #111b33;
       border: 1px solid var(--gold);
       color: #fde047;
-      border-radius: 10px;
-      padding: 6px 8px;
-      font-size: 14px;
+      border-radius: 9px;
+      padding: 5px 7px;
+      font-size: 13px;
       cursor: pointer;
     }
     .notif-dot-badge {
@@ -103,22 +186,83 @@
       background: linear-gradient(145deg, #0b132b, #1d1035);
       border: 1.5px solid #00f0ff;
       box-shadow: 0 4px 12px rgba(0, 240, 255, 0.25);
-      border-radius: 10px;
-      padding: 4px 7px;
+      border-radius: 9px;
+      padding: 3px 6px;
       text-align: right;
     }
     .clock-3d-time {
-      font-size: 12px; font-weight: 900;
+      font-size: 11px; font-weight: 900;
       background: linear-gradient(90deg, #00f0ff, #fbbf24, #ff4d8d);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .clock-3d-date { font-size: 8.5px; font-weight: 700; color: #38bdf8; }
+    .clock-3d-date { font-size: 8px; font-weight: 700; color: #38bdf8; }
+
+    /* TOURIST BUS VIBE & TRENDING BGM AUTO-PLAYLIST BAR */
+    .bus-dj-bar {
+      margin-top: 6px;
+      background: linear-gradient(90deg, #0b1329, #1f0c2e, #0b1329);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 10px;
+      padding: 5px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .dj-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .dj-track-info {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fde047;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+    .dj-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .dj-btn {
+      background: #16223b;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .dj-btn.active-dj {
+      background: var(--gold);
+      color: #050811;
+      border-color: var(--gold);
+    }
+    .dj-vol-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: #cbd5e1;
+    }
+    .dj-vol-row input[type="range"] {
+      flex: 1;
+      accent-color: #fbbf24;
+      height: 4px;
+      cursor: pointer;
+    }
 
     /* CINEMATIC ACTION INTRO STAGE */
     .cinema-action-box {
       margin: 6px auto 0;
       max-width: 360px;
-      height: 46px;
+      height: 44px;
       background: #000000;
       border: 1.5px solid rgba(251, 191, 36, 0.6);
       border-radius: 11px;
@@ -163,8 +307,8 @@
     .intro-gun-wrap {
       position: absolute;
       z-index: 4;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       animation: gunAimThenVanish 8s ease-in-out infinite;
     }
     @keyframes gunAimThenVanish {
@@ -174,8 +318,8 @@
     }
     .intro-white-bullet {
       position: absolute;
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       background: radial-gradient(circle, #ffffff 30%, #e0f2fe 75%, #00f0ff 100%);
       box-shadow: 0 0 16px #ffffff, 0 0 28px #00f0ff;
@@ -205,7 +349,7 @@
       77%, 100% { opacity: 0; transform: scale(1.08); }
     }
     .bazaaro-3d-main {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 900;
       letter-spacing: 3px;
       background: linear-gradient(90deg, #00f0ff, #ffffff, #fbbf24, #ff0055);
@@ -215,7 +359,7 @@
       line-height: 1.1;
     }
     .bazaaro-3d-sub {
-      font-size: 8px;
+      font-size: 7.5px;
       font-weight: 800;
       color: #fde047;
       letter-spacing: 1px;
@@ -240,7 +384,7 @@
       display: flex;
       justify-content: center;
       gap: 4px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       letter-spacing: 1.5px;
     }
@@ -262,12 +406,12 @@
       border: 1px solid rgba(251, 191, 36, 0.45);
       border-radius: 99px;
       padding: 1px 9px;
-      font-size: 8px;
+      font-size: 7.5px;
       font-weight: 800;
       color: #fde68a;
     }
 
-    /* 100% EXACT VIDEO KOMBAN BUS WINDSHIELD EYES DISPLAY */
+    /* 100% EXACT VIDEO KOMBAN BUS WINDSHIELD EYES DISPLAY + MUSIC BEAT SYNC */
     .komban-video-windshield {
       margin-top: 6px;
       background: #000000;
@@ -277,6 +421,14 @@
       box-shadow: 0 0 24px rgba(255, 8, 24, 0.45), inset 0 0 24px #000;
       position: relative;
       overflow: hidden;
+      transition: box-shadow 0.2s ease;
+    }
+    .music-playing .komban-video-windshield {
+      animation: eyeWindshieldBeat 0.48s ease-in-out infinite alternate;
+    }
+    @keyframes eyeWindshieldBeat {
+      0%   { box-shadow: 0 0 18px rgba(255, 8, 24, 0.45), inset 0 0 20px #000; }
+      100% { box-shadow: 0 0 32px rgba(0, 240, 255, 0.75), 0 0 22px var(--eye-outer); }
     }
     .bus-roof-lights {
       display: flex;
@@ -292,13 +444,16 @@
       background: #1a0305;
       animation: roofChaseVideo 2.8s ease-in-out infinite;
     }
+    .music-playing .roof-bulb {
+      animation-duration: 0.7s;
+    }
     .roof-bulb:nth-child(1) { animation-delay: 0.0s; }
-    .roof-bulb:nth-child(2) { animation-delay: 0.2s; }
-    .roof-bulb:nth-child(3) { animation-delay: 0.4s; }
-    .roof-bulb:nth-child(4) { animation-delay: 0.6s; }
-    .roof-bulb:nth-child(5) { animation-delay: 0.8s; }
-    .roof-bulb:nth-child(6) { animation-delay: 1.0s; }
-    .roof-bulb:nth-child(7) { animation-delay: 1.2s; }
+    .roof-bulb:nth-child(2) { animation-delay: 0.12s; }
+    .roof-bulb:nth-child(3) { animation-delay: 0.24s; }
+    .roof-bulb:nth-child(4) { animation-delay: 0.36s; }
+    .roof-bulb:nth-child(5) { animation-delay: 0.48s; }
+    .roof-bulb:nth-child(6) { animation-delay: 0.60s; }
+    .roof-bulb:nth-child(7) { animation-delay: 0.72s; }
 
     @keyframes roofChaseVideo {
       0%, 20% { background: #1a0305; box-shadow: none; }
@@ -312,7 +467,7 @@
     .komban-full-eyes-box {
       width: 100%;
       max-width: 350px;
-      height: 64px;
+      height: 62px;
       margin: 0 auto;
       display: block;
       filter: drop-shadow(0 0 12px var(--eye-outer));
@@ -328,6 +483,9 @@
     .video-iris-track {
       animation: var(--eye-anim);
     }
+    .music-playing .video-iris-track {
+      animation: musicDanceEyes 2.6s ease-in-out infinite;
+    }
     @keyframes exactVideoEyeSequence {
       0%   { transform: translateX(-14px); }
       22%  { transform: translateX(-14px); }
@@ -335,6 +493,13 @@
       72%  { transform: translateX(13px); }
       90%  { transform: translateX(-12px); }
       100% { transform: translateX(-14px); }
+    }
+    @keyframes musicDanceEyes {
+      0%   { transform: translateX(-13px) scale(1); }
+      25%  { transform: translateX(0px) scale(1.08); }
+      50%  { transform: translateX(13px) scale(1); }
+      75%  { transform: translateX(0px) scale(1.08); }
+      100% { transform: translateX(-13px) scale(1); }
     }
     @keyframes videoCenterHold {
       0%, 100% { transform: translateX(0px); }
@@ -450,6 +615,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
     }
 
     /* CATEGORY TILES */
@@ -491,7 +657,7 @@
     .btn-success { background: #10b981; color: #04130d; }
     .btn-danger { background: #ef4444; color: #fff; }
 
-    input[type="text"], input[type="tel"], input[type="number"], textarea, select {
+    input[type="text"], input[type="tel"], input[type="number"], input[type="url"], textarea, select {
       width: 100%;
       background: #060a14;
       border: 1px solid var(--border);
@@ -526,6 +692,35 @@
       padding: 5px 9px;
       border-radius: 99px;
       cursor: pointer;
+    }
+
+    /* AETHER AI ASSISTANT CHAT BOX */
+    .ai-chat-feed {
+      background: #040710;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      height: 220px;
+      overflow-y: auto;
+      margin-bottom: 8px;
+    }
+    .ai-msg-bot {
+      background: #13203d;
+      border-left: 3px solid var(--cyan);
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      margin-bottom: 7px;
+      line-height: 1.45;
+    }
+    .ai-msg-user {
+      background: #0284c7;
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      margin-bottom: 7px;
+      text-align: right;
     }
 
     /* NAVI UPI QR SCANNER CARD */
@@ -703,7 +898,7 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       display: flex;
       flex-direction: column;
@@ -722,40 +917,71 @@
     .hidden { display: none !important; }
   </style>
 </head>
-<body>
+<body onclick="autoUnlockBusMusic()">
+
+  <!-- THREE-LINE SIDE DRAWER MENU (☰) -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleSideDrawer(false)"></div>
+  <aside id="sideDrawer" class="side-drawer hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+      <strong style="color:var(--gold);font-size:15px;">☰ BAZAARO ALL CATEGORIES</strong>
+      <button class="btn btn-sm btn-danger" onclick="toggleSideDrawer(false)">✕</button>
+    </div>
+    <div class="drawer-item" onclick="drawerJump('catFeedHome', 0)">🏠 Home Public Feed</div>
+    <div class="drawer-item" onclick="drawerJump('catMusicHub', -1)">🎵 Tourist Bus DJ & Add Song Link</div>
+    <div class="drawer-item" onclick="drawerJump('catShopping', 1)">🛍️ Shopping & Local Stores</div>
+    <div class="drawer-item" onclick="drawerJump('catVehicles', 2)">🚛 Vehicles & Heavy Trucks</div>
+    <div class="drawer-item" onclick="drawerJump('catFood', 3)">🍛 10 Special Food Recipes</div>
+    <div class="drawer-item" onclick="drawerJump('catReels', 4)">🎬 Public Reels & AI Videos</div>
+    <div class="drawer-item" onclick="drawerJump('catKids', 5)">🔤 Kids A–Z 5-Language Audio</div>
+    <div class="drawer-item" onclick="drawerJump('catBooks', 6)">📚 31-Day ₹1 Books & Live Classes</div>
+    <div class="drawer-item" onclick="drawerJump('catRecharge', 7)">📱 Mobile Recharge & Bill Pay</div>
+    <div class="drawer-item" onclick="drawerJump('catJobs', 8)">💼 Create Project, Jobs & Health</div>
+    <div class="drawer-item" onclick="drawerJump('catPay', 9)">💳 ₹1 Subscription & Navi UPI QR</div>
+    <div class="drawer-item" style="border-color:var(--cyan);" onclick="toggleSideDrawer(false);switchPage('Assistant', document.querySelectorAll('.tab-btn')[1])">🤖 AETHER AI Assistant</div>
+    <div class="drawer-item" onclick="toggleSideDrawer(false);switchPage('Follow', document.querySelectorAll('.tab-btn')[2])">🌐 Public Users & Notifications</div>
+    <div class="drawer-item" onclick="toggleSideDrawer(false);switchPage('Messages', document.querySelectorAll('.tab-btn')[3])">💬 Direct Messages</div>
+    <div class="drawer-item" onclick="toggleSideDrawer(false);switchPage('Profile', document.querySelectorAll('.tab-btn')[4])">👤 My Profile</div>
+  </aside>
 
   <!-- TOP HEADER -->
-  <div class="header-shell">
+  <div class="header-shell" id="topHeaderShell">
     <div class="brand-bar">
       <div class="brand-left">
-        <!-- PINNED ORIGINAL BAZAARO BLUE & GOLD ARROW 'B' LOGO -->
-        <div class="pinned-bazaaro-logo" title="BAZAARO Official Icon">
-          <svg viewBox="0 0 120 125" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bzBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="100%" stop-color="#0284c7"/>
-              </linearGradient>
-              <linearGradient id="bzGoldGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#d97706"/>
-                <stop offset="50%" stop-color="#f59e0b"/>
-                <stop offset="100%" stop-color="#fde047"/>
-              </linearGradient>
-            </defs>
-            <path d="M30 14 H68 C83 14 90 22 90 33 C90 42 84 48 75 50 C87 52 94 60 94 72 C94 86 83 94 66 94 H30 V72 H64 C71 72 75 68 75 62 C75 56 71 52 64 52 H45 V37 H63 C69 37 73 34 73 29 C73 25 69 22 63 22 H45 V48 L30 59 Z" fill="url(#bzBlueGrad)"/>
-            <path d="M30 78 H66 C78 78 85 72 85 63 C85 57 82 53 77 50 C88 53 94 61 94 72 C94 86 83 94 66 94 H30 Z" fill="url(#bzGoldGrad)"/>
-            <path d="M18 74 L53 43 L66 55 L93 29 L84 21 L109 16 L104 41 L97 34 L66 65 L53 53 L24 79 Z" fill="url(#bzGoldGrad)" stroke="#0b1936" stroke-width="2"/>
-            <text x="60" y="116" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="1" fill="#fbbf24">BAZAARO</text>
-          </svg>
+        <!-- THREE-LINE DRAWER MENU BUTTON -->
+        <button class="menu-lines-btn" onclick="toggleSideDrawer(true)" title="All Categories Menu">☰</button>
+
+        <!-- PINNED BAZAARO LOGO WITH SIDE TOURIST BUS LED BEACONS -->
+        <div class="logo-beacon-group">
+          <span class="side-bus-light"></span>
+          <div class="pinned-bazaaro-logo" title="BAZAARO Official Icon">
+            <svg viewBox="0 0 120 125" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bzBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#0284c7"/>
+                </linearGradient>
+                <linearGradient id="bzGoldGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#d97706"/>
+                  <stop offset="50%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#fde047"/>
+                </linearGradient>
+              </defs>
+              <path d="M30 14 H68 C83 14 90 22 90 33 C90 42 84 48 75 50 C87 52 94 60 94 72 C94 86 83 94 66 94 H30 V72 H64 C71 72 75 68 75 62 C75 56 71 52 64 52 H45 V37 H63 C69 37 73 34 73 29 C73 25 69 22 63 22 H45 V48 L30 59 Z" fill="url(#bzBlueGrad)"/>
+              <path d="M30 78 H66 C78 78 85 72 85 63 C85 57 82 53 77 50 C88 53 94 61 94 72 C94 86 83 94 66 94 H30 Z" fill="url(#bzGoldGrad)"/>
+              <path d="M18 74 L53 43 L66 55 L93 29 L84 21 L109 16 L104 41 L97 34 L66 65 L53 53 L24 79 Z" fill="url(#bzGoldGrad)" stroke="#0b1936" stroke-width="2"/>
+              <text x="60" y="116" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="1" fill="#fbbf24">BAZAARO</text>
+            </svg>
+          </div>
+          <span class="side-bus-light right-beacon"></span>
         </div>
+
         <div>
           <div class="brand-name">BAZAARO</div>
-          <div class="boss-badge">MY BOSS: MUHAMMED ADHIL • <span id="cloudStatusDot" style="color:#34d399;">● LIVE CLOUD</span></div>
+          <div class="boss-badge">BOSS: MUHAMMED ADHIL • <span id="cloudStatusDot" style="color:#34d399;">● LIVE</span></div>
         </div>
       </div>
 
       <div class="header-right-tools">
-        <!-- LIVE NOTIFICATION BELL BUTTON -->
         <button class="notif-bell-btn" onclick="openNotificationsPanel()" title="Live Notifications">
           🔔<span id="topNotifCount" class="notif-dot-badge">0</span>
         </button>
@@ -767,7 +993,25 @@
       </div>
     </div>
 
-    <!-- CINEMATIC ACTION STAGE -->
+    <!-- TOURIST BUS VIBE & TRENDING BGM AUTO-PLAYLIST + VOLUME + ADD LINK -->
+    <div class="bus-dj-bar">
+      <div class="dj-top-row">
+        <div class="dj-track-info" id="djTrackTitle">🎵 Tourist Bus Vibe BGM • Ready</div>
+        <div class="dj-controls">
+          <button class="dj-btn active-dj" id="djPlayPauseBtn" onclick="toggleBusMusic(event)">▶ Play</button>
+          <button class="dj-btn" onclick="nextBusTrack(event)" title="Next Song">⏭️</button>
+          <button class="dj-btn" onclick="openAddSongHub(event)" title="Add Song Link">+ Song</button>
+        </div>
+      </div>
+      <div class="dj-vol-row">
+        <span>🔉 Sound</span>
+        <input type="range" id="djVolumeSlider" min="0" max="1" step="0.05" value="0.7" oninput="setBusVolume(this.value)" />
+        <span id="djVolPct" style="font-weight:800;color:var(--gold);">70%</span>
+      </div>
+      <audio id="busAudioPlayer" preload="auto" crossorigin="anonymous"></audio>
+    </div>
+
+    <!-- CINEMATIC ACTION INTRO STAGE -->
     <div class="cinema-action-box">
       <div class="intro-eyes-pair">
         <div class="intro-eye-dot"></div>
@@ -803,7 +1047,7 @@
       </div>
     </div>
 
-    <!-- 100% EXACT VIDEO KOMBAN BUS WINDSHIELD LED EYES -->
+    <!-- 100% EXACT VIDEO KOMBAN BUS WINDSHIELD LED EYES (SYNCS WITH MUSIC BEAT) -->
     <div class="komban-video-windshield">
       <div class="bus-roof-lights">
         <span class="roof-bulb"></span>
@@ -904,7 +1148,7 @@
     <div class="card">
       <div class="sec-head">BAZAARO അക്കൗണ്ട് ലോഗിൻ / രജിസ്റ്റർ</div>
       <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-        ആദ്യ 3 മാസം സൗജന്യം (Free Trial). ശേഷം പ്രതിമാസം ₹1 മാത്രം. എല്ലാവർക്കും പബ്ലിക് ആയി ഫോട്ടോകളും വീഡിയോകളും കാണാം.
+        ആദ്യ 3 മാസം സൗജന്യം (Free Trial). ശേഷം പ്രതിമാസം ₹1 മാത്രം. എല്ലാവർക്കും പബ്ലിക് ആയി ഫോട്ടോകളും വീഡിയോകളും പാട്ടുകളും കാണാം.
       </p>
       <label style="font-size:12px;">നിങ്ങളുടെ പേര് (Full Name)</label>
       <input type="text" id="regName" placeholder="ഉദാ: Muhammed Adhil" />
@@ -931,14 +1175,14 @@
         </select>
       </div>
 
-      <!-- VOICE DOUBT HELPER FOR USERS (സംശയങ്ങൾക്കുള്ള വോയിസ് സഹായി) -->
+      <!-- VOICE DOUBT HELPER FOR USERS -->
       <div class="voice-help-strip">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:11.5px;font-weight:900;color:var(--cyan);">🎙️ സംശയങ്ങൾക്കുള്ള വോയിസ് സഹായി (Voice Guide):</span>
           <button class="btn btn-sm btn-danger" onclick="window.speechSynthesis && window.speechSynthesis.cancel()">🔇 Stop</button>
         </div>
         <div class="voice-chips">
-          <button class="voice-chip" onclick="speakOut('ബസാറോ സൂപ്പർ ആപ്പിലേക്ക് സ്വാഗതം. ഇതിൽ എല്ലാവർക്കും പബ്ലിക് ആയി ഫോട്ടോകളും വീഡിയോകളും റീൽസും വാർത്തകളും കാണാനും പോസ്റ്റ് ചെയ്യാനും സാധിക്കും. ഫോളോ ചെയ്യാതെ തന്നെ എല്ലാവരുടെയും പോസ്റ്റുകൾ കാണാം.', 'ml-IN')">🔊 ആപ്പ് എങ്ങനെ ഉപയോഗിക്കാം?</button>
+          <button class="voice-chip" onclick="speakOut('ബസാറോ സൂപ്പർ ആപ്പിലേക്ക് സ്വാഗതം. ഇതിൽ എല്ലാവർക്കും പബ്ലിക് ആയി ഫോട്ടോകളും വീഡിയോകളും റീൽസും വാർത്തകളും കാണാനും പോസ്റ്റ് ചെയ്യാനും സാധിക്കും. മുകളിലെ ടൂറിസ്റ്റ് ബസ് മ്യൂസിക് പ്ലെയറിൽ പുതിയ പാട്ടുകൾ കേൾക്കാനും സൗണ്ട് കൂട്ടാനും കുറയ്ക്കാനും സാധിക്കും.', 'ml-IN')">🔊 ആപ്പ് എങ്ങനെ ഉപയോഗിക്കാം?</button>
           <button class="voice-chip" onclick="speakOut('ഫോട്ടോയോ വീഡിയോയോ ഇടാൻ താഴെ കാണുന്ന ഫോട്ടോ അല്ലെങ്കിൽ വീഡിയോ ബട്ടണിൽ തൊട്ട് ഫയൽ തിരഞ്ഞെടുക്കുക. ശേഷം കാറ്റഗറി തിരഞ്ഞെടുത്ത് പബ്ലിഷ് ബട്ടൺ അമർത്തുക. നിങ്ങൾ ഇട്ട പോസ്റ്റുകൾ നിങ്ങൾക്ക് മാത്രം എഡിറ്റ് ചെയ്യാനും ഡിലീറ്റ് ചെയ്യാനും സാധിക്കും.', 'ml-IN')">🔊 ഫോട്ടോ & വീഡിയോ എങ്ങനെ ഇടാം?</button>
           <button class="voice-chip" onclick="speakOut('ബസാറോ ആപ്പ് ആദ്യത്തെ മൂന്ന് മാസം പൂർണ്ണമായും സൗജന്യമാണ്. അതിനുശേഷം പ്രതിമാസം ഒരു രൂപ മാത്രമാണ് നിരക്ക്. പേ ആൻഡ് ക്യൂ ആർ വിഭാഗത്തിൽ പോയി നവി യുപിഐ ക്യൂ ആർ സ്കാൻ ചെയ്തോ 9778197726 അറ്റ് നവി ആക്സിസ് എന്ന ഐഡിയിലേക്കോ പണമടയ്ക്കാം.', 'ml-IN')">🔊 ₹1 സബ്‌സ്ക്രിപ്ഷൻ & പേയ്‌മെന്റ്</button>
           <button class="voice-chip" onclick="speakOut('വെബ്‌സൈറ്റ് നിർമ്മാണം, ആപ്പ് നിർമ്മാണം, എഐ വീഡിയോ, പോസ്റ്ററുകൾ, ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവയ്ക്കായി 9778197726 അല്ലെങ്കിൽ 7012253516 എന്നീ നമ്പറുകളിൽ ഏഥർ എഐ ക്രിയേറ്റീവുമായി ബന്ധപ്പെടുക.', 'ml-IN')">🔊 Aether AI സേവനങ്ങൾ</button>
@@ -959,7 +1203,24 @@
         <div class="cat-box" onclick="selectCategory('catPay', this)"><div class="cat-ico">💳</div><div class="cat-lbl">Pay & QR</div></div>
       </div>
 
-      <!-- HOME FEED CATEGORY (100% PUBLIC LIVE FEED) -->
+      <!-- TOURIST BUS DJ & LIVE CLOUD SONG LINK MANAGER -->
+      <div id="catMusicHub" class="cat-panel hidden card">
+        <div class="sec-head">
+          <span>🎵 Tourist Bus Vibe & Trending BGM Playlist</span>
+          <button class="btn btn-sm btn-outline" onclick="selectCategory('catFeedHome', document.querySelectorAll('.cat-box')[0])">Back</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+          പുതിയ പാട്ടുകളുടെ നേരിട്ടുള്ള MP3 / Audio ലിങ്ക് താഴെ ചേർത്താൽ അത് ഓട്ടോമാറ്റിക്കായി എല്ലാവരുടെയും പ്ലേലിസ്റ്റിൽ കയറും:
+        </p>
+        <input type="text" id="newSongTitleInput" placeholder="പാട്ടിന്റെ പേര് (ഉദാ: Komban Mass BGM 2026)" />
+        <input type="url" id="newSongUrlInput" placeholder="പാട്ടിന്റെ നേരിട്ടുള്ള Audio/MP3 URL ലിങ്ക് ഇവിടെ പേസ്റ്റ് ചെയ്യുക" />
+        <button class="btn btn-gold" style="width:100%;margin-bottom:12px;" onclick="addCloudSongLink()">➕ പ്ലേലിസ്റ്റിലേക്ക് പാട്ട് ചേർക്കുക (Auto Sync)</button>
+
+        <div class="sec-head" style="font-size:13px;color:var(--gold);">🎶 നിലവിലുള്ള ലൈവ് പ്ലേലിസ്റ്റ് (തൊട്ടാൽ പ്ലേ ആകും)</div>
+        <div id="playlistItemsBox"></div>
+      </div>
+
+      <!-- HOME FEED CATEGORY -->
       <div id="catFeedHome" class="cat-panel">
         <div class="card">
           <div class="sec-head">✍️ പുതിയ ഫോട്ടോ / വീഡിയോ / വാർത്ത ചേർക്കുക (Create Project / Post)</div>
@@ -1122,7 +1383,38 @@
       </div>
     </div>
 
-    <!-- 2. PUBLIC COMMUNITY, NOTIFICATIONS & FOLLOW -->
+    <!-- 2. AETHER AI ASSISTANT TAB -->
+    <div id="pageAssistant" class="hidden">
+      <div class="card">
+        <div class="sec-head">
+          <span>🤖 AETHER AI Assistant (മലയാളം & English)</span>
+          <button class="btn btn-sm btn-outline" onclick="clearAiChat()">Clear</button>
+        </div>
+        <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">
+          ആപ്പിനെക്കുറിച്ചോ, ഫോട്ടോ/വീഡിയോ പോസ്റ്റിംഗിനെക്കുറിച്ചോ, ₹1 സബ്‌സ്ക്രിപ്ഷനെക്കുറിച്ചോ, Aether AI സേവനങ്ങളെക്കുറിച്ചോ എന്തും ചോദിക്കാം (ശബ്ദത്തോടുകൂടി മറുപടി തരും):
+        </p>
+
+        <div class="voice-chips" style="margin-bottom:8px;">
+          <button class="voice-chip" onclick="askAiAssistant('ഫോട്ടോയും വീഡിയോയും എങ്ങനെ പോസ്റ്റ് ചെയ്യാം?')">📷 ഫോട്ടോ/വീഡിയോ ഇടാൻ?</button>
+          <button class="voice-chip" onclick="askAiAssistant('പുതിയ പാട്ടുകൾ എങ്ങനെ ചേർക്കാം?')">🎵 പാട്ട് ചേർക്കാൻ?</button>
+          <button class="voice-chip" onclick="askAiAssistant('Aether AI സേവനങ്ങൾ എന്തൊക്കെയാണ്?')">⚡ AI സേവനങ്ങൾ?</button>
+          <button class="voice-chip" onclick="askAiAssistant('₹1 സബ്‌സ്ക്രിപ്ഷൻ എങ്ങനെ എടുക്കാം?')">💳 ₹1 പേയ്‌മെന്റ്?</button>
+        </div>
+
+        <div id="aiChatFeedBox" class="ai-chat-feed">
+          <div class="ai-msg-bot">
+            നമസ്കാരം! ഞാൻ <b>AETHER AI Assistant</b> ആണ്. BAZAARO സൂപ്പർ ആപ്പിൽ നിങ്ങൾക്ക് എന്ത് സഹായമാണ് വേണ്ടത്? ചോദിച്ചോളൂ!
+          </div>
+        </div>
+
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="aiUserQuestionInput" placeholder="നിങ്ങളുടെ സംശയം ഇവിടെ എഴുതുക..." style="margin:0;" />
+          <button class="btn" onclick="sendAiQuestion()">Ask AI</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. PUBLIC COMMUNITY, NOTIFICATIONS & FOLLOW -->
     <div id="pageFollow" class="hidden">
       <div class="card">
         <div class="sec-head">🔔 Live Notifications & Activity Feed <span id="reqCounter" class="pill-cnt">0</span></div>
@@ -1134,11 +1426,10 @@
         <div id="usersListContainer"></div>
       </div>
 
-      <!-- PUBLIC USER PROFILE VIEWER (100% OPEN TO EVERYONE) -->
       <div id="inspectProfileCard" class="card hidden" style="border-color:var(--cyan);"></div>
     </div>
 
-    <!-- 3. PUBLIC / DIRECT MESSAGES -->
+    <!-- 4. DIRECT PRIVATE MESSAGES -->
     <div id="pageMessages" class="hidden">
       <div class="card">
         <div class="sec-head">💬 ഡയറക്ട് മെസ്സേജുകൾ (Direct Chat)</div>
@@ -1151,7 +1442,7 @@
       </div>
     </div>
 
-    <!-- 4. MY PROFILE -->
+    <!-- 5. MY PROFILE -->
     <div id="pageProfile" class="hidden">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
@@ -1184,12 +1475,13 @@
 
   </div>
 
-  <!-- BOTTOM NAVIGATION -->
+  <!-- BOTTOM NAVIGATION (5 TABS INCLUDING AI ASSISTANT) -->
   <div id="bottomBar" class="bottom-bar hidden">
-    <button class="tab-btn active" onclick="switchPage('Home', this)">🏠<span>Home & Feed</span></button>
+    <button class="tab-btn active" onclick="switchPage('Home', this)">🏠<span>Home</span></button>
+    <button class="tab-btn" onclick="switchPage('Assistant', this)">🤖<span>AI Assistant</span></button>
     <button class="tab-btn" onclick="switchPage('Follow', this)">🌐<span>Users & Alerts</span></button>
     <button class="tab-btn" onclick="switchPage('Messages', this)">💬<span>Messages</span></button>
-    <button class="tab-btn" onclick="switchPage('Profile', this)">👤<span>My Profile</span></button>
+    <button class="tab-btn" onclick="switchPage('Profile', this)">👤<span>Profile</span></button>
   </div>
 
   <script>
@@ -1212,16 +1504,191 @@
     rtdb.ref('.info/connected').on('value', (snap) => {
       const dot = document.getElementById('cloudStatusDot');
       if (snap.val() === true) {
-        dot.innerText = '● LIVE CLOUD';
+        dot.innerText = '● LIVE';
         dot.style.color = '#34d399';
       } else {
-        dot.innerText = '● SYNCING...';
+        dot.innerText = '● SYNC';
         dot.style.color = '#fbbf24';
       }
     });
 
     // ==========================================
-    // 2. LIVE CLOCK & AUTO MILESTONE CELEBRATION
+    // 2. SIDE DRAWER MENU (☰)
+    // ==========================================
+    function toggleSideDrawer(show) {
+      const drawer = document.getElementById('sideDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      if (show) {
+        drawer.classList.remove('hidden');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function drawerJump(panelId, catBoxIndex) {
+      toggleSideDrawer(false);
+      switchPage('Home', document.querySelectorAll('.tab-btn')[0]);
+      const boxes = document.querySelectorAll('.cat-box');
+      const targetBox = (catBoxIndex >= 0 && boxes[catBoxIndex]) ? boxes[catBoxIndex] : null;
+      selectCategory(panelId, targetBox);
+    }
+
+    // ==========================================
+    // 3. TOURIST BUS VIBE & TRENDING BGM AUTO-PLAYLIST + FIREBASE SYNC
+    // ==========================================
+    const DEFAULT_BUS_TRACKS = [
+      { id: 'def1', title: '🔥 Komban Tourist Bus Vibe Beat 01', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', addedBy: 'BAZAARO DJ' },
+      { id: 'def2', title: '⚡ Trending Kerala Mass BGM 02', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3', addedBy: 'BAZAARO DJ' },
+      { id: 'def3', title: '🎶 Highway Night Ride Bass Mix 03', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3', addedBy: 'BAZAARO DJ' },
+      { id: 'def4', title: '🥁 Festival Chenda & Electronic Vibe 04', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3', addedBy: 'BAZAARO DJ' }
+    ];
+
+    let activePlaylist = [...DEFAULT_BUS_TRACKS];
+    let currentTrackIdx = Math.floor(Math.random() * activePlaylist.length);
+    let userUnlockedAudio = false;
+    let isBusMusicPlaying = false;
+
+    const audioEl = document.getElementById('busAudioPlayer');
+    audioEl.volume = 0.7;
+
+    rtdb.ref('bazaaro/songs').on('value', (snap) => {
+      const cloudSongs = snap.val();
+      const customList = cloudSongs ? Object.values(cloudSongs) : [];
+      activePlaylist = [...customList, ...DEFAULT_BUS_TRACKS];
+      renderPlaylistUI();
+      if (!audioEl.src && activePlaylist.length > 0) {
+        currentTrackIdx = Math.floor(Math.random() * activePlaylist.length);
+        loadBusTrack(currentTrackIdx, false);
+      }
+    });
+
+    function loadBusTrack(idx, autoPlayNow = true) {
+      if (activePlaylist.length === 0) return;
+      currentTrackIdx = ((idx % activePlaylist.length) + activePlaylist.length) % activePlaylist.length;
+      const track = activePlaylist[currentTrackIdx];
+      audioEl.src = track.url;
+      document.getElementById('djTrackTitle').innerText = `🎵 ${track.title} (${currentTrackIdx + 1}/${activePlaylist.length})`;
+      if (autoPlayNow) {
+        audioEl.play().then(() => {
+          isBusMusicPlaying = true;
+          updateDjVisualState();
+        }).catch(() => {
+          isBusMusicPlaying = false;
+          updateDjVisualState();
+        });
+      }
+    }
+
+    function updateDjVisualState() {
+      const btn = document.getElementById('djPlayPauseBtn');
+      const header = document.getElementById('topHeaderShell');
+      if (isBusMusicPlaying) {
+        btn.innerText = '⏸ Pause';
+        btn.classList.add('active-dj');
+        header.classList.add('music-playing');
+      } else {
+        btn.innerText = '▶ Play';
+        btn.classList.remove('active-dj');
+        header.classList.remove('music-playing');
+      }
+    }
+
+    function autoUnlockBusMusic() {
+      if (!userUnlockedAudio) {
+        userUnlockedAudio = true;
+        if (!audioEl.src) {
+          loadBusTrack(currentTrackIdx, true);
+        } else if (audioEl.paused) {
+          audioEl.play().then(() => {
+            isBusMusicPlaying = true;
+            updateDjVisualState();
+          }).catch(() => {});
+        }
+      }
+    }
+
+    function toggleBusMusic(e) {
+      if (e) e.stopPropagation();
+      userUnlockedAudio = true;
+      if (!audioEl.src) {
+        loadBusTrack(currentTrackIdx, true);
+        return;
+      }
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          isBusMusicPlaying = true;
+          updateDjVisualState();
+        });
+      } else {
+        audioEl.pause();
+        isBusMusicPlaying = false;
+        updateDjVisualState();
+      }
+    }
+
+    function nextBusTrack(e) {
+      if (e) e.stopPropagation();
+      userUnlockedAudio = true;
+      loadBusTrack(currentTrackIdx + 1, true);
+    }
+
+    function setBusVolume(val) {
+      audioEl.volume = parseFloat(val);
+      document.getElementById('djVolPct').innerText = Math.round(val * 100) + '%';
+    }
+
+    audioEl.addEventListener('ended', () => {
+      loadBusTrack(currentTrackIdx + 1, true);
+    });
+    audioEl.addEventListener('error', () => {
+      // Automatically skip to next working track if a URL fails
+      if (isBusMusicPlaying) {
+        loadBusTrack(currentTrackIdx + 1, true);
+      }
+    });
+
+    function openAddSongHub(e) {
+      if (e) e.stopPropagation();
+      switchPage('Home', document.querySelectorAll('.tab-btn')[0]);
+      selectCategory('catMusicHub', null);
+    }
+
+    function addCloudSongLink() {
+      const title = document.getElementById('newSongTitleInput').value.trim();
+      const url = document.getElementById('newSongUrlInput').value.trim();
+      if (!title || !url) return alert('പാട്ടിന്റെ പേരും MP3/Audio ലിങ്കും നൽകുക!');
+      const songId = Date.now();
+      rtdb.ref('bazaaro/songs/' + songId).set({
+        id: songId,
+        title,
+        url,
+        addedBy: me ? me.name : 'BAZAARO User'
+      });
+      pushLiveNotification(`${me ? me.name : 'User'} പുതിയ പാട്ട് ചേർത്തു: ${title}`);
+      document.getElementById('newSongTitleInput').value = '';
+      document.getElementById('newSongUrlInput').value = '';
+      alert('പാട്ട് പ്ലേലിസ്റ്റിൽ ചേർത്തു! ഇപ്പോൾ എല്ലാവർക്കും കേൾക്കാം.');
+    }
+
+    function renderPlaylistUI() {
+      const box = document.getElementById('playlistItemsBox');
+      if (!box) return;
+      box.innerHTML = activePlaylist.map((tr, idx) => `
+        <div class="row-card" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <div>
+            <strong style="font-size:12.5px;color:var(--cyan);">${tr.title}</strong>
+            <div style="font-size:10px;color:var(--muted);">Added by: ${tr.addedBy || 'BAZAARO'}</div>
+          </div>
+          <button class="btn btn-sm btn-gold" onclick="loadBusTrack(${idx}, true)">▶ Play</button>
+        </div>
+      `).join('');
+    }
+    renderPlaylistUI();
+
+    // ==========================================
+    // 4. LIVE CLOCK & AUTO MILESTONE CELEBRATION
     // ==========================================
     const BAZAARO_LAUNCH_DATE = new Date('2026-11-28T00:00:00');
 
@@ -1252,7 +1719,7 @@
     updateClockAndMilestone();
 
     // ==========================================
-    // 3. BOSS EYE CUSTOMIZER (REAL-TIME CLOUD SYNC)
+    // 5. BOSS EYE CUSTOMIZER (REAL-TIME CLOUD SYNC)
     // ==========================================
     rtdb.ref('bazaaro/eyeConfig').on('value', (snap) => {
       const cfg = snap.val();
@@ -1298,7 +1765,49 @@
     }
 
     // ==========================================
-    // 4. PHOTO & VIDEO UPLOAD HANDLER
+    // 6. AETHER AI ASSISTANT (SMART MALAYALAM + ENGLISH HELPER)
+    // ==========================================
+    function askAiAssistant(presetText) {
+      document.getElementById('aiUserQuestionInput').value = presetText;
+      sendAiQuestion();
+    }
+
+    function sendAiQuestion() {
+      const inp = document.getElementById('aiUserQuestionInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      const feed = document.getElementById('aiChatFeedBox');
+      feed.innerHTML += `<div class="ai-msg-user">${q}</div>`;
+      inp.value = '';
+
+      const low = q.toLowerCase();
+      let reply = 'BAZAARO സൂപ്പർ ആപ്പിൽ നിങ്ങൾക്ക് ഫോട്ടോ, വീഡിയോ, റീൽസ്, വാർത്തകൾ, ഷോപ്പിംഗ്, വാഹനങ്ങൾ, 10 ഭക്ഷണ റെസിപ്പികൾ, Kids A-Z ഓഡിയോ, ₹1 ബുക്കുകൾ എന്നിവയെല്ലാം പബ്ലിക് ആയി ഉപയോഗിക്കാം. കൂടുതൽ സഹായത്തിന് +91 9778197726 അല്ലെങ്കിൽ +91 7012253516 എന്ന നമ്പറിൽ ബന്ധപ്പെടുക.';
+
+      if (low.includes('ഫോട്ടോ') || low.includes('വീഡിയോ') || low.includes('photo') || low.includes('video') || low.includes('post')) {
+        reply = 'Home Feed-ൽ "📷 Photo / 🎬 Video ചേർക്കുക" എന്ന ബട്ടണിൽ തൊട്ട് ഗാലറിയിൽ നിന്ന് ഫോട്ടോയോ വീഡിയോയോ തിരഞ്ഞെടുക്കുക. ശേഷം കാറ്റഗറി തിരഞ്ഞെടുത്ത് "Publish Publicly" അമർത്തിയാൽ എല്ലാവർക്കും കാണാം!';
+      } else if (low.includes('പാട്ട്') || low.includes('മ്യൂസിക്') || low.includes('song') || low.includes('bgm') || low.includes('music')) {
+        reply = 'മുകളിലെ ടൂറിസ്റ്റ് ബസ് മ്യൂസിക് ബാറിലെ "+ Song" ബട്ടൺ തൊട്ടാൽ പുതിയ പാട്ടുകളുടെ MP3 ലിങ്ക് ചേർക്കാം. സൗണ്ട് കൂട്ടാനും കുറയ്ക്കാനും അവിടെയുള്ള സ്ലൈഡർ ഉപയോഗിക്കാം.';
+      } else if (low.includes('₹1') || low.includes('പേയ്') || low.includes('upi') || low.includes('qr') || low.includes('pay')) {
+        reply = 'ആദ്യ 3 മാസം സൗജന്യമാണ്. ശേഷം പ്രതിമാസം ₹1 മാത്രം. "Pay & QR" വിഭാഗത്തിൽ പോയി Navi UPI QR സ്കാൻ ചെയ്തോ 9778197726@naviaxis എന്ന ഐഡിയിലേക്കോ പണമടയ്ക്കാം.';
+      } else if (low.includes('aether') || low.includes('സേവന') || low.includes('website') || low.includes('app')) {
+        reply = 'Aether AI Creative വഴി വെബ്‌സൈറ്റ് നിർമ്മാണം, ആപ്പ് നിർമ്മാണം, AI വീഡിയോ, പോസ്റ്റർ ഡിസൈൻ, AI ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവ ചെയ്തു നൽകുന്നു. ബന്ധപ്പെടുക: +91 9778197726, +91 7012253516.';
+      }
+
+      feed.innerHTML += `<div class="ai-msg-bot">🤖 ${reply}</div>`;
+      feed.scrollTop = feed.scrollHeight;
+      speakOut(reply, 'ml-IN');
+    }
+
+    function clearAiChat() {
+      document.getElementById('aiChatFeedBox').innerHTML = `
+        <div class="ai-msg-bot">
+          നമസ്കാരം! ഞാൻ <b>AETHER AI Assistant</b> ആണ്. BAZAARO സൂപ്പർ ആപ്പിൽ നിങ്ങൾക്ക് എന്ത് സഹായമാണ് വേണ്ടത്? ചോദിച്ചോളൂ!
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 7. PHOTO & VIDEO UPLOAD HANDLER
     // ==========================================
     let pendingMediaData = null;
     let pendingMediaType = null;
@@ -1388,7 +1897,7 @@
     }
 
     // ==========================================
-    // 5. 10 FULL KERALA & ARABIAN FOOD RECIPES WITH PHOTOS & STEPS
+    // 8. 10 FULL KERALA & ARABIAN FOOD RECIPES WITH PHOTOS & STEPS
     // ==========================================
     const KERALA_RECIPES = [
       {
@@ -1516,11 +2025,11 @@
     }
 
     function openNotificationsPanel() {
-      switchPage('Follow', document.querySelectorAll('.tab-btn')[1]);
+      switchPage('Follow', document.querySelectorAll('.tab-btn')[2]);
     }
 
     // ==========================================
-    // 6. REAL-TIME PUBLIC FIREBASE LISTENERS (NO FOLLOW LOCK!)
+    // 9. REAL-TIME PUBLIC FIREBASE LISTENERS (NO FOLLOW LOCK!)
     // ==========================================
     const BOSS_NUMBERS = ['9778197726', '7012253516'];
     let shoppingCartCount = 0;
@@ -1615,6 +2124,7 @@
       me = userObj;
       localStorage.setItem('bz3_me', JSON.stringify(me));
       pushLiveNotification(`${name} ഇപ്പോൾ BAZAARO-യിൽ ഓൺലൈൻ വന്നിട്ടുണ്ട്!`);
+      autoUnlockBusMusic();
       renderAll();
     }
 
@@ -1631,7 +2141,7 @@
     }
 
     // ==========================================
-    // 7. CREATE (100% PUBLIC), OWNER-ONLY EDIT/DELETE & BOSS PIN
+    // 10. CREATE (100% PUBLIC), OWNER-ONLY EDIT/DELETE & BOSS PIN
     // ==========================================
     function addPost() {
       const text = document.getElementById('newPostText').value.trim();
@@ -1700,7 +2210,7 @@
         <div class="row-card ${p.pinned ? 'pinned-post-card' : ''}">
           ${p.pinned ? `<div style="font-size:10px;font-weight:900;color:var(--gold);margin-bottom:4px;">📌 PINNED PUBLIC POST</div>` : ''}
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <strong style="font-size:13px;color:var(--cyan);cursor:pointer;" onclick="switchPage('Follow', document.querySelectorAll('.tab-btn')[1]);viewProfile('${p.ownerPhone}')">${p.ownerName}</strong>
+            <strong style="font-size:13px;color:var(--cyan);cursor:pointer;" onclick="switchPage('Follow', document.querySelectorAll('.tab-btn')[2]);viewProfile('${p.ownerPhone}')">${p.ownerName}</strong>
             <span style="font-size:10px;color:var(--gold);background:var(--card2);padding:2px 6px;border-radius:5px;">${p.cat}</span>
           </div>
           ${p.text ? `<p style="font-size:13px;line-height:1.45;">${p.text}</p>` : ''}
@@ -1721,7 +2231,7 @@
     }
 
     // ==========================================
-    // 8. PUBLIC FOLLOW & PUBLIC PROFILE VIEW (NO LOCKS!)
+    // 11. PUBLIC FOLLOW & PUBLIC PROFILE VIEW (NO LOCKS!)
     // ==========================================
     function toggleFollowUser(targetPhone) {
       const key = me.phone + '_' + targetPhone;
@@ -1780,10 +2290,10 @@
     }
 
     // ==========================================
-    // 9. DIRECT PRIVATE MESSAGES (OPEN TO ALL USERS)
+    // 12. DIRECT PRIVATE MESSAGES
     // ==========================================
     function openChat(phone) {
-      switchPage('Messages', document.querySelectorAll('.tab-btn')[2]);
+      switchPage('Messages', document.querySelectorAll('.tab-btn')[3]);
       document.getElementById('msgRecipient').value = phone;
       renderMessages();
     }
@@ -1826,7 +2336,7 @@
     }
 
     // ==========================================
-    // 10. RENDER ALL SECTIONS (100% PUBLIC VISIBILITY)
+    // 13. RENDER ALL SECTIONS (100% PUBLIC VISIBILITY)
     // ==========================================
     function renderAll() {
       if (!me) return;
@@ -1870,7 +2380,6 @@
         ? `<p style="font-size:12px;color:var(--muted);">നിങ്ങൾ ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ചെയ്തിട്ടില്ല (0 Posts).</p>`
         : myPosts.map(p => buildPostCardHTML(p)).join('');
 
-      // EVERY USER SEES ALL PUBLIC POSTS, PHOTOS, VIDEOS & REELS WITHOUT ANY FOLLOW LOCK
       document.getElementById('homePostsList').innerHTML = posts.length === 0
         ? `<div class="card" style="font-size:12px;color:var(--muted);">ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ഇല്ല. മുകളിൽ പുതിയ ഫോട്ടോയോ വീഡിയോയോ പോസ്റ്റോ ഇടൂ!</div>`
         : posts.map(p => buildPostCardHTML(p)).join('');
@@ -1886,7 +2395,6 @@
       renderCatFilter('Reels', 'reelsList', false);
       renderCatFilter('Jobs', 'jobsList', false);
 
-      // Live Notifications List
       const notifs = Object.values(cloudNotifsMap).sort((a, b) => (b.ts || 0) - (a.ts || 0));
       document.getElementById('liveNotifListBox').innerHTML = notifs.length === 0
         ? `<p style="font-size:12px;color:var(--muted);">പുതിയ നോട്ടിഫിക്കേഷനുകൾ ഒന്നും ഇല്ല.</p>`
@@ -1897,7 +2405,6 @@
           </div>
         `).join('');
 
-      // Public Users List (Anyone can view profile, follow, or message)
       const others = users.filter(u => u.phone !== me.phone);
       document.getElementById('usersListContainer').innerHTML = others.length === 0
         ? `<p style="font-size:12px;color:var(--muted);">മറ്റ് യൂസർമാർ ലോഗിൻ ചെയ്യുമ്പോൾ അവരുടെ Online സ്റ്റാറ്റസും പ്രൊഫൈലും ഇവിടെ കാണാം.</p>`
@@ -1920,7 +2427,6 @@
           `;
         }).join('');
 
-      // All registered users available for direct messaging
       const sel = document.getElementById('msgRecipient');
       const prev = sel.value;
       sel.innerHTML = `<option value="">-- ചാറ്റ് ചെയ്യാൻ തിരഞ്ഞെടുക്കുക (${others.length}) --</option>` +
@@ -1930,7 +2436,7 @@
     }
 
     function switchPage(page, btn) {
-      ['Home', 'Follow', 'Messages', 'Profile'].forEach(p => document.getElementById('page' + p).classList.add('hidden'));
+      ['Home', 'Assistant', 'Follow', 'Messages', 'Profile'].forEach(p => document.getElementById('page' + p).classList.add('hidden'));
       document.getElementById('page' + page).classList.remove('hidden');
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
