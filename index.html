@@ -580,7 +580,7 @@
       font-size: 13px;
     }
 
-    /* 16:9 REALISTIC PHOTO-BASED BROADCAST TV STAGE (ZERO CARTOON) */
+    /* 16:9 REALISTIC LIVE VIDEO & STUDIO STAGE */
     .tv-realistic-stage {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -589,24 +589,28 @@
       border-radius: 14px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 0 24px rgba(251, 191, 36, 0.28);
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.32);
       margin-bottom: 8px;
     }
-    .tv-bg-photo {
+    .tv-bg-photo,
+    .tv-real-video-el {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.6s ease, filter 0.5s ease;
-      animation: realCamSlowPan 16s ease-in-out infinite alternate;
+    }
+    .tv-bg-photo {
+      animation: realCamMultiAngle 18s ease-in-out infinite alternate;
     }
     .tv-bg-photo.zoom-phone-check {
-      transform: scale(1.12) translateX(3%);
+      transform: scale(1.14) translateX(4%);
     }
-    @keyframes realCamSlowPan {
-      0%   { transform: scale(1.02) translateX(0px); }
-      100% { transform: scale(1.07) translateX(-8px); }
+    @keyframes realCamMultiAngle {
+      0%   { transform: scale(1.01) translate(0px, 0px); }
+      50%  { transform: scale(1.07) translate(-10px, -4px); }
+      100% { transform: scale(1.04) translate(8px, 2px); }
     }
     .tv-fx-canvas {
       position: absolute;
@@ -618,28 +622,28 @@
     }
     .tv-wall-screen-badge {
       position: absolute;
-      top: 19%;
-      right: 6%;
-      width: 38%;
+      top: 18%;
+      right: 5%;
+      width: 39%;
       background: linear-gradient(135deg, rgba(6, 38, 110, 0.94), rgba(153, 27, 27, 0.94));
       border: 2px solid #fbbf24;
       border-radius: 8px;
       padding: 6px 8px;
       z-index: 3;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
       text-align: center;
     }
     .tv-incoming-phone-card {
       position: absolute;
-      top: 16%;
-      left: 34%;
-      width: 145px;
-      background: rgba(6, 13, 30, 0.95);
+      top: 15%;
+      left: 32%;
+      width: 150px;
+      background: rgba(6, 13, 30, 0.96);
       border: 2px solid #00f0ff;
       border-radius: 14px;
       padding: 6px 8px;
       z-index: 5;
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.65);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.7);
       animation: phonePopIn 0.35s ease-out;
     }
     @keyframes phonePopIn {
@@ -671,8 +675,8 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.6);
     }
     .tv-boss-stamp {
-      background: rgba(0, 0, 0, 0.78);
-      border: 1px solid rgba(251, 191, 36, 0.6);
+      background: rgba(0, 0, 0, 0.8);
+      border: 1px solid rgba(251, 191, 36, 0.65);
       color: #fbbf24;
       font-size: 8.5px;
       font-weight: 900;
@@ -1188,22 +1192,21 @@
       <strong style="color:var(--gold);font-size:15px;">☰ BAZAARO ALL CATEGORIES</strong>
       <button class="btn btn-sm btn-danger" onclick="toggleSideDrawer(false)">✕</button>
     </div>
-    <div class="drawer-item" onclick="drawerJump('catFeedHome', 0)">🏠 Home Public Feed</div>
-    <div class="drawer-item" style="border-color:#ef4444;" onclick="drawerJump('catLiveTv24x7', 1)">📺 BAZAARO NEWS 24x7 Live Video TV</div>
-    <div class="drawer-item" style="border-color:var(--gold);" onclick="drawerJump('catAiLanguageTutor', 2)">🎓 Language Tutor (Video/Call/Chat)</div>
-    <div class="drawer-item" style="border-color:#ff0055;" onclick="drawerJump('catAiPromoCaller', 3)">📢 India Promo Call & WhatsApp Inviter</div>
-    <div class="drawer-item" style="border-color:var(--cyan);" onclick="drawerJump('catSmartTools5', 4)">🧰 Smart Utility Tools</div>
-    <div class="drawer-item" onclick="drawerJump('catWorldNews', 5)">📰 Live World News (Free Auto-Feed)</div>
-    <div class="drawer-item" onclick="drawerJump('catGlobalServices', 6)">🏛️ Courts, Laws & Safety Hub</div>
-    <div class="drawer-item" onclick="drawerJump('catShopping', 7)">🛍️ Shopping & Local Stores</div>
-    <div class="drawer-item" onclick="drawerJump('catVehicles', 8)">🚛 Vehicles & Heavy Trucks</div>
-    <div class="drawer-item" onclick="drawerJump('catFood', 9)">🍛 10 Special Food Recipes</div>
-    <div class="drawer-item" onclick="drawerJump('catReels', 10)">🎬 Public Reels & Videos</div>
-    <div class="drawer-item" onclick="drawerJump('catKids', 11)">🔤 Kids A–Z 5-Language Audio</div>
-    <div class="drawer-item" onclick="drawerJump('catBooks', 12)">📚 31-Day ₹1 Books & Live Classes</div>
-    <div class="drawer-item" onclick="drawerJump('catRecharge', 13)">📱 Mobile Recharge & Bill Pay</div>
-    <div class="drawer-item" onclick="drawerJump('catJobs', 14)">💼 Create Project, Jobs & Health</div>
-    <div class="drawer-item" onclick="drawerJump('catPay', 15)">💳 ₹1 / ₹5 / ₹10 Plans & Navi UPI QR</div>
+    <div class="drawer-item" onclick="drawerJump('catFeedHome', 0)">🏠 Home & Live News TV</div>
+    <div class="drawer-item" style="border-color:var(--gold);" onclick="drawerJump('catAiLanguageTutor', 1)">🎓 Language Tutor (Video/Call/Chat)</div>
+    <div class="drawer-item" style="border-color:#ff0055;" onclick="drawerJump('catAiPromoCaller', 2)">📢 India Promo Call & WhatsApp Inviter</div>
+    <div class="drawer-item" style="border-color:var(--cyan);" onclick="drawerJump('catSmartTools5', 3)">🧰 Smart Utility Tools</div>
+    <div class="drawer-item" onclick="drawerJump('catWorldNews', 4)">📰 Live World News (Free Auto-Feed)</div>
+    <div class="drawer-item" onclick="drawerJump('catGlobalServices', 5)">🏛️ Courts, Laws & Safety Hub</div>
+    <div class="drawer-item" onclick="drawerJump('catShopping', 6)">🛍️ Shopping & Local Stores</div>
+    <div class="drawer-item" onclick="drawerJump('catVehicles', 7)">🚛 Vehicles & Heavy Trucks</div>
+    <div class="drawer-item" onclick="drawerJump('catFood', 8)">🍛 10 Special Food Recipes</div>
+    <div class="drawer-item" onclick="drawerJump('catReels', 9)">🎬 Public Reels & Videos</div>
+    <div class="drawer-item" onclick="drawerJump('catKids', 10)">🔤 Kids A–Z 5-Language Audio</div>
+    <div class="drawer-item" onclick="drawerJump('catBooks', 11)">📚 31-Day ₹1 Books & Live Classes</div>
+    <div class="drawer-item" onclick="drawerJump('catRecharge', 12)">📱 Mobile Recharge & Bill Pay</div>
+    <div class="drawer-item" onclick="drawerJump('catJobs', 13)">💼 Create Project, Jobs & Health</div>
+    <div class="drawer-item" onclick="drawerJump('catPay', 14)">💳 ₹1 / ₹5 / ₹10 Plans & Navi UPI QR</div>
     <div class="drawer-item" style="border-color:var(--cyan);" onclick="toggleSideDrawer(false);switchPage('Assistant', document.querySelectorAll('.tab-btn')[1])">🤖 BAZAARO & Aether Assistant</div>
     <div class="drawer-item" onclick="toggleSideDrawer(false);switchPage('Follow', document.querySelectorAll('.tab-btn')[2])">🌐 Public Users & Notifications</div>
     <div class="drawer-item" onclick="toggleSideDrawer(false);switchPage('Messages', document.querySelectorAll('.tab-btn')[3])">💬 Direct Messages</div>
@@ -1217,7 +1220,7 @@
         <!-- THREE-LINE DRAWER MENU BUTTON -->
         <button class="menu-lines-btn" onclick="toggleSideDrawer(true)" title="All Categories Menu">☰</button>
 
-        <!-- PINNED BAZAARO LOGO WITH EXISTING SIDE LED BEACONS -->
+        <!-- PINNED BAZAARO LOGO WITH EXISTING SIDE LED BEACON LIGHTS -->
         <div class="logo-beacon-group">
           <span class="side-bus-light"></span>
           <div class="pinned-bazaaro-logo" title="BAZAARO Official Icon">
@@ -1378,10 +1381,10 @@
     <div class="news-tag">BAZAARO NEWS</div>
     <div class="news-scroll">
       <span>
-        ⚡ BAZAARO NEWS 24x7 Live TV (തത്സമയ വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ, 1-മിനിറ്റ് പരസ്യങ്ങൾ) • നമ്മുടെ സ്വന്തം ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) • AETHER AI CREATIVE STUDIO സേവനങ്ങൾ: വെബ്‌സൈറ്റ്, ആപ്പ്, വീഡിയോ, പോസ്റ്റർ, ഗാനങ്ങൾ, സ്ക്രിപ്റ്റ്: +91 9778197726, +91 7012253516 ⚡
+        ⚡ BAZAARO NEWS 24x7 Live Video TV (1-Hour Fresh News Cycle • Comedy • Stage Show • 30-Sec Ads) • നമ്മുടെ സ്വന്തം ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) • AETHER AI CREATIVE STUDIO: +91 9778197726, +91 7012253516 ⚡
       </span>
       <span>
-        ⚡ BAZAARO NEWS 24x7 Live TV (തത്സമയ വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ, 1-മിനിറ്റ് പരസ്യങ്ങൾ) • നമ്മുടെ സ്വന്തം ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) • AETHER AI CREATIVE STUDIO സേവനങ്ങൾ: വെബ്‌സൈറ്റ്, ആപ്പ്, വീഡിയോ, പോസ്റ്റർ, ഗാനങ്ങൾ, സ്ക്രിപ്റ്റ്: +91 9778197726, +91 7012253516 ⚡
+        ⚡ BAZAARO NEWS 24x7 Live Video TV (1-Hour Fresh News Cycle • Comedy • Stage Show • 30-Sec Ads) • നമ്മുടെ സ്വന്തം ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) • AETHER AI CREATIVE STUDIO: +91 9778197726, +91 7012253516 ⚡
       </span>
     </div>
   </div>
@@ -1397,7 +1400,7 @@
     <div class="card">
       <div class="sec-head">BAZAARO അക്കൗണ്ട് ലോഗിൻ / രജിസ്റ്റർ</div>
       <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-        ഇന്ത്യയിലെയും ലോകമെമ്പാടുമുള്ള വാർത്തകൾ, 24x7 BAZAARO NEWS ലൈവ് ടിവി, ഭാഷാ പഠനം, ഷോപ്പിംഗ്, റീൽസ് എന്നിവയെല്ലാം ഒരൊറ്റ ആപ്പിൽ.
+        ആപ്പ് തുറക്കുമ്പോൾ തന്നെ 24x7 BAZAARO NEWS ലൈവ് വീഡിയോ, ഭാഷാ പഠനം, ഷോപ്പിംഗ്, റീൽസ് എന്നിവയെല്ലാം ലഭ്യമാണ്.
       </p>
       <label style="font-size:12px;">നിങ്ങളുടെ പേര് (Full Name)</label>
       <input type="text" id="regName" placeholder="ഉദാ: Muhammed Adhil" />
@@ -1413,7 +1416,7 @@
     <!-- 1. HOME / SUPER HUB -->
     <div id="pageHome">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span style="font-size:11px;color:#34d399;font-weight:800;">🌐 India & Global Live • Free Live News Sync</span>
+        <span style="font-size:11px;color:#34d399;font-weight:800;">🌐 India & Global Live • 1-Hour News & Shows</span>
         <select id="langPicker" style="width:auto;margin:0;padding:4px 8px;font-size:11px;" onchange="alert('Language changed to: ' + this.options[this.selectedIndex].text)">
           <option value="ml">മലയാളം</option>
           <option value="en">English</option>
@@ -1424,44 +1427,10 @@
         </select>
       </div>
 
-      <!-- VOICE DOUBT HELPER FOR USERS -->
-      <div class="voice-help-strip">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:11.5px;font-weight:900;color:var(--cyan);">🎙️ സംശയങ്ങൾക്കുള്ള വോയിസ് സഹായി (Voice Guide):</span>
-          <button class="btn btn-sm btn-danger" onclick="stopHelpVoice()">🔇 Stop</button>
-        </div>
-        <div class="voice-chips">
-          <button class="voice-chip" onclick="drawerJump('catLiveTv24x7', 1);start24x7LiveTvBroadcast()">📺 BAZAARO NEWS Live TV കാണാം</button>
-          <button class="voice-chip" onclick="startIndiaPromoCallVoice()">📞 ഇന്ത്യ പ്രൊമോ കോൾ കേൾക്കാം</button>
-          <button class="voice-chip" onclick="speakHelpVoice('ഇത് നമ്മുടെ സ്വന്തം BAZAARO സൂപ്പർ ആപ്പും AETHER AI CREATIVE STUDIO സംവിധാനവുമാണ്. ഞങ്ങളുടെ ബോസ് MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) ആണ്.', 'ml-IN')">🔊 ഇത് ആരുടേതാണ്?</button>
-          <button class="voice-chip" onclick="speakHelpVoice('വെബ്‌സൈറ്റ് നിർമ്മാണം, ആപ്പ് നിർമ്മാണം, വീഡിയോ, പോസ്റ്ററുകൾ, ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവയ്ക്കായി 9778197726 അല്ലെങ്കിൽ 7012253516 എന്നീ നമ്പറുകളിൽ നമ്മുടെ സ്വന്തം Aether AI Creative Studio-യുമായി ബന്ധപ്പെടുക.', 'ml-IN')">🔊 Aether AI Creative Studio</button>
-        </div>
-      </div>
-
-      <!-- ALL CATEGORIES GRID -->
-      <div class="cat-grid">
-        <div class="cat-box active-cat" onclick="selectCategory('catFeedHome', this)"><div class="cat-ico">🏠</div><div class="cat-lbl">Home Feed</div></div>
-        <div class="cat-box" style="border-color:#ef4444;" onclick="selectCategory('catLiveTv24x7', this)"><div class="cat-ico">📺</div><div class="cat-lbl">24x7 Live TV</div></div>
-        <div class="cat-box" style="border-color:var(--gold);" onclick="selectCategory('catAiLanguageTutor', this)"><div class="cat-ico">🎓</div><div class="cat-lbl">Language Tutor</div></div>
-        <div class="cat-box" style="border-color:#ff0055;" onclick="selectCategory('catAiPromoCaller', this)"><div class="cat-ico">📢</div><div class="cat-lbl">India Promo Call</div></div>
-        <div class="cat-box" style="border-color:var(--cyan);" onclick="selectCategory('catSmartTools5', this)"><div class="cat-ico">🧰</div><div class="cat-lbl">Smart Tools</div></div>
-        <div class="cat-box" onclick="selectCategory('catWorldNews', this)"><div class="cat-ico">📰</div><div class="cat-lbl">World News</div></div>
-        <div class="cat-box" style="border-color:var(--cyan);" onclick="selectCategory('catGlobalServices', this)"><div class="cat-ico">🏛️</div><div class="cat-lbl">Courts & Law</div></div>
-        <div class="cat-box" onclick="selectCategory('catShopping', this)"><div class="cat-ico">🛍️</div><div class="cat-lbl">Shopping</div></div>
-        <div class="cat-box" onclick="selectCategory('catVehicles', this)"><div class="cat-ico">🚛</div><div class="cat-lbl">Vehicles</div></div>
-        <div class="cat-box" onclick="selectCategory('catFood', this)"><div class="cat-ico">🍛</div><div class="cat-lbl">Food & Recipes</div></div>
-        <div class="cat-box" onclick="selectCategory('catReels', this)"><div class="cat-ico">🎬</div><div class="cat-lbl">Reels & Videos</div></div>
-        <div class="cat-box" onclick="selectCategory('catKids', this)"><div class="cat-ico">🔤</div><div class="cat-lbl">Kids A-Z Audio</div></div>
-        <div class="cat-box" onclick="selectCategory('catBooks', this)"><div class="cat-ico">📚</div><div class="cat-lbl">₹1 Books</div></div>
-        <div class="cat-box" onclick="selectCategory('catRecharge', this)"><div class="cat-ico">📱</div><div class="cat-lbl">Recharge</div></div>
-        <div class="cat-box" onclick="selectCategory('catJobs', this)"><div class="cat-ico">💼</div><div class="cat-lbl">Jobs & Health</div></div>
-        <div class="cat-box" onclick="selectCategory('catPay', this)"><div class="cat-ico">💳</div><div class="cat-lbl">Pay & QR</div></div>
-      </div>
-
-      <!-- BAZAARO NEWS 24x7 REALISTIC STUDIO & STAGE TV (ZERO CARTOON, FREE LIVE RSS NEWS, SMOKE/STAGE LIGHTS, PHONE CHECK ON CHAT) -->
-      <div id="catLiveTv24x7" class="cat-panel hidden card">
-        <div class="sec-head">
-          <span>📺 BAZAARO NEWS 24x7 Live Broadcast (16:9)</span>
+      <!-- INSTANT ON-OPEN 16:9 BAZAARO NEWS LIVE VIDEO PLAYER (ALWAYS VISIBLE RIGHT WHEN APP OPENS!) -->
+      <div class="card" style="padding:10px;border-color:var(--gold);">
+        <div class="sec-head" style="margin-bottom:6px;">
+          <span>📺 BAZAARO NEWS 24x7 Live Video (16:9)</span>
           <select id="liveTvLangSelect" style="width:auto;margin:0;padding:3px 7px;font-size:11px;" onchange="fetchFreeLiveRssNews(this.value);switchTvProgramSegment(currentTvSegIdx)">
             <option value="ml-IN">മലയാളം Live</option>
             <option value="en-US">English Live</option>
@@ -1471,16 +1440,17 @@
           </select>
         </div>
 
-        <!-- 16:9 PHOTOREALISTIC TV STAGE (NO CARTOON DRAWING) -->
+        <!-- 16:9 ORIGINAL REALISTIC VIDEO / STUDIO PLAYER -->
         <div class="tv-realistic-stage">
           <img id="tvRealisticBgPhoto" class="tv-bg-photo" src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=900&q=80" alt="BAZAARO TV Studio" />
+          <video id="tvCustomMp4VideoEl" class="tv-real-video-el hidden" autoplay loop muted playsinline></video>
           <canvas id="tvStageFxCanvas" class="tv-fx-canvas" width="854" height="480"></canvas>
 
           <!-- Studio Wall Screen Graphic ("BAZAARO NEWS") -->
           <div class="tv-wall-screen-badge" id="tvWallScreenBadge">
             <div style="font-size:13px;font-weight:900;color:#ffffff;letter-spacing:0.6px;" id="tvWallTitle">BAZAARO NEWS</div>
             <div style="background:#dc2626;color:#fde047;font-size:10px;font-weight:900;padding:1px 6px;border-radius:4px;margin:2px 0;" id="tvWallTag">തത്സമയ വാർത്തകൾ</div>
-            <div style="font-size:8.5px;color:#e2e8f0;font-weight:700;" id="tvWallSub">അടിപൊളി വാർത്ത • പ്രത്യേക വാർത്തകൾ</div>
+            <div style="font-size:8.5px;color:#e2e8f0;font-weight:700;" id="tvWallSub">1-Hour Fresh News • Live Broadcast</div>
           </div>
 
           <!-- Glowing Incoming Viewer Smartphone Card when Message Arrives -->
@@ -1495,9 +1465,9 @@
             <div class="tv-top-bar">
               <div>
                 <div style="background:#facc15;color:#050811;font-size:8.5px;font-weight:900;padding:1px 6px;border-radius:3px 3px 0 0;text-align:center;">തത്സമയം</div>
-                <div class="tv-live-box" id="tvProgramBadge">● LIVE 24x7</div>
+                <div class="tv-live-box" id="tvProgramBadge">● LIVE 1-HR NEWS</div>
               </div>
-              <div class="tv-boss-stamp">BAZAARO NEWS • BOSS: MUHAMMED ADHIL</div>
+              <div class="tv-boss-stamp" id="tvScheduleCycleTag">1-HR NEWS ➔ SHOWS ➔ 30S AD</div>
             </div>
 
             <div class="tv-lower-third">
@@ -1511,39 +1481,39 @@
                 </div>
                 <div class="tv-lt-spoken">
                   <span class="tv-lt-spoken-inner" id="tvSpokenMainBanner">
-                    നമസ്കാരം, നമ്മുടെ സ്വന്തം BAZAARO NEWS 24x7 ലൈവ് ടിവിയിലേക്ക് സ്വാഗതം! Play Live TV അമർത്തുക.
+                    നമസ്കാരം, നമ്മുടെ സ്വന്തം BAZAARO NEWS 24x7 ലൈവ് ടിവിയിലേക്ക് സ്വാഗതം! ഇന്നത്തെ പുതിയ വാർത്തകൾ വായിക്കുന്നു...
                   </span>
                 </div>
               </div>
               <div class="tv-lt-yellow-strip" id="tvBottomYellowTicker">
-                🔴 BAZAARO NEWS : അന്നന്നത്തെ പുതിയ വാർത്തകൾ • നമ്മുടെ സ്വന്തം ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)
+                🔴 BAZAARO NEWS : 1 മണിക്കൂർ പുതിയ വാർത്തകൾ • നമ്മുടെ സ്വന്തം ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)
               </div>
             </div>
           </div>
         </div>
 
-        <!-- OPTIONAL STUDIO ANCHOR PHOTO UPLOADER (LOADS YOUR EXACT ANCHOR PHOTO INTO THE TV SCREEN) -->
+        <!-- UPLOAD REAL MP4 VIDEO OR STUDIO ANCHOR PHOTO FOR 100% ORIGINAL VIDEO -->
         <div class="media-upload-bar" style="margin-bottom:8px;">
           <label class="upload-label-btn">
-            📷 നിങ്ങളുടെ Studio Anchor ഫോട്ടോ ചേർക്കുക
-            <input type="file" accept="image/*" style="display:none;" onchange="loadCustomStudioAnchorPhoto(this)" />
+            🎬 Real MP4 Video / 📷 Studio Photo ചേർക്കുക
+            <input type="file" accept="video/*,image/*" style="display:none;" onchange="loadCustomStudioMedia(this)" />
           </label>
-          <span id="studioPhotoStatus" style="font-size:10.5px;color:#34d399;">● Free Live RSS News Connected</span>
+          <span id="studioPhotoStatus" style="font-size:10px;color:#34d399;">● Auto 1-Hr News Cycle Active</span>
         </div>
 
-        <!-- TV CONTROLS & SEGMENT SWITCHERS (DIFFERENT PERSON & STAGE FOR EACH) -->
+        <!-- TV CONTROLS & SEGMENT SWITCHERS -->
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
-          <button class="btn btn-sm btn-gold" id="tvPlayStopBtn" onclick="toggle24x7LiveTv()">▶ Play Live TV & Audio</button>
-          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(0)">📰 News Studio (Meera)</button>
-          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(1)">😂 Comedy Club (Raju Bhai)</button>
-          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(2)">🎤 Concert Stage & Smoke (Arun)</button>
-          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(3)">📢 1-Min Ad Studio (Priya)</button>
+          <button class="btn btn-sm btn-gold" id="tvPlayStopBtn" onclick="toggle24x7LiveTv()">🔊 Listen Live Audio</button>
+          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(0)">📰 1-Hr News (Meera)</button>
+          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(1)">😂 Comedy (Raju Bhai)</button>
+          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(2)">🎤 Stage & Smoke (Arun)</button>
+          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(3)">📢 30-Sec Ad (Priya)</button>
         </div>
 
         <!-- LIVE TV LIKE & AUTO-REPLY INTERACTIVE CHAT -->
         <div class="social-action-bar" style="margin-bottom:8px;">
           <button class="soc-pill-btn" id="tvLikeBtn" onclick="likeLiveTvChannel()">❤️ Like Live TV (<span id="tvLikeCount">0</span>)</button>
-          <button class="soc-pill-btn" onclick="shareAnyItem('BAZAARO NEWS 24x7 Live TV', 'നമ്മുടെ സ്വന്തം BAZAARO 16:9 ലൈവ് ടിവി കാണൂ!')">📤 Share TV</button>
+          <button class="soc-pill-btn" onclick="shareAnyItem('BAZAARO NEWS 24x7 Live Video TV', 'നമ്മുടെ സ്വന്തം BAZAARO 16:9 ലൈവ് ടിവി കാണൂ!')">📤 Share TV</button>
           <span id="adRestCountdownBadge" style="font-size:10.5px;color:var(--gold);font-weight:800;margin-left:auto;"></span>
         </div>
 
@@ -1551,12 +1521,44 @@
           <strong style="font-size:11.5px;color:var(--cyan);display:block;margin-bottom:4px;">
             💬 Live TV Audience Chat (മെസ്സേജ് അയച്ചാൽ ഫോണിൽ നോക്കി വായിച്ച് മറുപടി നൽകും):
           </strong>
-          <div id="tvAudienceChatBox" style="height:130px;overflow-y:auto;margin-bottom:6px;padding:4px;"></div>
+          <div id="tvAudienceChatBox" style="height:110px;overflow-y:auto;margin-bottom:6px;padding:4px;"></div>
           <div style="display:flex;gap:6px;">
             <input type="text" id="tvAudienceMsgInput" placeholder="BAZAARO, AETHER AI CREATIVE STUDIO, വാർത്ത, കോമഡി, പാട്ട് എന്നിവയെക്കുറിച്ച് ചോദിക്കൂ..." style="margin:0;" />
             <button class="btn btn-sm" onclick="sendLiveTvAudienceMessage()">Send</button>
           </div>
         </div>
+      </div>
+
+      <!-- VOICE DOUBT HELPER FOR USERS -->
+      <div class="voice-help-strip">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:11.5px;font-weight:900;color:var(--cyan);">🎙️ സംശയങ്ങൾക്കുള്ള വോയിസ് സഹായി (Voice Guide):</span>
+          <button class="btn btn-sm btn-danger" onclick="stopHelpVoice()">🔇 Stop</button>
+        </div>
+        <div class="voice-chips">
+          <button class="voice-chip" onclick="startIndiaPromoCallVoice()">📞 ഇന്ത്യ പ്രൊമോ കോൾ കേൾക്കാം</button>
+          <button class="voice-chip" onclick="speakHelpVoice('ഇത് നമ്മുടെ സ്വന്തം BAZAARO സൂപ്പർ ആപ്പും AETHER AI CREATIVE STUDIO സംവിധാനവുമാണ്. ഞങ്ങളുടെ ബോസ് MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) ആണ്.', 'ml-IN')">🔊 ഇത് ആരുടേതാണ്?</button>
+          <button class="voice-chip" onclick="speakHelpVoice('വെബ്‌സൈറ്റ് നിർമ്മാണം, ആപ്പ് നിർമ്മാണം, വീഡിയോ, പോസ്റ്ററുകൾ, ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവയ്ക്കായി 9778197726 അല്ലെങ്കിൽ 7012253516 എന്നീ നമ്പറുകളിൽ നമ്മുടെ സ്വന്തം Aether AI Creative Studio-യുമായി ബന്ധപ്പെടുക.', 'ml-IN')">🔊 Aether AI Creative Studio</button>
+        </div>
+      </div>
+
+      <!-- ALL CATEGORIES GRID -->
+      <div class="cat-grid">
+        <div class="cat-box active-cat" onclick="selectCategory('catFeedHome', this)"><div class="cat-ico">🏠</div><div class="cat-lbl">Home Feed</div></div>
+        <div class="cat-box" style="border-color:var(--gold);" onclick="selectCategory('catAiLanguageTutor', this)"><div class="cat-ico">🎓</div><div class="cat-lbl">Language Tutor</div></div>
+        <div class="cat-box" style="border-color:#ff0055;" onclick="selectCategory('catAiPromoCaller', this)"><div class="cat-ico">📢</div><div class="cat-lbl">India Promo Call</div></div>
+        <div class="cat-box" style="border-color:var(--cyan);" onclick="selectCategory('catSmartTools5', this)"><div class="cat-ico">🧰</div><div class="cat-lbl">Smart Tools</div></div>
+        <div class="cat-box" onclick="selectCategory('catWorldNews', this)"><div class="cat-ico">📰</div><div class="cat-lbl">World News</div></div>
+        <div class="cat-box" style="border-color:var(--cyan);" onclick="selectCategory('catGlobalServices', this)"><div class="cat-ico">🏛️</div><div class="cat-lbl">Courts & Law</div></div>
+        <div class="cat-box" onclick="selectCategory('catShopping', this)"><div class="cat-ico">🛍️</div><div class="cat-lbl">Shopping</div></div>
+        <div class="cat-box" onclick="selectCategory('catVehicles', this)"><div class="cat-ico">🚛</div><div class="cat-lbl">Vehicles</div></div>
+        <div class="cat-box" onclick="selectCategory('catFood', this)"><div class="cat-ico">🍛</div><div class="cat-lbl">Food & Recipes</div></div>
+        <div class="cat-box" onclick="selectCategory('catReels', this)"><div class="cat-ico">🎬</div><div class="cat-lbl">Reels & Videos</div></div>
+        <div class="cat-box" onclick="selectCategory('catKids', this)"><div class="cat-ico">🔤</div><div class="cat-lbl">Kids A-Z Audio</div></div>
+        <div class="cat-box" onclick="selectCategory('catBooks', this)"><div class="cat-ico">📚</div><div class="cat-lbl">₹1 Books</div></div>
+        <div class="cat-box" onclick="selectCategory('catRecharge', this)"><div class="cat-ico">📱</div><div class="cat-lbl">Recharge</div></div>
+        <div class="cat-box" onclick="selectCategory('catJobs', this)"><div class="cat-ico">💼</div><div class="cat-lbl">Jobs & Health</div></div>
+        <div class="cat-box" onclick="selectCategory('catPay', this)"><div class="cat-ico">💳</div><div class="cat-lbl">Pay & QR</div></div>
       </div>
 
       <!-- INDIA-ONLY PROMO CALLER & WHATSAPP LINK SENDER (NO MONEY MENTIONED) -->
@@ -1766,7 +1768,7 @@
       <!-- LIVE WORLD, NATIONAL, STATE & DISTRICT NEWS (100% FREE LIVE RSS AUTO-FEED + VOICE) -->
       <div id="catWorldNews" class="cat-panel hidden card">
         <div class="sec-head">
-          <span>📰 BAZAARO NEWS (100% Free Live Internet Feed)</span>
+          <span>📰 BAZAARO NEWS (1-Hour Auto-Refresh Feed)</span>
           <span class="live-badge-pulse">● LIVE RSS SYNC</span>
         </div>
 
@@ -1784,7 +1786,6 @@
           <div id="aiDailyNewsBox"></div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
             <button class="btn btn-sm btn-gold" onclick="readNextUnheardNewsBulletin()">🔊 അടുത്ത പുതിയ വാർത്ത വായിക്കുക</button>
-            <button class="btn btn-sm btn-outline" onclick="drawerJump('catLiveTv24x7', 1);start24x7LiveTvBroadcast()">📺 Watch 16:9 Live TV</button>
             <button class="btn btn-sm" onclick="quickCreateInCategory('News')">+ Post Local News</button>
           </div>
         </div>
@@ -1907,7 +1908,7 @@
         <div class="row-card">
           <strong>AI Video, Music & Website Creation Course (31 Days)</strong>
           <p style="font-size:12px;color:var(--muted);margin:4px 0;">മലയാളത്തിൽ പഠിക്കാം • Daily Live & Notes • ₹1 മാത്രം</p>
-          <button class="btn btn-sm btn-gold" onclick="selectCategory('catPay', document.querySelectorAll('.cat-box')[15])">Subscribe ₹1</button>
+          <button class="btn btn-sm btn-gold" onclick="selectCategory('catPay', document.querySelectorAll('.cat-box')[14])">Subscribe ₹1</button>
         </div>
       </div>
 
@@ -2098,21 +2099,24 @@
 
     rtdb.ref('.info/connected').on('value', (snap) => {
       const dot = document.getElementById('cloudStatusDot');
-      if (snap.val() === true) {
-        dot.innerText = '● LIVE';
-        dot.style.color = '#34d399';
-      } else {
-        dot.innerText = '● SYNC';
-        dot.style.color = '#fbbf24';
+      if (dot) {
+        if (snap.val() === true) {
+          dot.innerText = '● LIVE';
+          dot.style.color = '#34d399';
+        } else {
+          dot.innerText = '● SYNC';
+          dot.style.color = '#fbbf24';
+        }
       }
     });
 
     // ==========================================
-    // 2. SIDE DRAWER MENU (☰)
+    // 2. SIDE DRAWER MENU (☰) & SAFE CATEGORY SWITCHING
     // ==========================================
     function toggleSideDrawer(show) {
       const drawer = document.getElementById('sideDrawer');
       const backdrop = document.getElementById('drawerBackdrop');
+      if (!drawer || !backdrop) return;
       if (show) {
         drawer.classList.remove('hidden');
         backdrop.classList.remove('hidden');
@@ -2130,10 +2134,20 @@
       selectCategory(panelId, targetBox);
     }
 
+    function selectCategory(panelId, el) {
+      document.querySelectorAll('.cat-panel').forEach(p => p.classList.add('hidden'));
+      const targetPanel = document.getElementById(panelId);
+      if (targetPanel) {
+        targetPanel.classList.remove('hidden');
+      }
+      document.querySelectorAll('.cat-box').forEach(b => b.classList.remove('active-cat'));
+      if (el) el.classList.add('active-cat');
+    }
+
     // ==========================================
-    // 3. 100% FREE LIVE INTERNET NEWS FEED (GOOGLE NEWS RSS2JSON) + REALISTIC 16:9 TV STAGE
+    // 3. 1-HOUR NEWS CYCLE ➔ SHOWS ➔ 30-SEC AD BREAK ➔ 1-HOUR NEWS
     // ==========================================
-    let isLiveTvRunning = false;
+    let isLiveTvAudioOn = false;
     let isTvPresenterSpeaking = false;
     let currentTvSegIdx = 0;
     let tvProgramLoopTimer = null;
@@ -2141,12 +2155,13 @@
     let adBreakInterval = null;
     let fxTick = 0;
     let customStudioPhotoDataUrl = null;
+    let customStudioMp4Url = null;
     let newsBulletinRotationIdx = 0;
+    let newsHourStartTimestamp = Date.now();
 
-    // Live fetched news pool (automatically refreshed from Google News RSS for Free!)
     let liveFetchedNewsHeadlines = {
       'ml-IN': [
-        'നമസ്കാരം, BAZAARO NEWS 24x7 തത്സമയ വാർത്തകളിലേക്ക് സ്വാഗതം, ഞാൻ മീര. ഇന്നത്തെ പ്രധാന വാർത്തകൾ വായിക്കുന്നു.',
+        'നമസ്കാരം, BAZAARO NEWS 24x7 തത്സമയ വാർത്തകളിലേക്ക് സ്വാഗതം, ഞാൻ മീര. ഇന്നത്തെ ഏറ്റവും പുതിയ വാർത്തകൾ വായിക്കുന്നു.',
         'കേരളത്തിലും ഇന്ത്യയിലും ഡിജിറ്റൽ സേവനങ്ങളും ഓൺലൈൻ വ്യാപാരവും പുതിയ ഉയരങ്ങളിലേക്ക് കുതിക്കുന്നു.',
         'പ്രാദേശിക സംരംഭകർക്കും കർഷകർക്കും നേരിട്ട് ഉപഭോക്താക്കളുമായി ബന്ധപ്പെടാൻ നമ്മുടെ സ്വന്തം BAZAARO സൂപ്പർ ആപ്പ് സജീവമായി.'
       ],
@@ -2164,9 +2179,9 @@
       ]
     };
 
-    // 100% Free Google News Live RSS Fetcher (No API Key Needed!)
     async function fetchFreeLiveRssNews(langCode) {
-      const lang = langCode || (document.getElementById('liveTvLangSelect') ? document.getElementById('liveTvLangSelect').value : 'ml-IN');
+      const langSel = document.getElementById('liveTvLangSelect');
+      const lang = langCode || (langSel ? langSel.value : 'ml-IN');
       const rssMap = {
         'ml-IN': 'https://news.google.com/rss?hl=ml&gl=IN&ceid=IN:ml',
         'en-US': 'https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en',
@@ -2179,48 +2194,74 @@
         const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`);
         const data = await res.json();
         if (data && data.items && data.items.length > 0) {
-          const freshTitles = data.items.slice(0, 12).map(it => it.title.replace(/ - [^-]+$/, ''));
+          const freshTitles = data.items.slice(0, 15).map(it => it.title.replace(/ - [^-]+$/, ''));
           liveFetchedNewsHeadlines[lang] = freshTitles;
           renderAiDailyNewsFeed();
+          if (currentTvSegIdx === 0) {
+            const firstNews = getFreshDailyNewsText(lang);
+            const bannerEl = document.getElementById('tvSpokenMainBanner');
+            const tickerEl = document.getElementById('tvBottomYellowTicker');
+            if (bannerEl) bannerEl.innerText = firstNews;
+            if (tickerEl) tickerEl.innerText = `🔴 BAZAARO NEWS : ${firstNews}`;
+          }
         }
-      } catch (e) {
-        // Keeps fallback headlines seamlessly if offline
-      }
+      } catch (e) {}
     }
     fetchFreeLiveRssNews('ml-IN');
+    setInterval(() => fetchFreeLiveRssNews(), 3600000);
 
-    function loadCustomStudioAnchorPhoto(input) {
+    function loadCustomStudioMedia(input) {
       const file = input.files && input.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        customStudioPhotoDataUrl = e.target.result;
-        document.getElementById('tvRealisticBgPhoto').src = customStudioPhotoDataUrl;
-        document.getElementById('studioPhotoStatus').innerText = '✅ Custom Studio Anchor Photo Loaded!';
-      };
-      reader.readAsDataURL(file);
+      const imgEl = document.getElementById('tvRealisticBgPhoto');
+      const vidEl = document.getElementById('tvCustomMp4VideoEl');
+      const statusEl = document.getElementById('studioPhotoStatus');
+
+      if (file.type.startsWith('video/')) {
+        customStudioMp4Url = URL.createObjectURL(file);
+        customStudioPhotoDataUrl = null;
+        if (imgEl) imgEl.classList.add('hidden');
+        if (vidEl) {
+          vidEl.classList.remove('hidden');
+          vidEl.src = customStudioMp4Url;
+          vidEl.play().catch(() => {});
+        }
+        if (statusEl) statusEl.innerText = '✅ Original MP4 Video Playing Live!';
+      } else if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          customStudioPhotoDataUrl = e.target.result;
+          customStudioMp4Url = null;
+          if (vidEl) { vidEl.classList.add('hidden'); vidEl.pause(); }
+          if (imgEl) {
+            imgEl.classList.remove('hidden');
+            imgEl.src = customStudioPhotoDataUrl;
+          }
+          if (statusEl) statusEl.innerText = '✅ Studio Anchor Photo Loaded!';
+        };
+        reader.readAsDataURL(file);
+      }
     }
 
-    // Photorealistic Stage Backgrounds & Different Presenters for Each Show
     const TV_SEGMENTS = [
       {
         type: 'NEWS',
-        badge: 'LIVE 24x7',
+        badge: 'LIVE 1-HR NEWS',
         bgPhoto: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=900&q=80',
         wallTitle: 'BAZAARO NEWS',
         wallTag: 'തത്സമയ വാർത്തകൾ',
-        wallSub: 'അടിപൊളി വാർത്ത • പ്രത്യേക വാർത്തകൾ',
-        hostTitle: 'News Anchor: Meera (വാർത്താ വിഭാഗം)',
+        wallSub: '1-Hour Fresh News • Live Broadcast',
+        hostTitle: 'News Anchor: Meera (1-Hour News)',
         scripts: {}
       },
       {
         type: 'COMEDY',
-        badge: 'COMEDY CLUB LIVE',
+        badge: 'COMEDY SHOW',
         bgPhoto: 'https://images.unsplash.com/photo-1527224857830-43a7acc85260?auto=format&fit=crop&w=900&q=80',
         wallTitle: 'BAZAARO COMEDY',
         wallTag: 'ചിരിപ്പൂരം LIVE',
         wallSub: 'രാജു ഭായിയുടെ കോമഡി ഷോ',
-        hostTitle: 'Comedy Host: Raju Bhai (കോമഡി വിഭാഗം)',
+        hostTitle: 'Comedy Host: Raju Bhai (കോമഡി)',
         scripts: {
           'ml-IN': 'ഹലോ കൂട്ടുകാരേ, ഞാൻ നിങ്ങളുടെ സ്വന്തം രാജു ഭായ്! വാർത്തകൾ കേട്ട് ടെൻഷൻ അടിക്കേണ്ട, ഇനി അല്പം ചിരിക്കാം! പണ്ടൊരുത്തൻ ഫോണിൽ അലാറം വെച്ചിട്ട് അലാറം അടിക്കുന്നതിന് അഞ്ച് മിനിറ്റ് മുൻപ് എഴുന്നേറ്റ് അലാറം ഓഫ് ആക്കി വീണ്ടും കിടന്നുറങ്ങി! അതുപോലെ മടിയന്മാരാകാതെ നമ്മുടെ സ്വന്തം BAZAARO ആപ്പിലെ പുതിയ വിശേഷങ്ങൾ നോക്കൂ, ചിരിക്കൂ, സന്തോഷിക്കൂ!',
           'en-US': 'Hey everyone, I am Raju Bhai! Time for a quick laugh on our own BAZAARO Comedy Club! Why did the phone go to school? Because it wanted to get smarter!',
@@ -2231,7 +2272,7 @@
       },
       {
         type: 'STAGE',
-        badge: 'CONCERT STAGE & SONG',
+        badge: 'STAGE SHOW & SONG',
         bgPhoto: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80',
         wallTitle: 'BAZAARO STAGE',
         wallTag: 'LIVE SONG & SMOKE',
@@ -2247,23 +2288,22 @@
       },
       {
         type: 'AD_BREAK',
-        badge: '1-MIN AD BREAK',
+        badge: '30-SEC AD BREAK',
         bgPhoto: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=900&q=80',
         wallTitle: 'AETHER AI STUDIO',
-        wallTag: '1-MIN AD BREAK',
+        wallTag: '30-SEC AD BREAK',
         wallSub: 'Websites • Apps • Posters • Videos',
-        hostTitle: 'Ad Presenter: Priya (1-Min Commercial)',
+        hostTitle: 'Ad Presenter: Priya (30-Sec Commercial)',
         scripts: {
-          'ml-IN': 'ഇപ്പോൾ 1 മിനിറ്റ് പരസ്യ ഇടവേള, ഞാൻ പ്രിയ. നിങ്ങളുടെ ബിസിനസ്സിന് മികച്ച വെബ്‌സൈറ്റുകൾ, മൊബൈൽ ആപ്പുകൾ, പോസ്റ്ററുകൾ, വീഡിയോകൾ, ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവ നിർമ്മിക്കാൻ നമ്മുടെ ബോസ് മുഹമ്മദ് ആദിൽ നേതൃത്വം നൽകുന്ന നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO-യുമായി ബന്ധപ്പെടുക. ഫോൺ: 9778197726, 7012253516.',
-          'en-US': 'We are now in a 1-minute commercial break, I am Priya. Build websites, mobile apps, posters, videos, music, and scripts with our own AETHER AI CREATIVE STUDIO, led by our Boss Muhammed Adhil. Call +91 9778197726 or +91 7012253516.',
-          'hi-IN': 'अब 1 मिनट का विज्ञापन ब्रेक है, मैं प्रिया हूँ। वेबसाइट, ऐप, पोस्टर और वीडियो बनवाने के लिए हमारे अपने AETHER AI CREATIVE STUDIO से संपर्क करें: 9778197726, 7012253516।',
-          'ta-IN': 'இப்போது 1 நிமிட விளம்பர இடைவேளை, நான் பிரியா. இணையதளம், ஆப், போஸ்டர் உருவாக்க நமது AETHER AI CREATIVE STUDIO-வைத் தொடர்பு கொள்ளவும்: 9778197726.',
-          'ar-SA': 'فاصل إعلاني لمدة دقيقة واحدة مع بريا. صمم موقعك وتطبيقك مع AETHER AI CREATIVE STUDIO بإشراف المدير محمد عادل.'
+          'ml-IN': 'ഇപ്പോൾ 30 സെക്കൻഡ് പരസ്യ ഇടവേള, ഞാൻ പ്രിയ. മികച്ച വെബ്‌സൈറ്റുകൾ, ആപ്പുകൾ, പോസ്റ്ററുകൾ, വീഡിയോകൾ, ഗാനങ്ങൾ എന്നിവയ്ക്കായി നമ്മുടെ ബോസ് മുഹമ്മദ് ആദിൽ നേതൃത്വം നൽകുന്ന നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO-യുമായി ബന്ധപ്പെടുക: 9778197726, 7012253516.',
+          'en-US': '30-second commercial break, I am Priya. Build websites, mobile apps, posters, and videos with our own AETHER AI CREATIVE STUDIO, led by Boss Muhammed Adhil: +91 9778197726.',
+          'hi-IN': '30 सेकंड का विज्ञापन ब्रेक, मैं प्रिया हूँ। वेबसाइट, ऐप और वीडियो के लिए AETHER AI CREATIVE STUDIO से संपर्क करें: 9778197726।',
+          'ta-IN': '30 வினாடி விளம்பர இடைவேளை, நான் பிரியா. AETHER AI CREATIVE STUDIO: 9778197726.',
+          'ar-SA': 'فاصل إعلاني لمدة 30 ثانية مع بريا. AETHER AI CREATIVE STUDIO.'
         }
       }
     ];
 
-    // Transparent Stage FX Layer (Smoke Clouds & Concert Lights over Real Stage Photo — Zero Cartoon!)
     const stageSmokeClouds = Array.from({ length: 26 }, (_, i) => ({
       x: (i * 35) % 854,
       y: 280 + (i % 5) * 35,
@@ -2284,7 +2324,6 @@
 
       const seg = TV_SEGMENTS[currentTvSegIdx];
 
-      // Subtle Live Audio Equalizer Bar in Corner
       if (isTvPresenterSpeaking) {
         for (let b = 0; b < 14; b++) {
           const bh = 6 + Math.abs(Math.sin(fxTick * 0.3 + b)) * 22;
@@ -2293,8 +2332,7 @@
         }
       }
 
-      // Stage Show & Song Smoke + Rotating Laser Spotlights
-      if (seg.type === 'STAGE') {
+      if (seg && seg.type === 'STAGE') {
         const colors = ['rgba(0, 240, 255, 0.26)', 'rgba(255, 0, 85, 0.26)', 'rgba(251, 191, 36, 0.26)'];
         for (let s = 0; s < 3; s++) {
           const bx = 160 + s * 260;
@@ -2330,23 +2368,23 @@
       adBreakInterval = setInterval(() => {
         if (adBreakSecondsLeft <= 0) {
           clearInterval(adBreakInterval);
-          badge.innerText = '';
-          if (isLiveTvRunning) {
-            switchTvProgramSegment(0);
-          }
+          if (badge) badge.innerText = '';
+          newsHourStartTimestamp = Date.now();
+          fetchFreeLiveRssNews();
+          switchTvProgramSegment(0);
           return;
         }
-        const m = String(Math.floor(adBreakSecondsLeft / 60)).padStart(2, '0');
-        const s = String(adBreakSecondsLeft % 60).padStart(2, '0');
-        badge.innerText = `⏳ Ad Break (1 Min): ${m}:${s}`;
+        const s = String(adBreakSecondsLeft).padStart(2, '0');
+        if (badge) badge.innerText = `⏳ Ad Break (30s): 00:${s}`;
         adBreakSecondsLeft--;
       }, 1000);
     }
 
     function getFreshDailyNewsText(lang) {
-      // Combine live internet RSS headlines + user-posted News in Firebase so it never repeats!
       const rssPool = liveFetchedNewsHeadlines[lang] || liveFetchedNewsHeadlines['ml-IN'];
-      const userNewsPosts = getPosts().filter(p => p.cat === 'News' && p.text).map(p => `${p.location ? p.location + ' വാർത്ത: ' : ''}${p.text}`);
+      const userNewsPosts = (typeof cloudPostsMap !== 'undefined' && cloudPostsMap)
+        ? Object.values(cloudPostsMap).filter(p => p.cat === 'News' && p.text).map(p => `${p.location ? p.location + ' വാർത്ത: ' : ''}${p.text}`)
+        : [];
       const combinedPool = [...userNewsPosts, ...rssPool];
       const chosen = combinedPool[newsBulletinRotationIdx % combinedPool.length];
       newsBulletinRotationIdx++;
@@ -2356,21 +2394,30 @@
     function switchTvProgramSegment(idx) {
       currentTvSegIdx = idx % TV_SEGMENTS.length;
       const seg = TV_SEGMENTS[currentTvSegIdx];
-      const lang = document.getElementById('liveTvLangSelect').value;
+      const langSel = document.getElementById('liveTvLangSelect');
+      const lang = langSel ? langSel.value : 'ml-IN';
 
-      // Change Realistic Stage Photo & Wall Screen immediately when program switches!
-      const bgImgEl = document.getElementById('tvRealisticBgPhoto');
-      if (seg.type === 'NEWS' && customStudioPhotoDataUrl) {
-        bgImgEl.src = customStudioPhotoDataUrl;
-      } else {
-        bgImgEl.src = seg.bgPhoto;
+      if (!customStudioMp4Url) {
+        const bgImgEl = document.getElementById('tvRealisticBgPhoto');
+        if (bgImgEl) {
+          if (seg.type === 'NEWS' && customStudioPhotoDataUrl) {
+            bgImgEl.src = customStudioPhotoDataUrl;
+          } else {
+            bgImgEl.src = seg.bgPhoto;
+          }
+        }
       }
 
-      document.getElementById('tvProgramBadge').innerText = '● ' + seg.badge;
-      document.getElementById('tvWallTitle').innerText = seg.wallTitle;
-      document.getElementById('tvWallTag').innerText = seg.wallTag;
-      document.getElementById('tvWallSub').innerText = seg.wallSub;
-      document.getElementById('tvHostNameTag').innerText = seg.hostTitle;
+      const bEl = document.getElementById('tvProgramBadge');
+      const wT = document.getElementById('tvWallTitle');
+      const wTag = document.getElementById('tvWallTag');
+      const wSub = document.getElementById('tvWallSub');
+      const hTag = document.getElementById('tvHostNameTag');
+      if (bEl) bEl.innerText = '● ' + seg.badge;
+      if (wT) wT.innerText = seg.wallTitle;
+      if (wTag) wTag.innerText = seg.wallTag;
+      if (wSub) wSub.innerText = seg.wallSub;
+      if (hTag) hTag.innerText = seg.hostTitle;
 
       let scriptText = '';
       if (seg.type === 'NEWS') {
@@ -2379,17 +2426,22 @@
         scriptText = seg.scripts[lang] || seg.scripts['ml-IN'];
       }
 
-      document.getElementById('tvSpokenMainBanner').innerText = scriptText;
-      document.getElementById('tvBottomYellowTicker').innerText = `🔴 ${seg.hostTitle} : ${scriptText}`;
+      const mainBanner = document.getElementById('tvSpokenMainBanner');
+      const yellowTicker = document.getElementById('tvBottomYellowTicker');
+      if (mainBanner) mainBanner.innerText = scriptText;
+      if (yellowTicker) yellowTicker.innerText = `🔴 ${seg.hostTitle} : ${scriptText}`;
 
       if (seg.type === 'AD_BREAK') {
-        startAdBreakCountdown(60); // 1-minute Ad Break
+        startAdBreakCountdown(30);
       } else {
         if (adBreakInterval) clearInterval(adBreakInterval);
-        document.getElementById('adRestCountdownBadge').innerText = '';
+        const adBadge = document.getElementById('adRestCountdownBadge');
+        if (adBadge) adBadge.innerText = '';
       }
 
-      if (isLiveTvRunning && 'speechSynthesis' in window) {
+      if (tvProgramLoopTimer) clearTimeout(tvProgramLoopTimer);
+
+      if (isLiveTvAudioOn && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(scriptText);
         utter.lang = lang;
@@ -2398,44 +2450,61 @@
         utter.onstart = () => { isTvPresenterSpeaking = true; };
         utter.onend = () => {
           isTvPresenterSpeaking = false;
-          if (isLiveTvRunning && seg.type !== 'AD_BREAK') {
-            tvProgramLoopTimer = setTimeout(() => {
-              if (isLiveTvRunning) {
-                switchTvProgramSegment((currentTvSegIdx + 1) % TV_SEGMENTS.length);
-              }
-            }, 1400);
-          }
+          advanceTvCycleAutomatically(seg.type);
         };
         window.speechSynthesis.speak(utter);
+      } else if (seg.type !== 'AD_BREAK') {
+        tvProgramLoopTimer = setTimeout(() => {
+          advanceTvCycleAutomatically(seg.type);
+        }, 14000);
+      }
+    }
+
+    function advanceTvCycleAutomatically(currentType) {
+      const elapsedMs = Date.now() - newsHourStartTimestamp;
+      const ONE_HOUR_MS = 3600000;
+
+      if (currentType === 'NEWS') {
+        if (elapsedMs < ONE_HOUR_MS) {
+          switchTvProgramSegment(0);
+        } else {
+          switchTvProgramSegment(1);
+        }
+      } else if (currentType === 'COMEDY') {
+        switchTvProgramSegment(2);
+      } else if (currentType === 'STAGE') {
+        switchTvProgramSegment(3);
       }
     }
 
     function start24x7LiveTvBroadcast() {
-      isLiveTvRunning = true;
+      isLiveTvAudioOn = true;
       const btn = document.getElementById('tvPlayStopBtn');
-      btn.innerText = '⏹️ Stop Live TV';
-      btn.classList.remove('btn-gold');
-      btn.classList.add('btn-danger');
+      if (btn) {
+        btn.innerText = '🔇 Mute Live Audio';
+        btn.classList.remove('btn-gold');
+        btn.classList.add('btn-danger');
+      }
       switchTvProgramSegment(currentTvSegIdx);
     }
 
     function toggle24x7LiveTv() {
-      if (isLiveTvRunning) {
-        isLiveTvRunning = false;
+      if (isLiveTvAudioOn) {
+        isLiveTvAudioOn = false;
         isTvPresenterSpeaking = false;
-        if (tvProgramLoopTimer) clearTimeout(tvProgramLoopTimer);
-        if (adBreakInterval) clearInterval(adBreakInterval);
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         const btn = document.getElementById('tvPlayStopBtn');
-        btn.innerText = '▶ Play Live TV & Audio';
-        btn.classList.remove('btn-danger');
-        btn.classList.add('btn-gold');
+        if (btn) {
+          btn.innerText = '🔊 Listen Live Audio';
+          btn.classList.remove('btn-danger');
+          btn.classList.add('btn-gold');
+        }
       } else {
         start24x7LiveTvBroadcast();
       }
     }
 
-    // Live TV Like & Audience Chat (Shows Incoming Smartphone Card + Camera Zoom on Message!)
+    // Live TV Like & Audience Chat
     rtdb.ref('bazaaro/liveTv/likes').on('value', (snap) => {
       const val = snap.val() || {};
       const cntEl = document.getElementById('tvLikeCount');
@@ -2466,18 +2535,21 @@
     function showIncomingPhoneOnTv(senderName, msgText) {
       const phoneCard = document.getElementById('tvIncomingPhoneCard');
       const bgImg = document.getElementById('tvRealisticBgPhoto');
-      document.getElementById('tvPhoneScreenSender').innerText = senderName;
-      document.getElementById('tvPhoneScreenText').innerText = msgText;
-      phoneCard.classList.remove('hidden');
-      bgImg.classList.add('zoom-phone-check');
+      const sEl = document.getElementById('tvPhoneScreenSender');
+      const tEl = document.getElementById('tvPhoneScreenText');
+      if (sEl) sEl.innerText = senderName;
+      if (tEl) tEl.innerText = msgText;
+      if (phoneCard) phoneCard.classList.remove('hidden');
+      if (bgImg) bgImg.classList.add('zoom-phone-check');
       setTimeout(() => {
-        phoneCard.classList.add('hidden');
-        bgImg.classList.remove('zoom-phone-check');
+        if (phoneCard) phoneCard.classList.add('hidden');
+        if (bgImg) bgImg.classList.remove('zoom-phone-check');
       }, 5500);
     }
 
     function sendLiveTvAudienceMessage() {
       const inp = document.getElementById('tvAudienceMsgInput');
+      if (!inp) return;
       const txt = inp.value.trim();
       if (!txt || !me) return;
       inp.value = '';
@@ -2489,7 +2561,6 @@
         isHost: false
       });
 
-      // Pop up smartphone card on TV & zoom camera so presenter reads the message!
       showIncomingPhoneOnTv(me.name, txt);
 
       const low = txt.toLowerCase();
@@ -2505,12 +2576,12 @@
         autoAction = () => switchTvProgramSegment(1);
       } else if (low.includes('news') || low.includes('വാർത്ത')) {
         hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ മീര അവതരിപ്പിക്കുന്ന BAZAARO NEWS സ്റ്റുഡിയോയിലേക്ക് മാറ്റുന്നു!`;
-        autoAction = () => switchTvProgramSegment(0);
+        autoAction = () => { newsHourStartTimestamp = Date.now(); switchTvProgramSegment(0); };
       } else if (low.includes('stage') || low.includes('സ്റ്റേജ്') || low.includes('song') || low.includes('പാട്ട്')) {
         hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ സ്മോക്ക് ലൈറ്റുകളോടെ അരുൺ അവതരിപ്പിക്കുന്ന കൺസേർട്ട് സ്റ്റേജിലേക്ക് മാറ്റുന്നു!`;
         autoAction = () => switchTvProgramSegment(2);
       } else if (low.includes('ad') || low.includes('പരസ്യം')) {
-        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ പ്രിയ അവതരിപ്പിക്കുന്ന 1 മിനിറ്റ് പരസ്യ സ്റ്റുഡിയോയിലേക്ക് മാറ്റുന്നു!`;
+        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ പ്രിയ അവതരിപ്പിക്കുന്ന 30 സെക്കൻഡ് പരസ്യ സ്റ്റുഡിയോയിലേക്ക് മാറ്റുന്നു!`;
         autoAction = () => switchTvProgramSegment(3);
       }
 
@@ -2522,8 +2593,10 @@
           text: hostReply,
           isHost: true
         });
-        document.getElementById('tvSpokenMainBanner').innerText = hostReply;
-        document.getElementById('tvBottomYellowTicker').innerText = `🔴 LIVE REPLY : ${hostReply}`;
+        const mainBanner = document.getElementById('tvSpokenMainBanner');
+        const yellowTicker = document.getElementById('tvBottomYellowTicker');
+        if (mainBanner) mainBanner.innerText = hostReply;
+        if (yellowTicker) yellowTicker.innerText = `🔴 LIVE REPLY : ${hostReply}`;
         isTvPresenterSpeaking = true;
         speakHelpVoice(hostReply, 'ml-IN');
         if (autoAction) autoAction();
@@ -2534,8 +2607,10 @@
     // 4. INDIA-ONLY (+91) PROMO CALLER & WHATSAPP LINK SENDER (ZERO PRICE MENTION)
     // ==========================================
     function startIndiaPromoCallVoice() {
-      const callee = (document.getElementById('promoCalleeName') && document.getElementById('promoCalleeName').value.trim()) || 'സുഹൃത്തേ';
-      const phoneRaw = (document.getElementById('promoCalleePhone') && document.getElementById('promoCalleePhone').value.trim().replace(/\D/g, '')) || '';
+      const nameEl = document.getElementById('promoCalleeName');
+      const phoneEl = document.getElementById('promoCalleePhone');
+      const callee = (nameEl && nameEl.value.trim()) || 'സുഹൃത്തേ';
+      const phoneRaw = (phoneEl && phoneEl.value.trim().replace(/\D/g, '')) || '';
       if (phoneRaw && phoneRaw.length !== 10) {
         return alert('തൽക്കാലം ഇന്ത്യയിലെ 10 അക്ക മൊബൈൽ നമ്പറുകൾ (+91) മാത്രമേ വിളിക്കാൻ സാധിക്കുകയുള്ളൂ.');
       }
@@ -2557,14 +2632,18 @@
     }
 
     function handleCalleeResponse(presetFeedback) {
-      document.getElementById('calleeCustomFeedbackInput').value = presetFeedback;
+      const inp = document.getElementById('calleeCustomFeedbackInput');
+      if (inp) inp.value = presetFeedback;
       saveCalleeFeedbackAndAskWhatsApp();
     }
 
     function saveCalleeFeedbackAndAskWhatsApp() {
-      const callee = document.getElementById('promoCalleeName').value.trim() || 'Indian User';
-      const phoneRaw = document.getElementById('promoCalleePhone').value.trim().replace(/\D/g, '');
-      const feedback = document.getElementById('calleeCustomFeedbackInput').value.trim();
+      const nameEl = document.getElementById('promoCalleeName');
+      const phoneEl = document.getElementById('promoCalleePhone');
+      const fbEl = document.getElementById('calleeCustomFeedbackInput');
+      const callee = (nameEl && nameEl.value.trim()) || 'Indian User';
+      const phoneRaw = (phoneEl && phoneEl.value.trim().replace(/\D/g, '')) || '';
+      const feedback = fbEl ? fbEl.value.trim() : '';
       if (!feedback) return alert('വിളിച്ച ആൾ പറഞ്ഞ കാര്യം എഴുതുക.');
 
       const ts = Date.now();
@@ -2584,11 +2663,11 @@
           if (asked) waNum = asked.replace(/\D/g, '').slice(-10);
         }
         if (waNum && waNum.length === 10) {
-          const inviteMsg = `നമസ്കാരം ${callee}! 🌟\nനമ്മുടെ സ്വന്തം ബോസ് *MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)* നേതൃത്വം നൽകുന്ന *BAZAARO Super App*-ലേക്ക് സ്വാഗതം!\n\n✅ 24x7 BAZAARO NEWS Live TV (വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ)\n✅ Video Call വഴി ഭാഷാ പഠനം\n✅ ലോക-ജില്ലാ വാർത്തകൾ & കോടതി നിയമങ്ങൾ\n✅ ഷോപ്പിംഗ്, റീൽസ്, ജോലികൾ & നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO സേവനങ്ങൾ\n\nഇപ്പോൾ തന്നെ തുറന്നു നോക്കൂ 👉 https://bazaaro1.vercel.app\nബന്ധപ്പെടാൻ: +91 9778197726, +91 7012253516`;
+          const inviteMsg = `നമസ്കാരം ${callee}! 🌟\nനമ്മുടെ സ്വന്തം ബോസ് *MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)* നേതൃത്വം നൽകുന്ന *BAZAARO Super App*-ലേക്ക് സ്വാഗതം!\n\n✅ 24x7 BAZAARO NEWS Live Video TV (വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ)\n✅ Video Call വഴി ഭാഷാ പഠനം\n✅ ലോക-ജില്ലാ വാർത്തകൾ & കോടതി നിയമങ്ങൾ\n✅ ഷോപ്പിംഗ്, റീൽസ്, ജോലികൾ & നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO സേവനങ്ങൾ\n\nഇപ്പോൾ തന്നെ തുറന്നു നോക്കൂ 👉 https://bazaaro1.vercel.app\nബന്ധപ്പെടാൻ: +91 9778197726, +91 7012253516`;
           window.open(`https://wa.me/91${waNum}?text=${encodeURIComponent(inviteMsg)}`, '_blank');
         }
       }
-      document.getElementById('calleeCustomFeedbackInput').value = '';
+      if (fbEl) fbEl.value = '';
     }
 
     rtdb.ref('bazaaro/promoCalls').limitToLast(25).on('value', (snap) => {
@@ -2613,7 +2692,8 @@
     // 5. RENDER LIVE INTERNET NEWS LIST & NON-REPEATING VOICE READER
     // ==========================================
     function renderAiDailyNewsFeed() {
-      const lang = document.getElementById('aiNewsLangSelect') ? document.getElementById('aiNewsLangSelect').value : 'ml-IN';
+      const langSel = document.getElementById('aiNewsLangSelect');
+      const lang = langSel ? langSel.value : 'ml-IN';
       const items = liveFetchedNewsHeadlines[lang] || liveFetchedNewsHeadlines['ml-IN'];
       const dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
       const box = document.getElementById('aiDailyNewsBox');
@@ -2627,10 +2707,13 @@
     renderAiDailyNewsFeed();
 
     function readNextUnheardNewsBulletin() {
-      const lang = document.getElementById('aiNewsLangSelect') ? document.getElementById('aiNewsLangSelect').value : 'ml-IN';
+      const langSel = document.getElementById('aiNewsLangSelect');
+      const lang = langSel ? langSel.value : 'ml-IN';
       const nextStory = getFreshDailyNewsText(lang);
-      document.getElementById('tvSpokenMainBanner').innerText = nextStory;
-      document.getElementById('tvBottomYellowTicker').innerText = `🔴 BAZAARO NEWS : ${nextStory}`;
+      const mainBanner = document.getElementById('tvSpokenMainBanner');
+      const yellowTicker = document.getElementById('tvBottomYellowTicker');
+      if (mainBanner) mainBanner.innerText = nextStory;
+      if (yellowTicker) yellowTicker.innerText = `🔴 BAZAARO NEWS : ${nextStory}`;
       speakHelpVoice(nextStory, lang);
     }
 
@@ -2664,6 +2747,7 @@
       const law = AI_COURT_LAWS_DB[key];
       if (!law) return;
       const box = document.getElementById('aiLawExplanationBox');
+      if (!box) return;
       box.classList.remove('hidden');
       box.innerHTML = `
         <strong style="color:var(--gold);font-size:13px;">${law.title}</strong>
@@ -2674,9 +2758,11 @@
     }
 
     function askCustomCourtLaw() {
-      const q = document.getElementById('customLawQueryInput').value.trim();
+      const qInp = document.getElementById('customLawQueryInput');
+      const q = qInp ? qInp.value.trim() : '';
       if (!q) return alert('അറിയേണ്ട നിയമത്തെക്കുറിച്ച് എഴുതുക.');
       const box = document.getElementById('aiLawExplanationBox');
+      if (!box) return;
       box.classList.remove('hidden');
       const ans = `"${q}" എന്ന വിഷയത്തിൽ ഇന്ത്യൻ നിയമപ്രകാരം രേഖാമൂലമുള്ള കരാറുകളും തെളിവുകളും സൂക്ഷിക്കേണ്ടതാണ്. സിവിൽ/ക്രിമിനൽ കോടതി നടപടികൾക്ക് അടുത്തുള്ള ലീഗൽ സർവീസസ് അതോറിറ്റി (15100) അല്ലെങ്കിൽ e-Courts പോർട്ടൽ വഴി സൗജന്യ നിയമോപദേശം തേടാവുന്നതാണ്.`;
       box.innerHTML = `
@@ -2730,34 +2816,39 @@
       const camVideo = document.getElementById('userSelfCameraVideo');
       const voiceBadge = document.getElementById('voiceOnlyUserBadge');
       const langSel = document.getElementById('tutorTargetLang');
-      const langCode = langSel.value;
-      const langName = langSel.options[langSel.selectedIndex].getAttribute('data-name');
-      const topic = document.getElementById('tutorTopicSelect').value;
+      const langCode = langSel ? langSel.value : 'en-US';
+      const langName = langSel ? langSel.options[langSel.selectedIndex].getAttribute('data-name') : 'English';
+      const topicEl = document.getElementById('tutorTopicSelect');
+      const topic = topicEl ? topicEl.value : 'Daily Conversation';
 
-      stage.classList.remove('hidden');
+      if (stage) stage.classList.remove('hidden');
       callSeconds = 0;
-      document.getElementById('callTimerText').innerText = '00:00';
+      const tText = document.getElementById('callTimerText');
+      if (tText) tText.innerText = '00:00';
       callTimerInterval = setInterval(() => {
         callSeconds++;
-        document.getElementById('callTimerText').innerText = formatCallDuration(callSeconds);
+        if (tText) tText.innerText = formatCallDuration(callSeconds);
       }, 1000);
 
       if (mode === 'video') {
-        badge.innerText = `● LIVE VIDEO CALL (${langName})`;
+        if (badge) badge.innerText = `● LIVE VIDEO CALL (${langName})`;
         try {
           localCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
-          camVideo.srcObject = localCameraStream;
-          camVideo.classList.remove('hidden');
-          voiceBadge.classList.add('hidden');
+          if (camVideo) {
+            camVideo.srcObject = localCameraStream;
+            camVideo.classList.remove('hidden');
+          }
+          if (voiceBadge) voiceBadge.classList.add('hidden');
         } catch (err) {
-          camVideo.classList.add('hidden');
-          voiceBadge.classList.remove('hidden');
-          document.getElementById('liveSpeechTranscript').innerText = '⚠️ ക്യാമറ പെർമിഷൻ ലഭിച്ചില്ല, അതിനാൽ ഓഡിയോ മോഡിൽ തുടരുന്നു.';
+          if (camVideo) camVideo.classList.add('hidden');
+          if (voiceBadge) voiceBadge.classList.remove('hidden');
+          const trBox = document.getElementById('liveSpeechTranscript');
+          if (trBox) trBox.innerText = '⚠️ ക്യാമറ പെർമിഷൻ ലഭിച്ചില്ല, അതിനാൽ ഓഡിയോ മോഡിൽ തുടരുന്നു.';
         }
       } else {
-        badge.innerText = `● LIVE NORMAL VOICE CALL (${langName})`;
-        camVideo.classList.add('hidden');
-        voiceBadge.classList.remove('hidden');
+        if (badge) badge.innerText = `● LIVE NORMAL VOICE CALL (${langName})`;
+        if (camVideo) camVideo.classList.add('hidden');
+        if (voiceBadge) voiceBadge.classList.remove('hidden');
       }
 
       const greetingMap = {
@@ -2792,7 +2883,8 @@
         try { speechRecInstance.abort(); } catch (e) {}
       }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      document.getElementById('aiCallStageBox').classList.add('hidden');
+      const stage = document.getElementById('aiCallStageBox');
+      if (stage) stage.classList.add('hidden');
       if (!silent && activeCallMode) {
         appendTutorBubble('bot', `📵 Call Ended (${formatCallDuration(callSeconds)}). നല്ല പരിശീലനമായിരുന്നു!`);
       }
@@ -2800,7 +2892,8 @@
     }
 
     async function listenUserVoiceForTutor() {
-      const langCode = document.getElementById('tutorTargetLang').value;
+      const langSel = document.getElementById('tutorTargetLang');
+      const langCode = langSel ? langSel.value : 'en-US';
       const transcriptBox = document.getElementById('liveSpeechTranscript');
       const btn = document.getElementById('micListenBtn');
 
@@ -2811,7 +2904,7 @@
       try {
         micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
       } catch (permErr) {
-        transcriptBox.innerText = '⚠️ മൈക്രോഫോൺ പെർമിഷൻ (Microphone Permission) ഫോൺ Settings-ൽ Allow ആക്കുക.';
+        if (transcriptBox) transcriptBox.innerText = '⚠️ മൈക്രോഫോൺ പെർമിഷൻ (Microphone Permission) ഫോൺ Settings-ൽ Allow ആക്കുക.';
         return;
       }
 
@@ -2827,8 +2920,8 @@
           speechRecInstance.maxAlternatives = 1;
 
           let finalTranscript = '';
-          btn.innerText = '👂 Listening... സംസാരിക്കൂ';
-          transcriptBox.innerText = '🎙️ ഇപ്പോൾ വ്യക്തമായി സംസാരിക്കൂ...';
+          if (btn) btn.innerText = '👂 Listening... സംസാരിക്കൂ';
+          if (transcriptBox) transcriptBox.innerText = '🎙️ ഇപ്പോൾ വ്യക്തമായി സംസാരിക്കൂ...';
 
           speechRecInstance.onresult = (event) => {
             let interim = '';
@@ -2839,14 +2932,14 @@
                 interim += event.results[i][0].transcript;
               }
             }
-            transcriptBox.innerText = `🗣️ കേൾക്കുന്നു: "${finalTranscript || interim}"`;
+            if (transcriptBox) transcriptBox.innerText = `🗣️ കേൾക്കുന്നു: "${finalTranscript || interim}"`;
           };
 
           speechRecInstance.onerror = (ev) => {
             if (micStream) micStream.getTracks().forEach(t => t.stop());
-            btn.innerText = '🎙️ Speak Now (സംസാരിക്കുക)';
+            if (btn) btn.innerText = '🎙️ Speak Now (സംസാരിക്കുക)';
             if (ev.error === 'not-allowed') {
-              transcriptBox.innerText = '⚠️ മൈക്ക് പെർമിഷൻ ബ്ലോക്ക് ആണ്. Chrome/App Settings-ൽ Mic Allow ചെയ്യുക.';
+              if (transcriptBox) transcriptBox.innerText = '⚠️ മൈക്ക് പെർമിഷൻ ബ്ലോക്ക് ആണ്. Chrome/App Settings-ൽ Mic Allow ചെയ്യുക.';
             } else {
               startWebViewVoiceFallback(langCode, transcriptBox);
             }
@@ -2854,11 +2947,11 @@
 
           speechRecInstance.onend = () => {
             if (micStream) micStream.getTracks().forEach(t => t.stop());
-            btn.innerText = '🎙️ Speak Now (സംസാരിക്കുക)';
+            if (btn) btn.innerText = '🎙️ Speak Now (സംസാരിക്കുക)';
             if (finalTranscript.trim()) {
-              transcriptBox.innerText = `🗣️ You said: "${finalTranscript.trim()}"`;
+              if (transcriptBox) transcriptBox.innerText = `🗣️ You said: "${finalTranscript.trim()}"`;
               processTutorLanguageInput(finalTranscript.trim(), true);
-            } else if (!transcriptBox.innerHTML.includes('Android App Mic Mode')) {
+            } else if (transcriptBox && !transcriptBox.innerHTML.includes('Android App Mic Mode')) {
               startWebViewVoiceFallback(langCode, transcriptBox);
             }
           };
@@ -2875,6 +2968,7 @@
     }
 
     function startWebViewVoiceFallback(langCode, transcriptBox) {
+      if (!transcriptBox) return;
       const samplePhrases = {
         'en-US': 'Hello, my name is Adhil and I am learning English today.',
         'ar-SA': 'مرحباً، أنا أتعلم اللغة العربية اليوم.',
@@ -2892,11 +2986,13 @@
     }
 
     function focusTutorChat() {
-      document.getElementById('tutorChatInput').focus();
+      const inp = document.getElementById('tutorChatInput');
+      if (inp) inp.focus();
     }
 
     function sendTutorChatMessage() {
       const inp = document.getElementById('tutorChatInput');
+      if (!inp) return;
       const txt = inp.value.trim();
       if (!txt) return;
       inp.value = '';
@@ -2905,6 +3001,7 @@
 
     function appendTutorBubble(who, htmlMsg) {
       const feed = document.getElementById('tutorChatFeed');
+      if (!feed) return;
       feed.innerHTML += `<div class="${who === 'user' ? 'ai-msg-user' : 'ai-msg-bot'}">${htmlMsg}</div>`;
       feed.scrollTop = feed.scrollHeight;
     }
@@ -2912,9 +3009,10 @@
     function processTutorLanguageInput(userText, speakReply) {
       appendTutorBubble('user', userText);
       const langSel = document.getElementById('tutorTargetLang');
-      const langCode = langSel.value;
-      const langName = langSel.options[langSel.selectedIndex].getAttribute('data-name');
-      const topic = document.getElementById('tutorTopicSelect').value;
+      const langCode = langSel ? langSel.value : 'en-US';
+      const langName = langSel ? langSel.options[langSel.selectedIndex].getAttribute('data-name') : 'English';
+      const topicEl = document.getElementById('tutorTopicSelect');
+      const topic = topicEl ? topicEl.value : 'Daily Conversation';
 
       const cleaned = userText.charAt(0).toUpperCase() + userText.slice(1);
       let aiSpoken = '';
@@ -2994,22 +3092,28 @@
         const docs = data.docs ? Object.values(data.docs) : [];
         const bills = data.bills ? Object.values(data.bills) : [];
 
-        document.getElementById('savedDocsList').innerHTML = docs.map(d => `
-          <div style="display:flex;justify-content:space-between;align-items:center;background:#040812;padding:6px 8px;border-radius:7px;margin-bottom:4px;font-size:11.5px;">
-            <span>📄 <b>${d.name}</b> • Expiry: <span style="color:var(--gold);">${d.expiry}</span></span>
-            <button class="btn btn-sm btn-danger" onclick="rtdb.ref('bazaaro/userTools/${me.phone}/docs/${d.id}').remove()">✕</button>
-          </div>
-        `).join('');
-
-        document.getElementById('savedBillsList').innerHTML = bills.map(b => `
-          <div style="display:flex;justify-content:space-between;align-items:center;background:#040812;padding:6px 8px;border-radius:7px;margin-bottom:4px;font-size:11.5px;">
-            <span style="${b.paid ? 'text-decoration:line-through;opacity:0.6;' : ''}">⚡ <b>${b.title}</b> — ₹${b.amt}</span>
-            <div style="display:flex;gap:4px;">
-              <button class="btn btn-sm ${b.paid ? 'btn-outline' : 'btn-success'}" onclick="toggleBillPaid(${b.id}, ${b.paid})">${b.paid ? 'Paid ✓' : 'Mark Paid'}</button>
-              <button class="btn btn-sm btn-danger" onclick="rtdb.ref('bazaaro/userTools/${me.phone}/bills/${b.id}').remove()">✕</button>
+        const docsListEl = document.getElementById('savedDocsList');
+        if (docsListEl) {
+          docsListEl.innerHTML = docs.map(d => `
+            <div style="display:flex;justify-content:space-between;align-items:center;background:#040812;padding:6px 8px;border-radius:7px;margin-bottom:4px;font-size:11.5px;">
+              <span>📄 <b>${d.name}</b> • Expiry: <span style="color:var(--gold);">${d.expiry}</span></span>
+              <button class="btn btn-sm btn-danger" onclick="rtdb.ref('bazaaro/userTools/${me.phone}/docs/${d.id}').remove()">✕</button>
             </div>
-          </div>
-        `).join('');
+          `).join('');
+        }
+
+        const billsListEl = document.getElementById('savedBillsList');
+        if (billsListEl) {
+          billsListEl.innerHTML = bills.map(b => `
+            <div style="display:flex;justify-content:space-between;align-items:center;background:#040812;padding:6px 8px;border-radius:7px;margin-bottom:4px;font-size:11.5px;">
+              <span style="${b.paid ? 'text-decoration:line-through;opacity:0.6;' : ''}">⚡ <b>${b.title}</b> — ₹${b.amt}</span>
+              <div style="display:flex;gap:4px;">
+                <button class="btn btn-sm ${b.paid ? 'btn-outline' : 'btn-success'}" onclick="toggleBillPaid(${b.id}, ${b.paid})">${b.paid ? 'Paid ✓' : 'Mark Paid'}</button>
+                <button class="btn btn-sm btn-danger" onclick="rtdb.ref('bazaaro/userTools/${me.phone}/bills/${b.id}').remove()">✕</button>
+              </div>
+            </div>
+          `).join('');
+        }
       });
     }
 
@@ -3020,8 +3124,10 @@
 
     function updateClockAndMilestone() {
       const now = new Date();
-      document.getElementById('uiTime').innerText = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      document.getElementById('uiDate').innerText = now.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      const tEl = document.getElementById('uiTime');
+      const dEl = document.getElementById('uiDate');
+      if (tEl) tEl.innerText = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      if (dEl) dEl.innerText = now.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
 
       const diffMs = Math.max(0, now - BAZAARO_LAUNCH_DATE);
       const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
@@ -3039,7 +3145,8 @@
       } else if (totalDays >= 1) {
         badgeText = `🚀 DAY ${totalDays} LIVE • INDIA & WORLD SUPER APP 🚀`;
       }
-      document.getElementById('milestoneCelebrationText').innerText = badgeText;
+      const mEl = document.getElementById('milestoneCelebrationText');
+      if (mEl) mEl.innerText = badgeText;
     }
     setInterval(updateClockAndMilestone, 1000);
     updateClockAndMilestone();
@@ -3054,12 +3161,18 @@
         document.documentElement.style.setProperty('--eye-sclera', cfg.sclera || '#ffffff');
         document.documentElement.style.setProperty('--eye-pupil', cfg.pupil || '#050505');
         document.documentElement.style.setProperty('--eye-anim', cfg.anim || 'exactVideoEyeSequence 7.2s ease-in-out infinite');
-        document.getElementById('pickOuter').value = cfg.outer || '#ff0818';
-        document.getElementById('pickSclera').value = cfg.sclera || '#ffffff';
-        document.getElementById('pickPupil').value = cfg.pupil || '#050505';
-        document.getElementById('eyeTextInput').value = cfg.label || '';
-        document.getElementById('eyeSvgTextL').textContent = cfg.label || '';
-        document.getElementById('eyeSvgTextR').textContent = cfg.label || '';
+        const pOut = document.getElementById('pickOuter');
+        const pScl = document.getElementById('pickSclera');
+        const pPup = document.getElementById('pickPupil');
+        const eTxt = document.getElementById('eyeTextInput');
+        const svgL = document.getElementById('eyeSvgTextL');
+        const svgR = document.getElementById('eyeSvgTextR');
+        if (pOut) pOut.value = cfg.outer || '#ff0818';
+        if (pScl) pScl.value = cfg.sclera || '#ffffff';
+        if (pPup) pPup.value = cfg.pupil || '#050505';
+        if (eTxt) eTxt.value = cfg.label || '';
+        if (svgL) svgL.textContent = cfg.label || '';
+        if (svgR) svgR.textContent = cfg.label || '';
       }
     });
 
@@ -3108,16 +3221,18 @@
     }
 
     function askAiAssistant(presetText) {
-      document.getElementById('aiUserQuestionInput').value = presetText;
+      const inp = document.getElementById('aiUserQuestionInput');
+      if (inp) inp.value = presetText;
       sendAiQuestion();
     }
 
     function sendAiQuestion() {
       const inp = document.getElementById('aiUserQuestionInput');
+      if (!inp) return;
       const q = inp.value.trim();
       if (!q) return;
       const feed = document.getElementById('aiChatFeedBox');
-      feed.innerHTML += `<div class="ai-msg-user">${q}</div>`;
+      if (feed) feed.innerHTML += `<div class="ai-msg-user">${q}</div>`;
       inp.value = '';
 
       const low = q.toLowerCase();
@@ -3126,20 +3241,25 @@
       if (low.includes('aether') || low.includes('studio') || low.includes('സ്റ്റുഡിയോ') || low.includes('website') || low.includes('poster')) {
         reply = 'നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO വഴി ബിസിനസ്സ് വെബ്‌സൈറ്റുകൾ, മൊബൈൽ ആപ്പുകൾ, പോസ്റ്ററുകൾ, YouTube തംബ്നെയിലുകൾ, വീഡിയോകൾ, മലയാളം ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവ നിർമ്മിച്ചു നൽകുന്നു. ബന്ധപ്പെടുക: +91 9778197726, +91 7012253516.';
       } else if (low.includes('tv') || low.includes('ടിവി') || low.includes('live') || low.includes('കോമഡി')) {
-        reply = 'നമ്മുടെ സ്വന്തം BAZAARO NEWS 24x7 Live Video TV ചാനലിൽ വാർത്തകൾ (Meera), കോമഡി ഷോ (Raju Bhai), സ്മോക്ക് ലൈറ്റുകളോടെ സ്റ്റേജ് ഷോ (Arun), 1 മിനിറ്റ് പരസ്യ ഇടവേള (Priya) എന്നിവ 16:9 സ്ക്രീനിൽ 24 മണിക്കൂറും കാണാനും ലൈക്ക്/ചാറ്റ് ചെയ്യാനും സാധിക്കും!';
+        reply = 'നമ്മുടെ സ്വന്തം BAZAARO NEWS 24x7 Live Video TV ചാനലിൽ 1 മണിക്കൂർ പുതിയ വാർത്തകൾ (Meera), കോമഡി ഷോ (Raju Bhai), സ്മോക്ക് ലൈറ്റുകളോടെ സ്റ്റേജ് ഷോ (Arun), 30 സെക്കൻഡ് പരസ്യ ഇടവേള (Priya) എന്നിവ 16:9 സ്ക്രീനിൽ 24 മണിക്കൂറും കാണാനും ലൈക്ക്/ചാറ്റ് ചെയ്യാനും സാധിക്കും!';
       }
 
-      feed.innerHTML += `<div class="ai-msg-bot">🤖 ${reply}</div>`;
-      feed.scrollTop = feed.scrollHeight;
+      if (feed) {
+        feed.innerHTML += `<div class="ai-msg-bot">🤖 ${reply}</div>`;
+        feed.scrollTop = feed.scrollHeight;
+      }
       speakHelpVoice(reply, 'ml-IN');
     }
 
     function clearAiChat() {
-      document.getElementById('aiChatFeedBox').innerHTML = `
-        <div class="ai-msg-bot">
-          നമസ്കാരം! ഇത് നമ്മുടെ സ്വന്തം <b>BAZAARO & AETHER AI CREATIVE STUDIO</b> സംവിധാനമാണ്. ഞങ്ങളുടെ ബോസ് <b>MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)</b> ആണ്. നിങ്ങൾക്ക് എന്ത് വിവരമാണ് അറിയേണ്ടത്?
-        </div>
-      `;
+      const feed = document.getElementById('aiChatFeedBox');
+      if (feed) {
+        feed.innerHTML = `
+          <div class="ai-msg-bot">
+            നമസ്കാരം! ഇത് നമ്മുടെ സ്വന്തം <b>BAZAARO & AETHER AI CREATIVE STUDIO</b> സംവിധാനമാണ്. ഞങ്ങളുടെ ബോസ് <b>MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)</b> ആണ്. നിങ്ങൾക്ക് എന്ത് വിവരമാണ് അറിയേണ്ടത്?
+          </div>
+        `;
+      }
     }
 
     // ==========================================
@@ -3352,7 +3472,9 @@
     }
 
     function renderFoodSection() {
-      document.getElementById('foodRecipesBox').innerHTML = KERALA_RECIPES.map((r, idx) => {
+      const box = document.getElementById('foodRecipesBox');
+      if (!box) return;
+      box.innerHTML = KERALA_RECIPES.map((r, idx) => {
         const likesObj = cloudLikesMap[r.id] || {};
         const likeCount = Object.keys(likesObj).length;
         const isLiked = me && likesObj[me.phone];
@@ -3388,20 +3510,15 @@
     };
 
     function renderKidsBoard() {
-      const sel = document.getElementById('kidsLangSelect').value;
-      const pack = ALPHABETS[sel];
-      document.getElementById('kidsLetterGrid').innerHTML = pack.chars.map(ch =>
+      const selEl = document.getElementById('kidsLangSelect');
+      const gridEl = document.getElementById('kidsLetterGrid');
+      if (!selEl || !gridEl) return;
+      const pack = ALPHABETS[selEl.value];
+      gridEl.innerHTML = pack.chars.map(ch =>
         `<div class="letter-key" onclick="speakHelpVoice('${ch}', '${pack.lang}')">${ch}</div>`
       ).join('');
     }
     renderKidsBoard();
-
-    function selectCategory(panelId, el) {
-      document.querySelectorAll('.cat-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(panelId).classList.remove('hidden');
-      document.querySelectorAll('.cat-box').forEach(b => b.classList.remove('active-cat'));
-      if (el) el.classList.add('active-cat');
-    }
 
     function openNotificationsPanel() {
       switchPage('Follow', document.querySelectorAll('.tab-btn')[2]);
@@ -3423,7 +3540,8 @@
 
     function addToCart() {
       shoppingCartCount++;
-      document.getElementById('cartCount').innerText = shoppingCartCount;
+      const cEl = document.getElementById('cartCount');
+      if (cEl) cEl.innerText = shoppingCartCount;
       alert('ഉൽപ്പന്നം Shopping Cart-ലേക്ക് ചേർത്തു!');
     }
 
@@ -3473,14 +3591,18 @@
     rtdb.ref('bazaaro/notifications').limitToLast(25).on('value', (snap) => {
       cloudNotifsMap = snap.val() || {};
       const list = Object.values(cloudNotifsMap).sort((a, b) => (b.ts || 0) - (a.ts || 0));
-      document.getElementById('topNotifCount').innerText = list.length;
-      document.getElementById('reqCounter').innerText = list.length;
+      const tNotif = document.getElementById('topNotifCount');
+      const rCnt = document.getElementById('reqCounter');
+      if (tNotif) tNotif.innerText = list.length;
+      if (rCnt) rCnt.innerText = list.length;
 
       if (initialLoadDone && list.length > 0 && me) {
         const latest = list[0];
         if (latest.actorPhone !== me.phone) {
-          document.getElementById('liveToastText').innerText = '🔔 ' + latest.msg;
-          document.getElementById('liveToastBar').classList.remove('hidden');
+          const toastTxt = document.getElementById('liveToastText');
+          const toastBar = document.getElementById('liveToastBar');
+          if (toastTxt) toastTxt.innerText = '🔔 ' + latest.msg;
+          if (toastBar) toastBar.classList.remove('hidden');
         }
       }
       initialLoadDone = true;
@@ -3525,11 +3647,13 @@
       pushLiveNotification(`${name} ഇപ്പോൾ BAZAARO-യിൽ ഓൺലൈൻ വന്നിട്ടുണ്ട്!`);
       bindUserSmartTools();
       renderAll();
+      newsHourStartTimestamp = Date.now();
+      switchTvProgramSegment(0);
     }
 
     function doLogout() {
       endAiTutorCall(true);
-      if (isLiveTvRunning) toggle24x7LiveTv();
+      if (isLiveTvAudioOn) toggle24x7LiveTv();
       stopHelpVoice();
       if (me) {
         rtdb.ref('bazaaro/users/' + me.phone).update({ online: false });
@@ -3617,6 +3741,7 @@
 
     function forceCloseDetailModal() {
       const box = document.getElementById('detailModalBackdrop');
+      if (!box) return;
       const vids = box.querySelectorAll('video');
       vids.forEach(v => v.pause());
       box.classList.add('hidden');
@@ -3839,6 +3964,7 @@
       const following = follows.filter(f => f.from === targetPhone).length;
 
       const box = document.getElementById('inspectProfileCard');
+      if (!box) return;
       box.classList.remove('hidden');
 
       box.innerHTML = `
@@ -3874,13 +4000,16 @@
     // ==========================================
     function openChat(phone) {
       switchPage('Messages', document.querySelectorAll('.tab-btn')[3]);
-      document.getElementById('msgRecipient').value = phone;
+      const sel = document.getElementById('msgRecipient');
+      if (sel) sel.value = phone;
       renderMessages();
     }
 
     function sendMsg() {
-      const to = document.getElementById('msgRecipient').value;
-      const text = document.getElementById('msgTextInput').value.trim();
+      const sel = document.getElementById('msgRecipient');
+      const inp = document.getElementById('msgTextInput');
+      const to = sel ? sel.value : '';
+      const text = inp ? inp.value.trim() : '';
       if (!to) return alert('ചാറ്റ് ചെയ്യാൻ ഒരാളെ തിരഞ്ഞെടുക്കുക!');
       if (!text) return;
       const ts = Date.now();
@@ -3891,13 +4020,15 @@
         text,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
-      document.getElementById('msgTextInput').value = '';
+      if (inp) inp.value = '';
     }
 
     function renderMessages() {
       if (!me) return;
-      const to = document.getElementById('msgRecipient').value;
+      const sel = document.getElementById('msgRecipient');
       const box = document.getElementById('msgHistoryBox');
+      if (!sel || !box) return;
+      const to = sel.value;
       if (!to) {
         box.innerHTML = `<div style="font-size:12px;color:var(--muted);text-align:center;margin-top:75px;">മുകളിൽ നിന്ന് സംസാരിക്കേണ്ട ആളെ തിരഞ്ഞെടുക്കുക.</div>`;
         return;
@@ -3925,10 +4056,10 @@
       document.getElementById('bottomBar').classList.remove('hidden');
 
       const isBoss = BOSS_NUMBERS.includes(me.phone);
-      if (isBoss) {
-        document.getElementById('bossEyeEditor').classList.remove('hidden');
-      } else {
-        document.getElementById('bossEyeEditor').classList.add('hidden');
+      const bossEd = document.getElementById('bossEyeEditor');
+      if (bossEd) {
+        if (isBoss) bossEd.classList.remove('hidden');
+        else bossEd.classList.add('hidden');
       }
 
       renderFoodSection();
@@ -3939,10 +4070,12 @@
       const follows = getFollows();
 
       const avatarBox = document.getElementById('myAvatarBox');
-      if (me.avatar) {
-        avatarBox.innerHTML = `<img src="${me.avatar}" style="width:100%;height:100%;object-fit:cover;" />`;
-      } else {
-        avatarBox.innerText = me.name.charAt(0).toUpperCase();
+      if (avatarBox) {
+        if (me.avatar) {
+          avatarBox.innerHTML = `<img src="${me.avatar}" style="width:100%;height:100%;object-fit:cover;" />`;
+        } else {
+          avatarBox.innerText = me.name.charAt(0).toUpperCase();
+        }
       }
 
       const myPosts = posts.filter(p => p.ownerPhone === me.phone);
@@ -3981,8 +4114,10 @@
         : svcFiltered.map(p => buildPostCardHTML(p)).join('');
 
       const renderCatFilter = (catName, targetId, isShop = false) => {
+        const el = document.getElementById(targetId);
+        if (!el) return;
         const filtered = posts.filter(p => p.cat === catName);
-        document.getElementById(targetId).innerHTML = filtered.length === 0
+        el.innerHTML = filtered.length === 0
           ? `<div style="font-size:12px;color:var(--muted);">നിലവിൽ ഈ വിഭാഗത്തിൽ ഒന്നും ചേർത്തിട്ടില്ല. മുകളിലുള്ള <b>+ Create</b> ബട്ടൺ തൊട്ട് പുതിയത് ചേർക്കാം.</div>`
           : filtered.map(p => buildPostCardHTML(p, isShop)).join('');
       };
@@ -4027,26 +4162,35 @@
         }).join('');
 
       const sel = document.getElementById('msgRecipient');
-      const prev = sel.value;
-      sel.innerHTML = `<option value="">-- ചാറ്റ് ചെയ്യാൻ തിരഞ്ഞെടുക്കുക (${others.length}) --</option>` +
-        others.map(f => `<option value="${f.phone}">${f.name}</option>`).join('');
-      if (prev) sel.value = prev;
+      if (sel) {
+        const prev = sel.value;
+        sel.innerHTML = `<option value="">-- ചാറ്റ് ചെയ്യാൻ തിരഞ്ഞെടുക്കുക (${others.length}) --</option>` +
+          others.map(f => `<option value="${f.phone}">${f.name}</option>`).join('');
+        if (prev) sel.value = prev;
+      }
       renderMessages();
     }
 
     function switchPage(page, btn) {
-      ['Home', 'Assistant', 'Follow', 'Messages', 'Profile'].forEach(p => document.getElementById('page' + p).classList.add('hidden'));
-      document.getElementById('page' + page).classList.remove('hidden');
+      ['Home', 'Assistant', 'Follow', 'Messages', 'Profile'].forEach(p => {
+        const el = document.getElementById('page' + p);
+        if (el) el.classList.add('hidden');
+      });
+      const target = document.getElementById('page' + page);
+      if (target) target.classList.remove('hidden');
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       renderAll();
     }
 
+    // Initialize if already logged in
     if (me) {
       rtdb.ref('bazaaro/users/' + me.phone + '/online').set(true);
       rtdb.ref('bazaaro/users/' + me.phone + '/online').onDisconnect().set(false);
       bindUserSmartTools();
       renderAll();
+      newsHourStartTimestamp = Date.now();
+      switchTvProgramSegment(0);
     }
   </script>
 </body>
