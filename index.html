@@ -580,11 +580,11 @@
       font-size: 13px;
     }
 
-    /* 16:9 REAL-LOOKING LIVE VIDEO CANVAS */
-    .tv-original-wrapper {
+    /* 16:9 REALISTIC PHOTO-BASED BROADCAST TV STAGE (ZERO CARTOON) */
+    .tv-realistic-stage {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #07122b;
+      background: #050a18;
       border: 2px solid var(--gold);
       border-radius: 14px;
       position: relative;
@@ -592,10 +592,144 @@
       box-shadow: 0 0 24px rgba(251, 191, 36, 0.28);
       margin-bottom: 8px;
     }
-    .tv-original-wrapper canvas {
+    .tv-bg-photo {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
+      object-fit: cover;
+      transition: transform 0.6s ease, filter 0.5s ease;
+      animation: realCamSlowPan 16s ease-in-out infinite alternate;
+    }
+    .tv-bg-photo.zoom-phone-check {
+      transform: scale(1.12) translateX(3%);
+    }
+    @keyframes realCamSlowPan {
+      0%   { transform: scale(1.02) translateX(0px); }
+      100% { transform: scale(1.07) translateX(-8px); }
+    }
+    .tv-fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .tv-wall-screen-badge {
+      position: absolute;
+      top: 19%;
+      right: 6%;
+      width: 38%;
+      background: linear-gradient(135deg, rgba(6, 38, 110, 0.94), rgba(153, 27, 27, 0.94));
+      border: 2px solid #fbbf24;
+      border-radius: 8px;
+      padding: 6px 8px;
+      z-index: 3;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+    .tv-incoming-phone-card {
+      position: absolute;
+      top: 16%;
+      left: 34%;
+      width: 145px;
+      background: rgba(6, 13, 30, 0.95);
+      border: 2px solid #00f0ff;
+      border-radius: 14px;
+      padding: 6px 8px;
+      z-index: 5;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.65);
+      animation: phonePopIn 0.35s ease-out;
+    }
+    @keyframes phonePopIn {
+      0%   { opacity: 0; transform: translateY(18px) scale(0.85); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .tv-broadcast-hud {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .tv-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 7px 9px;
+    }
+    .tv-live-box {
+      background: #dc2626;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    .tv-boss-stamp {
+      background: rgba(0, 0, 0, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #fbbf24;
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .tv-lower-third {
+      width: 100%;
+    }
+    .tv-lt-main-row {
+      display: flex;
+      align-items: stretch;
+      height: 32px;
+      background: #b91c1c;
+      border-top: 1.5px solid #fbbf24;
+    }
+    .tv-lt-logo {
+      background: #7f1d1d;
+      color: #fde047;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 0 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.1;
+      border-right: 1.5px solid #fbbf24;
+      flex-shrink: 0;
+    }
+    .tv-lt-spoken {
+      flex: 1;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .tv-lt-spoken-inner {
+      display: inline-block;
+      animation: spokenMarqueeRun 18s linear infinite;
+    }
+    @keyframes spokenMarqueeRun {
+      0%   { transform: translateX(15%); }
+      100% { transform: translateX(-100%); }
+    }
+    .tv-lt-yellow-strip {
+      background: #facc15;
+      color: #050811;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 2px 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     @keyframes liveDotBlink {
@@ -1059,7 +1193,7 @@
     <div class="drawer-item" style="border-color:var(--gold);" onclick="drawerJump('catAiLanguageTutor', 2)">🎓 Language Tutor (Video/Call/Chat)</div>
     <div class="drawer-item" style="border-color:#ff0055;" onclick="drawerJump('catAiPromoCaller', 3)">📢 India Promo Call & WhatsApp Inviter</div>
     <div class="drawer-item" style="border-color:var(--cyan);" onclick="drawerJump('catSmartTools5', 4)">🧰 Smart Utility Tools</div>
-    <div class="drawer-item" onclick="drawerJump('catWorldNews', 5)">📰 World News (All Languages + Voice)</div>
+    <div class="drawer-item" onclick="drawerJump('catWorldNews', 5)">📰 Live World News (Free Auto-Feed)</div>
     <div class="drawer-item" onclick="drawerJump('catGlobalServices', 6)">🏛️ Courts, Laws & Safety Hub</div>
     <div class="drawer-item" onclick="drawerJump('catShopping', 7)">🛍️ Shopping & Local Stores</div>
     <div class="drawer-item" onclick="drawerJump('catVehicles', 8)">🚛 Vehicles & Heavy Trucks</div>
@@ -1244,10 +1378,10 @@
     <div class="news-tag">BAZAARO NEWS</div>
     <div class="news-scroll">
       <span>
-        ⚡ BAZAARO NEWS 24x7 Live Video TV (വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ, 1-മിനിറ്റ് പരസ്യങ്ങൾ) • നമ്മുടെ സ്വന്തം ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) • AETHER AI CREATIVE STUDIO സേവനങ്ങൾ: വെബ്‌സൈറ്റ്, ആപ്പ്, വീഡിയോ, പോസ്റ്റർ, ഗാനങ്ങൾ, സ്ക്രിപ്റ്റ്: +91 9778197726, +91 7012253516 ⚡
+        ⚡ BAZAARO NEWS 24x7 Live TV (തത്സമയ വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ, 1-മിനിറ്റ് പരസ്യങ്ങൾ) • നമ്മുടെ സ്വന്തം ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) • AETHER AI CREATIVE STUDIO സേവനങ്ങൾ: വെബ്‌സൈറ്റ്, ആപ്പ്, വീഡിയോ, പോസ്റ്റർ, ഗാനങ്ങൾ, സ്ക്രിപ്റ്റ്: +91 9778197726, +91 7012253516 ⚡
       </span>
       <span>
-        ⚡ BAZAARO NEWS 24x7 Live Video TV (വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ, 1-മിനിറ്റ് പരസ്യങ്ങൾ) • നമ്മുടെ സ്വന്തം ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) • AETHER AI CREATIVE STUDIO സേവനങ്ങൾ: വെബ്‌സൈറ്റ്, ആപ്പ്, വീഡിയോ, പോസ്റ്റർ, ഗാനങ്ങൾ, സ്ക്രിപ്റ്റ്: +91 9778197726, +91 7012253516 ⚡
+        ⚡ BAZAARO NEWS 24x7 Live TV (തത്സമയ വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ, 1-മിനിറ്റ് പരസ്യങ്ങൾ) • നമ്മുടെ സ്വന്തം ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) • AETHER AI CREATIVE STUDIO സേവനങ്ങൾ: വെബ്‌സൈറ്റ്, ആപ്പ്, വീഡിയോ, പോസ്റ്റർ, ഗാനങ്ങൾ, സ്ക്രിപ്റ്റ്: +91 9778197726, +91 7012253516 ⚡
       </span>
     </div>
   </div>
@@ -1263,7 +1397,7 @@
     <div class="card">
       <div class="sec-head">BAZAARO അക്കൗണ്ട് ലോഗിൻ / രജിസ്റ്റർ</div>
       <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-        ഇന്ത്യയിലെയും ലോകമെമ്പാടുമുള്ള വാർത്തകൾ, 24x7 BAZAARO NEWS ലൈവ് വീഡിയോ ടിവി, ഭാഷാ പഠനം, ഷോപ്പിംഗ്, റീൽസ് എന്നിവയെല്ലാം ഒരൊറ്റ ആപ്പിൽ.
+        ഇന്ത്യയിലെയും ലോകമെമ്പാടുമുള്ള വാർത്തകൾ, 24x7 BAZAARO NEWS ലൈവ് ടിവി, ഭാഷാ പഠനം, ഷോപ്പിംഗ്, റീൽസ് എന്നിവയെല്ലാം ഒരൊറ്റ ആപ്പിൽ.
       </p>
       <label style="font-size:12px;">നിങ്ങളുടെ പേര് (Full Name)</label>
       <input type="text" id="regName" placeholder="ഉദാ: Muhammed Adhil" />
@@ -1279,7 +1413,7 @@
     <!-- 1. HOME / SUPER HUB -->
     <div id="pageHome">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span style="font-size:11px;color:#34d399;font-weight:800;">🌐 India & Global Live • 24x7 BAZAARO NEWS TV</span>
+        <span style="font-size:11px;color:#34d399;font-weight:800;">🌐 India & Global Live • Free Live News Sync</span>
         <select id="langPicker" style="width:auto;margin:0;padding:4px 8px;font-size:11px;" onchange="alert('Language changed to: ' + this.options[this.selectedIndex].text)">
           <option value="ml">മലയാളം</option>
           <option value="en">English</option>
@@ -1297,7 +1431,7 @@
           <button class="btn btn-sm btn-danger" onclick="stopHelpVoice()">🔇 Stop</button>
         </div>
         <div class="voice-chips">
-          <button class="voice-chip" onclick="drawerJump('catLiveTv24x7', 1);start24x7LiveTvBroadcast()">📺 BAZAARO NEWS Live Video കാണാം</button>
+          <button class="voice-chip" onclick="drawerJump('catLiveTv24x7', 1);start24x7LiveTvBroadcast()">📺 BAZAARO NEWS Live TV കാണാം</button>
           <button class="voice-chip" onclick="startIndiaPromoCallVoice()">📞 ഇന്ത്യ പ്രൊമോ കോൾ കേൾക്കാം</button>
           <button class="voice-chip" onclick="speakHelpVoice('ഇത് നമ്മുടെ സ്വന്തം BAZAARO സൂപ്പർ ആപ്പും AETHER AI CREATIVE STUDIO സംവിധാനവുമാണ്. ഞങ്ങളുടെ ബോസ് MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) ആണ്.', 'ml-IN')">🔊 ഇത് ആരുടേതാണ്?</button>
           <button class="voice-chip" onclick="speakHelpVoice('വെബ്‌സൈറ്റ് നിർമ്മാണം, ആപ്പ് നിർമ്മാണം, വീഡിയോ, പോസ്റ്ററുകൾ, ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവയ്ക്കായി 9778197726 അല്ലെങ്കിൽ 7012253516 എന്നീ നമ്പറുകളിൽ നമ്മുടെ സ്വന്തം Aether AI Creative Studio-യുമായി ബന്ധപ്പെടുക.', 'ml-IN')">🔊 Aether AI Creative Studio</button>
@@ -1312,7 +1446,7 @@
         <div class="cat-box" style="border-color:#ff0055;" onclick="selectCategory('catAiPromoCaller', this)"><div class="cat-ico">📢</div><div class="cat-lbl">India Promo Call</div></div>
         <div class="cat-box" style="border-color:var(--cyan);" onclick="selectCategory('catSmartTools5', this)"><div class="cat-ico">🧰</div><div class="cat-lbl">Smart Tools</div></div>
         <div class="cat-box" onclick="selectCategory('catWorldNews', this)"><div class="cat-ico">📰</div><div class="cat-lbl">World News</div></div>
-        <div class="cat-box" onclick="selectCategory('catGlobalServices', this)"><div class="cat-ico">🏛️</div><div class="cat-lbl">Courts & Law</div></div>
+        <div class="cat-box" style="border-color:var(--cyan);" onclick="selectCategory('catGlobalServices', this)"><div class="cat-ico">🏛️</div><div class="cat-lbl">Courts & Law</div></div>
         <div class="cat-box" onclick="selectCategory('catShopping', this)"><div class="cat-ico">🛍️</div><div class="cat-lbl">Shopping</div></div>
         <div class="cat-box" onclick="selectCategory('catVehicles', this)"><div class="cat-ico">🚛</div><div class="cat-lbl">Vehicles</div></div>
         <div class="cat-box" onclick="selectCategory('catFood', this)"><div class="cat-ico">🍛</div><div class="cat-lbl">Food & Recipes</div></div>
@@ -1324,11 +1458,11 @@
         <div class="cat-box" onclick="selectCategory('catPay', this)"><div class="cat-ico">💳</div><div class="cat-lbl">Pay & QR</div></div>
       </div>
 
-      <!-- BAZAARO NEWS 24x7 LIVE VIDEO TV CHANNEL (UNIQUE HOST & STAGE PER SHOW + NATURAL MOTION + PHONE-CHECKING ON CHAT + 1-MIN AD) -->
+      <!-- BAZAARO NEWS 24x7 REALISTIC STUDIO & STAGE TV (ZERO CARTOON, FREE LIVE RSS NEWS, SMOKE/STAGE LIGHTS, PHONE CHECK ON CHAT) -->
       <div id="catLiveTv24x7" class="cat-panel hidden card">
         <div class="sec-head">
-          <span>📺 BAZAARO NEWS 24x7 Live Video (16:9)</span>
-          <select id="liveTvLangSelect" style="width:auto;margin:0;padding:3px 7px;font-size:11px;" onchange="switchTvProgramSegment(currentTvSegIdx)">
+          <span>📺 BAZAARO NEWS 24x7 Live Broadcast (16:9)</span>
+          <select id="liveTvLangSelect" style="width:auto;margin:0;padding:3px 7px;font-size:11px;" onchange="fetchFreeLiveRssNews(this.value);switchTvProgramSegment(currentTvSegIdx)">
             <option value="ml-IN">മലയാളം Live</option>
             <option value="en-US">English Live</option>
             <option value="hi-IN">हिन्दी Live</option>
@@ -1337,23 +1471,69 @@
           </select>
         </div>
 
-        <!-- 16:9 LIVE VIDEO STAGE & STUDIO CANVAS -->
-        <div class="tv-original-wrapper">
-          <canvas id="tvOriginalBroadcastCanvas" width="854" height="480"></canvas>
+        <!-- 16:9 PHOTOREALISTIC TV STAGE (NO CARTOON DRAWING) -->
+        <div class="tv-realistic-stage">
+          <img id="tvRealisticBgPhoto" class="tv-bg-photo" src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=900&q=80" alt="BAZAARO TV Studio" />
+          <canvas id="tvStageFxCanvas" class="tv-fx-canvas" width="854" height="480"></canvas>
+
+          <!-- Studio Wall Screen Graphic ("BAZAARO NEWS") -->
+          <div class="tv-wall-screen-badge" id="tvWallScreenBadge">
+            <div style="font-size:13px;font-weight:900;color:#ffffff;letter-spacing:0.6px;" id="tvWallTitle">BAZAARO NEWS</div>
+            <div style="background:#dc2626;color:#fde047;font-size:10px;font-weight:900;padding:1px 6px;border-radius:4px;margin:2px 0;" id="tvWallTag">തത്സമയ വാർത്തകൾ</div>
+            <div style="font-size:8.5px;color:#e2e8f0;font-weight:700;" id="tvWallSub">അടിപൊളി വാർത്ത • പ്രത്യേക വാർത്തകൾ</div>
+          </div>
+
+          <!-- Glowing Incoming Viewer Smartphone Card when Message Arrives -->
+          <div id="tvIncomingPhoneCard" class="tv-incoming-phone-card hidden">
+            <div style="font-size:8.5px;font-weight:900;color:#00f0ff;margin-bottom:2px;">📱 LIVE VIEWER MSG</div>
+            <div id="tvPhoneScreenSender" style="font-size:9px;font-weight:800;color:#fde047;">Viewer</div>
+            <div id="tvPhoneScreenText" style="font-size:9.5px;color:#ffffff;line-height:1.3;margin-top:2px;max-height:46px;overflow:hidden;"></div>
+          </div>
+
+          <!-- Broadcast Lower-Third & Top Live HUD -->
+          <div class="tv-broadcast-hud">
+            <div class="tv-top-bar">
+              <div>
+                <div style="background:#facc15;color:#050811;font-size:8.5px;font-weight:900;padding:1px 6px;border-radius:3px 3px 0 0;text-align:center;">തത്സമയം</div>
+                <div class="tv-live-box" id="tvProgramBadge">● LIVE 24x7</div>
+              </div>
+              <div class="tv-boss-stamp">BAZAARO NEWS • BOSS: MUHAMMED ADHIL</div>
+            </div>
+
+            <div class="tv-lower-third">
+              <div style="display:inline-block;background:#0284c7;color:#fff;font-size:9px;font-weight:900;padding:2px 8px;border-radius:0 6px 0 0;" id="tvHostNameTag">
+                News Anchor: Meera
+              </div>
+              <div class="tv-lt-main-row">
+                <div class="tv-lt-logo">
+                  <span>BAZAARO</span>
+                  <span style="color:#fff;">NEWS</span>
+                </div>
+                <div class="tv-lt-spoken">
+                  <span class="tv-lt-spoken-inner" id="tvSpokenMainBanner">
+                    നമസ്കാരം, നമ്മുടെ സ്വന്തം BAZAARO NEWS 24x7 ലൈവ് ടിവിയിലേക്ക് സ്വാഗതം! Play Live TV അമർത്തുക.
+                  </span>
+                </div>
+              </div>
+              <div class="tv-lt-yellow-strip" id="tvBottomYellowTicker">
+                🔴 BAZAARO NEWS : അന്നന്നത്തെ പുതിയ വാർത്തകൾ • നമ്മുടെ സ്വന്തം ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- OPTIONAL STUDIO PHOTO UPLOADER -->
+        <!-- OPTIONAL STUDIO ANCHOR PHOTO UPLOADER (LOADS YOUR EXACT ANCHOR PHOTO INTO THE TV SCREEN) -->
         <div class="media-upload-bar" style="margin-bottom:8px;">
           <label class="upload-label-btn">
-            📷 Studio Anchor Photo ചേർക്കുക
+            📷 നിങ്ങളുടെ Studio Anchor ഫോട്ടോ ചേർക്കുക
             <input type="file" accept="image/*" style="display:none;" onchange="loadCustomStudioAnchorPhoto(this)" />
           </label>
-          <span id="studioPhotoStatus" style="font-size:10.5px;color:var(--muted);">Default BAZAARO NEWS Studio Active</span>
+          <span id="studioPhotoStatus" style="font-size:10.5px;color:#34d399;">● Free Live RSS News Connected</span>
         </div>
 
         <!-- TV CONTROLS & SEGMENT SWITCHERS (DIFFERENT PERSON & STAGE FOR EACH) -->
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
-          <button class="btn btn-sm btn-gold" id="tvPlayStopBtn" onclick="toggle24x7LiveTv()">▶ Play Live Video & Audio</button>
+          <button class="btn btn-sm btn-gold" id="tvPlayStopBtn" onclick="toggle24x7LiveTv()">▶ Play Live TV & Audio</button>
           <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(0)">📰 News Studio (Meera)</button>
           <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(1)">😂 Comedy Club (Raju Bhai)</button>
           <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(2)">🎤 Concert Stage & Smoke (Arun)</button>
@@ -1363,13 +1543,13 @@
         <!-- LIVE TV LIKE & AUTO-REPLY INTERACTIVE CHAT -->
         <div class="social-action-bar" style="margin-bottom:8px;">
           <button class="soc-pill-btn" id="tvLikeBtn" onclick="likeLiveTvChannel()">❤️ Like Live TV (<span id="tvLikeCount">0</span>)</button>
-          <button class="soc-pill-btn" onclick="shareAnyItem('BAZAARO NEWS 24x7 Live Video TV', 'നമ്മുടെ സ്വന്തം BAZAARO 16:9 ലൈവ് ടിവി കാണൂ!')">📤 Share TV</button>
+          <button class="soc-pill-btn" onclick="shareAnyItem('BAZAARO NEWS 24x7 Live TV', 'നമ്മുടെ സ്വന്തം BAZAARO 16:9 ലൈവ് ടിവി കാണൂ!')">📤 Share TV</button>
           <span id="adRestCountdownBadge" style="font-size:10.5px;color:var(--gold);font-weight:800;margin-left:auto;"></span>
         </div>
 
         <div style="background:#050914;border:1px solid var(--border);border-radius:10px;padding:8px;">
           <strong style="font-size:11.5px;color:var(--cyan);display:block;margin-bottom:4px;">
-            💬 Live TV Audience Chat (മെസ്സേജ് അയച്ചാൽ അവതാരകർ ഫോണിൽ നോക്കി വായിച്ച് മറുപടി നൽകും):
+            💬 Live TV Audience Chat (മെസ്സേജ് അയച്ചാൽ ഫോണിൽ നോക്കി വായിച്ച് മറുപടി നൽകും):
           </strong>
           <div id="tvAudienceChatBox" style="height:130px;overflow-y:auto;margin-bottom:6px;padding:4px;"></div>
           <div style="display:flex;gap:6px;">
@@ -1465,7 +1645,7 @@
 
           <div class="video-split-grid">
             <div class="call-pane">
-              <div id="aiTutorAvatarCircle" class="ai-tutor-avatar-ring">??‍🏫</div>
+              <div id="aiTutorAvatarCircle" class="ai-tutor-avatar-ring">🧑‍🏫</div>
               <div style="font-size:11px;font-weight:800;color:var(--cyan);margin-top:6px;">Language Mentor</div>
               <div id="aiTutorLipStatus" style="font-size:9.5px;color:#fde68a;">Listening to you...</div>
               <div class="pane-tag">Teacher (Live)</div>
@@ -1583,22 +1763,22 @@
         <div id="homePostsList"></div>
       </div>
 
-      <!-- LIVE WORLD, NATIONAL, STATE & DISTRICT NEWS (ALL LANGUAGES + VOICE + NON-REPEATING DAILY NEWS) -->
+      <!-- LIVE WORLD, NATIONAL, STATE & DISTRICT NEWS (100% FREE LIVE RSS AUTO-FEED + VOICE) -->
       <div id="catWorldNews" class="cat-panel hidden card">
         <div class="sec-head">
-          <span>📰 BAZAARO NEWS (All Languages + Voice)</span>
-          <span class="live-badge-pulse">● DAILY FRESH NEWS</span>
+          <span>📰 BAZAARO NEWS (100% Free Live Internet Feed)</span>
+          <span class="live-badge-pulse">● LIVE RSS SYNC</span>
         </div>
 
         <div class="ai-studio-banner">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
-            <strong style="color:var(--cyan);font-size:12.5px;">📡 Today's Fresh News Bulletin (Anchor: Meera)</strong>
-            <select id="aiNewsLangSelect" style="width:auto;margin:0;padding:3px 7px;font-size:11px;" onchange="renderAiDailyNewsFeed()">
-              <option value="ml">മലയാളം (Malayalam)</option>
-              <option value="en">English (Global)</option>
-              <option value="hi">हिन्दी (Hindi)</option>
-              <option value="ta">தமிழ் (Tamil)</option>
-              <option value="ar">العربية (Arabic)</option>
+            <strong style="color:var(--cyan);font-size:12.5px;">📡 Today's Live Internet Headlines (Anchor: Meera)</strong>
+            <select id="aiNewsLangSelect" style="width:auto;margin:0;padding:3px 7px;font-size:11px;" onchange="fetchFreeLiveRssNews(this.value)">
+              <option value="ml-IN">മലയാളം (Malayalam)</option>
+              <option value="en-US">English (Global)</option>
+              <option value="hi-IN">हिन्दी (Hindi)</option>
+              <option value="ta-IN">தமிழ் (Tamil)</option>
+              <option value="ar-SA">العربية (Arabic)</option>
             </select>
           </div>
           <div id="aiDailyNewsBox"></div>
@@ -1951,93 +2131,99 @@
     }
 
     // ==========================================
-    // 3. BAZAARO NEWS 24x7 LIVE VIDEO TV (DIFFERENT PERSON & STAGE PER SHOW + NATURAL MOTION + PHONE-CHECKING ON CHAT + 1-MIN AD)
+    // 3. 100% FREE LIVE INTERNET NEWS FEED (GOOGLE NEWS RSS2JSON) + REALISTIC 16:9 TV STAGE
     // ==========================================
     let isLiveTvRunning = false;
     let isTvPresenterSpeaking = false;
-    let isPresenterCheckingPhone = false;
-    let phoneCheckTimer = null;
     let currentTvSegIdx = 0;
     let tvProgramLoopTimer = null;
     let adBreakSecondsLeft = 0;
     let adBreakInterval = null;
-    let tvTickCounter = 0;
-    let currentTvSubtitle = 'നമസ്കാരം, നമ്മുടെ സ്വന്തം BAZAARO NEWS 24x7 ലൈവ് ടിവിയിലേക്ക് സ്വാഗതം! Play Live Video അമർത്തുക.';
-    let customStudioAnchorImg = null;
+    let fxTick = 0;
+    let customStudioPhotoDataUrl = null;
     let newsBulletinRotationIdx = 0;
 
-    // Stage Smoke Particles for Concert & Song Show
-    const stageSmokeParticles = Array.from({ length: 32 }, (_, i) => ({
-      x: (i * 29) % 854,
-      y: 310 + (i % 5) * 32,
-      r: 32 + (i % 4) * 16,
-      speedY: 0.45 + (i % 3) * 0.25,
-      drift: (i % 2 === 0 ? 1 : -1) * 0.4,
-      alpha: 0.16 + (i % 3) * 0.05
-    }));
+    // Live fetched news pool (automatically refreshed from Google News RSS for Free!)
+    let liveFetchedNewsHeadlines = {
+      'ml-IN': [
+        'നമസ്കാരം, BAZAARO NEWS 24x7 തത്സമയ വാർത്തകളിലേക്ക് സ്വാഗതം, ഞാൻ മീര. ഇന്നത്തെ പ്രധാന വാർത്തകൾ വായിക്കുന്നു.',
+        'കേരളത്തിലും ഇന്ത്യയിലും ഡിജിറ്റൽ സേവനങ്ങളും ഓൺലൈൻ വ്യാപാരവും പുതിയ ഉയരങ്ങളിലേക്ക് കുതിക്കുന്നു.',
+        'പ്രാദേശിക സംരംഭകർക്കും കർഷകർക്കും നേരിട്ട് ഉപഭോക്താക്കളുമായി ബന്ധപ്പെടാൻ നമ്മുടെ സ്വന്തം BAZAARO സൂപ്പർ ആപ്പ് സജീവമായി.'
+      ],
+      'en-US': [
+        'Welcome to BAZAARO NEWS 24x7 Live, I am Meera. Bringing you today’s latest headlines from India and around the world.'
+      ],
+      'hi-IN': [
+        'BAZAARO NEWS 24x7 लाइव में आपका स्वागत है, मैं मीरा हूँ। आज की ताज़ा खबरें पढ़ रही हूँ।'
+      ],
+      'ta-IN': [
+        'BAZAARO NEWS 24x7 நேரலை செய்திகளுக்கு வரவேற்கிறோம், நான் மீரா. இன்றைய முக்கிய செய்திகள்.'
+      ],
+      'ar-SA': [
+        'مرحباً بكم في BAZAARO NEWS المباشر على مدار الساعة، معكم ميرة. آخر أخبار اليوم.'
+      ]
+    };
+
+    // 100% Free Google News Live RSS Fetcher (No API Key Needed!)
+    async function fetchFreeLiveRssNews(langCode) {
+      const lang = langCode || (document.getElementById('liveTvLangSelect') ? document.getElementById('liveTvLangSelect').value : 'ml-IN');
+      const rssMap = {
+        'ml-IN': 'https://news.google.com/rss?hl=ml&gl=IN&ceid=IN:ml',
+        'en-US': 'https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en',
+        'hi-IN': 'https://news.google.com/rss?hl=hi&gl=IN&ceid=IN:hi',
+        'ta-IN': 'https://news.google.com/rss?hl=ta&gl=IN&ceid=IN:ta',
+        'ar-SA': 'https://news.google.com/rss?hl=ar&gl=AE&ceid=AE:ar'
+      };
+      const feedUrl = rssMap[lang] || rssMap['ml-IN'];
+      try {
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`);
+        const data = await res.json();
+        if (data && data.items && data.items.length > 0) {
+          const freshTitles = data.items.slice(0, 12).map(it => it.title.replace(/ - [^-]+$/, ''));
+          liveFetchedNewsHeadlines[lang] = freshTitles;
+          renderAiDailyNewsFeed();
+        }
+      } catch (e) {
+        // Keeps fallback headlines seamlessly if offline
+      }
+    }
+    fetchFreeLiveRssNews('ml-IN');
 
     function loadCustomStudioAnchorPhoto(input) {
       const file = input.files && input.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          customStudioAnchorImg = img;
-          document.getElementById('studioPhotoStatus').innerText = '✅ Custom Studio Anchor Photo Loaded!';
-          document.getElementById('studioPhotoStatus').style.color = '#34d399';
-        };
-        img.src = e.target.result;
+        customStudioPhotoDataUrl = e.target.result;
+        document.getElementById('tvRealisticBgPhoto').src = customStudioPhotoDataUrl;
+        document.getElementById('studioPhotoStatus').innerText = '✅ Custom Studio Anchor Photo Loaded!';
       };
       reader.readAsDataURL(file);
     }
 
-    // Fresh Non-Repeating Daily News Bulletins
-    const FRESH_DAILY_NEWS_LIST = {
-      'ml-IN': [
-        'നമസ്കാരം, BAZAARO NEWS 24x7 തത്സമയ വാർത്തകളിലേക്ക് സ്വാഗതം, ഞാൻ മീര. ഇന്നത്തെ പ്രധാന വാർത്ത: ഇന്ത്യയിലെയും ലോകമെമ്പാടുമുള്ള വ്യാപാരികൾക്കും സാധാരണക്കാർക്കും ഒരൊറ്റ ഡിജിറ്റൽ പ്ലാറ്റ്‌ഫോമിലൂടെ സേവനങ്ങൾ ലഭ്യമാക്കുന്ന നമ്മുടെ സ്വന്തം BAZAARO സൂപ്പർ ആപ്പിന് വൻ സ്വീകാര്യത.',
-        'അടുത്ത വാർത്ത: കേരളത്തിലെ വിവിധ ജില്ലകളിൽ പ്രാദേശിക സംരംഭകർക്കും കർഷകർക്കും ഇടനിലക്കാരില്ലാതെ നേരിട്ട് ഉൽപ്പന്നങ്ങൾ വിറ്റഴിക്കാനുള്ള ഡിജിറ്റൽ വിപണന സൗകര്യങ്ങൾ കൂടുതൽ സജീവമാകുന്നു.',
-        'ദേശീയ വാർത്ത: ഇന്ത്യയിൽ ഡിജിറ്റൽ പേയ്‌മെന്റ് ഇടപാടുകൾ പുതിയ റെക്കോർഡിലേക്ക് കുതിക്കുന്നു; ഗ്രാമീണ മേഖലകളിലും അതിവേഗ ഇന്റർനെറ്റ്, ഓൺലൈൻ പൗരസേവനങ്ങൾ വ്യാപകമാകുന്നു.',
-        'ലോക വാർത്ത: അന്താരാഷ്ട്ര തലത്തിൽ വിദ്യാഭ്യാസ-തൊഴിൽ മേഖലകളിൽ വിദേശ ഭാഷാ പ്രാവീണ്യത്തിന് പ്രാധാന്യം ഏറുന്നു; വീഡിയോ കോൾ വഴിയുള്ള തത്സമയ ഭാഷാ പരിശീലനത്തിന് വൻ ഡിമാൻഡ്.',
-        'പ്രത്യേക അറിയിപ്പ്: നിങ്ങളുടെ ബിസിനസ്സ് വെബ്‌സൈറ്റുകൾ, മൊബൈൽ ആപ്പുകൾ, പോസ്റ്ററുകൾ, വീഡിയോകൾ എന്നിവയ്ക്കായി നമ്മുടെ ബോസ് മുഹമ്മദ് ആദിൽ നേതൃത്വം നൽകുന്ന നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO-യുമായി ബന്ധപ്പെടാം.'
-      ],
-      'en-US': [
-        'Welcome to BAZAARO NEWS 24x7 Live, I am Meera. Top story today: Our own BAZAARO Super App connects local merchants, citizens, and global services on one unified live platform.',
-        'National Update: Digital payment adoption and instant citizen legal services across India reach new milestones this week.',
-        'World Update: Global language learning and cross-border remote collaboration expand rapidly across Asia, the Middle East, and Europe.'
-      ],
-      'hi-IN': [
-        'BAZAARO NEWS 24x7 लाइव में आपका स्वागत है, मैं मीरा हूँ। आज की मुख्य खबर: भारत और दुनिया भर की ताज़ा खबरें और सेवाएं अब हमारे अपने BAZAARO ऐप पर लाइव हैं।',
-        'राष्ट्रीय समाचार: देश में डिजिटल भुगतान और ऑनलाइन नागरिक सेवाओं का तेजी से विस्तार हो रहा है।'
-      ],
-      'ta-IN': [
-        'BAZAARO NEWS 24x7 நேரலை செய்திகளுக்கு வரவேற்கிறோம், நான் மீரா. இன்றைய முக்கிய செய்திகள்: உலக மற்றும் உள்ளூர் செய்திகள் இப்போது நமது BAZAARO தளத்தில் நேரலையில்.',
-        'இந்தியச் செய்திகள்: டிஜிட்டல் சேவைகள் மற்றும் யுபிஐ பரிவர்த்தனைகள் புதிய சாதனை படைத்துள்ளன.'
-      ],
-      'ar-SA': [
-        'مرحباً بكم في BAZAARO NEWS المباشر على مدار الساعة، معكم ميرة. آخر أخبار العالم والخدمات الذكية الآن في منصتنا.',
-        'أخبار الاقتصاد والتكنولوجيا: نمو متسارع في التجارة الرقمية وتطبيقات الهواتف الذكية عالمياً.'
-      ]
-    };
-
+    // Photorealistic Stage Backgrounds & Different Presenters for Each Show
     const TV_SEGMENTS = [
       {
         type: 'NEWS',
         badge: 'LIVE 24x7',
-        screenTitle: 'BAZAARO NEWS',
-        screenSub: 'അടിപൊളി വാർത്ത • പ്രത്യേക വാർത്തകൾ',
-        hostTitle: 'News Anchor: Meera',
+        bgPhoto: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=900&q=80',
+        wallTitle: 'BAZAARO NEWS',
+        wallTag: 'തത്സമയ വാർത്തകൾ',
+        wallSub: 'അടിപൊളി വാർത്ത • പ്രത്യേക വാർത്തകൾ',
+        hostTitle: 'News Anchor: Meera (വാർത്താ വിഭാഗം)',
         scripts: {}
       },
       {
         type: 'COMEDY',
         badge: 'COMEDY CLUB LIVE',
-        screenTitle: 'BAZAARO COMEDY',
-        screenSub: 'രാജു ഭായിയുടെ ചിരിപ്പൂരം',
-        hostTitle: 'Comedy Host: Raju Bhai',
+        bgPhoto: 'https://images.unsplash.com/photo-1527224857830-43a7acc85260?auto=format&fit=crop&w=900&q=80',
+        wallTitle: 'BAZAARO COMEDY',
+        wallTag: 'ചിരിപ്പൂരം LIVE',
+        wallSub: 'രാജു ഭായിയുടെ കോമഡി ഷോ',
+        hostTitle: 'Comedy Host: Raju Bhai (കോമഡി വിഭാഗം)',
         scripts: {
           'ml-IN': 'ഹലോ കൂട്ടുകാരേ, ഞാൻ നിങ്ങളുടെ സ്വന്തം രാജു ഭായ്! വാർത്തകൾ കേട്ട് ടെൻഷൻ അടിക്കേണ്ട, ഇനി അല്പം ചിരിക്കാം! പണ്ടൊരുത്തൻ ഫോണിൽ അലാറം വെച്ചിട്ട് അലാറം അടിക്കുന്നതിന് അഞ്ച് മിനിറ്റ് മുൻപ് എഴുന്നേറ്റ് അലാറം ഓഫ് ആക്കി വീണ്ടും കിടന്നുറങ്ങി! അതുപോലെ മടിയന്മാരാകാതെ നമ്മുടെ സ്വന്തം BAZAARO ആപ്പിലെ പുതിയ വിശേഷങ്ങൾ നോക്കൂ, ചിരിക്കൂ, സന്തോഷിക്കൂ!',
-          'en-US': 'Hey everyone, I am Raju Bhai! Time for a quick laugh on BAZAARO! Why did the phone go to school? Because it wanted to get smarter! Stay smiling with our own BAZAARO TV!',
+          'en-US': 'Hey everyone, I am Raju Bhai! Time for a quick laugh on our own BAZAARO Comedy Club! Why did the phone go to school? Because it wanted to get smarter!',
           'hi-IN': 'नमस्ते दोस्तों, मैं हूँ राजू भाई! खबरों के बाद अब हंसने की बारी है। मुस्कुराते रहिए और BAZAARO लाइव देखते रहिए!',
           'ta-IN': 'வணக்கம் நண்பர்களே, நான் உங்கள் ராஜு பாய்! செய்திகளுக்குப் பிறகு இப்போது சிரிக்கும் நேரம்!',
           'ar-SA': 'أهلاً أصدقائي، معكم راجو بهاي! حان وقت الضحك والمرح على قناة BAZAARO!'
@@ -2046,12 +2232,14 @@
       {
         type: 'STAGE',
         badge: 'CONCERT STAGE & SONG',
-        screenTitle: 'BAZAARO STAGE',
-        screenSub: 'സംഗീതവും ലൈവ് സ്റ്റേജ് ഷോയും',
-        hostTitle: 'Stage Singer & Host: Arun',
+        bgPhoto: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80',
+        wallTitle: 'BAZAARO STAGE',
+        wallTag: 'LIVE SONG & SMOKE',
+        wallSub: 'സ്റ്റേജ് ഷോ & സംഗീതം',
+        hostTitle: 'Stage Singer & Host: Arun (സ്റ്റേജ് ഷോ)',
         scripts: {
           'ml-IN': 'നമസ്കാരം പ്രിയ പ്രേക്ഷകരേ, സ്റ്റേജിൽ ഇതാ സ്മോക്ക് ലൈറ്റുകളുടെയും സംഗീതത്തിന്റെയും വർണ്ണവിസ്മയവുമായി നമ്മുടെ സ്വന്തം BAZAARO മെഗാ സ്റ്റേജ് ഷോ ആരംഭിക്കുന്നു, ഞാൻ അരുൺ! നമ്മുടെ ബോസ് മുഹമ്മദ് ആദിൽ ഒരുക്കിയ ഈ വേദിയിൽ പാട്ടും കലാപരിപാടികളും ആസ്വദിക്കൂ!',
-          'en-US': 'Welcome to the BAZAARO Mega Stage Show with live smoke effects and stage lights, I am Arun! Enjoy music and performances led by our Boss Muhammed Adhil!',
+          'en-US': 'Welcome to the BAZAARO Mega Stage Show with live smoke effects and concert lights, I am Arun! Enjoy music and performances led by our Boss Muhammed Adhil!',
           'hi-IN': 'BAZAARO मेगा स्टेज शो में आपका स्वागत है, मैं हूँ अरुण! स्टेज लाइट्स और संगीत की इस शाम का आनंद लें।',
           'ta-IN': 'BAZAARO மெகா ஸ்டேஜ் ஷோவிற்கு வரவேற்கிறோம், நான் அருண்! இசை மற்றும் கலை நிகழ்ச்சிகளைக் கண்டு மகிழுங்கள்.',
           'ar-SA': 'مرحباً بكم في العرض المسرحي المباشر مع أضواء المسرح والدخان على BAZAARO!'
@@ -2060,11 +2248,13 @@
       {
         type: 'AD_BREAK',
         badge: '1-MIN AD BREAK',
-        screenTitle: 'BAZAARO ADS',
-        screenSub: '1 മിനിറ്റ് പരസ്യ ഇടവേള',
-        hostTitle: 'Ad Presenter: Priya (1-Min Break)',
+        bgPhoto: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=900&q=80',
+        wallTitle: 'AETHER AI STUDIO',
+        wallTag: '1-MIN AD BREAK',
+        wallSub: 'Websites • Apps • Posters • Videos',
+        hostTitle: 'Ad Presenter: Priya (1-Min Commercial)',
         scripts: {
-          'ml-IN': 'ഇപ്പോൾ 1 മിനിറ്റ് പരസ്യ ഇടവേള, ഞാൻ പ്രിയ. നിങ്ങളുടെ ബിസിനസ്സിന് മികച്ച വെബ്‌സൈറ്റുകൾ, മൊബൈൽ ആപ്പുകൾ, പോസ്റ്ററുകൾ, വീഡിയോകൾ, ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവ നിർമ്മിക്കാൻ നമ്മുടെ ബോസ് മുഹമ്മദ് ആദിൽ നേതൃത്വം നൽകുന്ന നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO-യുമായി ബന്ധപ്പെടുക. ഫോൺ: 9778197726, 7012253516. കൂടാതെ നിങ്ങളുടെ കടകളുടെയും ഉൽപ്പന്നങ്ങളുടെയും പരസ്യങ്ങൾ BAZAARO ആപ്പിൽ സൗജന്യമായി പോസ്റ്റ് ചെയ്യൂ!',
+          'ml-IN': 'ഇപ്പോൾ 1 മിനിറ്റ് പരസ്യ ഇടവേള, ഞാൻ പ്രിയ. നിങ്ങളുടെ ബിസിനസ്സിന് മികച്ച വെബ്‌സൈറ്റുകൾ, മൊബൈൽ ആപ്പുകൾ, പോസ്റ്ററുകൾ, വീഡിയോകൾ, ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവ നിർമ്മിക്കാൻ നമ്മുടെ ബോസ് മുഹമ്മദ് ആദിൽ നേതൃത്വം നൽകുന്ന നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO-യുമായി ബന്ധപ്പെടുക. ഫോൺ: 9778197726, 7012253516.',
           'en-US': 'We are now in a 1-minute commercial break, I am Priya. Build websites, mobile apps, posters, videos, music, and scripts with our own AETHER AI CREATIVE STUDIO, led by our Boss Muhammed Adhil. Call +91 9778197726 or +91 7012253516.',
           'hi-IN': 'अब 1 मिनट का विज्ञापन ब्रेक है, मैं प्रिया हूँ। वेबसाइट, ऐप, पोस्टर और वीडियो बनवाने के लिए हमारे अपने AETHER AI CREATIVE STUDIO से संपर्क करें: 9778197726, 7012253516।',
           'ta-IN': 'இப்போது 1 நிமிட விளம்பர இடைவேளை, நான் பிரியா. இணையதளம், ஆப், போஸ்டர் உருவாக்க நமது AETHER AI CREATIVE STUDIO-வைத் தொடர்பு கொள்ளவும்: 9778197726.',
@@ -2073,434 +2263,65 @@
       }
     ];
 
-    // Helper: Draw Human Presenter with Natural Body/Head/Hand Motion + Checking Smartphone when Audience Messages Arrive!
-    function drawMovingPresenter(ctx, cfg) {
-      const { x, baseY, skin, hair, outfit, sariGold, isFemale, hasMic, phoneLook } = cfg;
-      const swayX = Math.sin(tvTickCounter * 0.045) * 4.5;
-      const breatheY = Math.sin(tvTickCounter * 0.08) * 2.5;
-      const headTilt = phoneLook ? 0.18 : (isTvPresenterSpeaking ? Math.sin(tvTickCounter * 0.11) * 0.06 : Math.sin(tvTickCounter * 0.03) * 0.02);
+    // Transparent Stage FX Layer (Smoke Clouds & Concert Lights over Real Stage Photo — Zero Cartoon!)
+    const stageSmokeClouds = Array.from({ length: 26 }, (_, i) => ({
+      x: (i * 35) % 854,
+      y: 280 + (i % 5) * 35,
+      r: 36 + (i % 4) * 18,
+      vy: 0.5 + (i % 3) * 0.25,
+      vx: (i % 2 === 0 ? 1 : -1) * 0.4,
+      alpha: 0.18 + (i % 3) * 0.05
+    }));
 
-      const cx = x + swayX;
-      const cy = baseY + breatheY;
-
-      // Back Hair (if female)
-      if (isFemale) {
-        ctx.fillStyle = hair;
-        ctx.beginPath();
-        ctx.arc(cx, cy - 2, 54, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Torso / Shoulders
-      ctx.fillStyle = outfit;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy + 135, 78, 86, 0, Math.PI, 0);
-      ctx.fill();
-
-      // Kerala Kasavu Saree Pleat (for Meera in News Studio)
-      if (sariGold) {
-        ctx.fillStyle = '#f3e5ab';
-        ctx.beginPath();
-        ctx.moveTo(cx - 42, cy + 56);
-        ctx.lineTo(cx + 58, cy + 135);
-        ctx.lineTo(cx - 15, cy + 135);
-        ctx.lineTo(cx - 62, cy + 72);
-        ctx.closePath();
-        ctx.fill();
-        ctx.strokeStyle = '#d97706';
-        ctx.lineWidth = 4;
-        ctx.stroke();
-      }
-
-      // Neck
-      ctx.fillStyle = skin;
-      ctx.fillRect(cx - 15, cy + 38, 30, 32);
-
-      // Animated Head Group (Tilts down to check phone when message arrives!)
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(headTilt);
-
-      // Face
-      ctx.fillStyle = skin;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 42, 50, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Front Hair
-      ctx.fillStyle = hair;
-      ctx.beginPath();
-      ctx.arc(0, -14, 44, Math.PI, 0);
-      ctx.fill();
-
-      // Bindi if female
-      if (isFemale) {
-        ctx.fillStyle = '#7f1d1d';
-        ctx.beginPath();
-        ctx.arc(0, -16, 3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Eyes (Looks down at phone when phoneLook is true!)
-      const blink = (tvTickCounter % 135) < 6;
-      const eyeLookY = phoneLook ? 3 : 0;
-      ctx.fillStyle = '#ffffff';
-      if (!blink) {
-        ctx.beginPath(); ctx.ellipse(-16, -5, 7.5, 5, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(16, -5, 7.5, 5, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#111827';
-        ctx.beginPath(); ctx.arc(-16, -5 + eyeLookY, 3.5, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(16, -5 + eyeLookY, 3.5, 0, Math.PI * 2); ctx.fill();
-      } else {
-        ctx.strokeStyle = '#111827'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(-23, -5); ctx.lineTo(-9, -5); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(9, -5); ctx.lineTo(23, -5); ctx.stroke();
-      }
-
-      // Lip-Sync Mouth Movement
-      const mouthH = isTvPresenterSpeaking ? (2.5 + Math.abs(Math.sin(tvTickCounter * 0.38)) * 7.5) : 2;
-      ctx.fillStyle = '#991b1b';
-      ctx.beginPath();
-      ctx.ellipse(0, 21, 11, mouthH, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // Animated Gesturing Arms / Holding Smartphone when Reading Audience Message!
-      if (phoneLook) {
-        // Right Arm raising smartphone to read live message
-        ctx.strokeStyle = skin;
-        ctx.lineWidth = 14;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(cx + 52, cy + 88);
-        ctx.lineTo(cx + 68, cy + 48);
-        ctx.stroke();
-
-        // Glowing Smartphone in Hand
-        ctx.fillStyle = '#0f172a';
-        ctx.strokeStyle = '#00f0ff';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.roundRect(cx + 52, cy + 12, 28, 46, 5);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(cx + 55, cy + 17, 22, 34);
-      } else {
-        // Natural expressive hand gestures while speaking
-        const gestureY = isTvPresenterSpeaking ? Math.sin(tvTickCounter * 0.16) * 10 : 0;
-        ctx.strokeStyle = skin;
-        ctx.lineWidth = 13;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(cx - 56, cy + 85);
-        ctx.lineTo(cx - 66, cy + 115 + gestureY);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(cx + 56, cy + 85);
-        ctx.lineTo(cx + 66, cy + 115 - gestureY);
-        ctx.stroke();
-
-        // Handheld Mic for Stage Singer / Comedy Host
-        if (hasMic) {
-          ctx.fillStyle = '#334155';
-          ctx.fillRect(cx + 60, cy + 78 - gestureY, 7, 34);
-          ctx.fillStyle = '#94a3b8';
-          ctx.beginPath();
-          ctx.arc(cx + 63.5, cy + 74 - gestureY, 9, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-    }
-
-    // 16:9 Multi-Stage Live Broadcast Engine (Different Stage & Person per Program + Full Motion + Phone Check)
-    function renderOriginal16x9BroadcastFrame() {
-      const canvas = document.getElementById('tvOriginalBroadcastCanvas');
+    function renderStageFxOverlay() {
+      const canvas = document.getElementById('tvStageFxCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const W = canvas.width;
       const H = canvas.height;
-      tvTickCounter++;
+      fxTick++;
+      ctx.clearRect(0, 0, W, H);
 
       const seg = TV_SEGMENTS[currentTvSegIdx];
 
-      if (seg.type === 'NEWS') {
-        // --- STAGE 1: NEWSROOM STUDIO + ANCHOR MEERA ---
-        if (customStudioAnchorImg && !isPresenterCheckingPhone) {
-          ctx.drawImage(customStudioAnchorImg, 0, 0, W, H);
-          ctx.fillStyle = '#072a78';
-          ctx.fillRect(W * 0.54, H * 0.21, W * 0.26, H * 0.20);
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 28px sans-serif';
-          ctx.fillText('BAZAARO', W * 0.555, H * 0.30);
-          ctx.fillStyle = '#fbbf24';
-          ctx.font = 'bold 30px sans-serif';
-          ctx.fillText('NEWS', W * 0.575, H * 0.38);
-        } else {
-          const wallGrad = ctx.createLinearGradient(0, 0, W, H);
-          wallGrad.addColorStop(0, '#0c182e');
-          wallGrad.addColorStop(0.5, '#162642');
-          wallGrad.addColorStop(1, '#091120');
-          ctx.fillStyle = wallGrad;
-          ctx.fillRect(0, 0, W, H);
-
-          // Moving Studio Radar Lines
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
-          ctx.lineWidth = 1.5;
-          const shift = (tvTickCounter * 0.8) % 60;
-          for (let gx = shift; gx < W; gx += 60) {
-            ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 310); ctx.stroke();
-          }
-
-          ctx.fillStyle = '#0284c7';
-          ctx.fillRect(28, 70, 56, 220);
-
-          // Big Monitor: BAZAARO NEWS
-          ctx.fillStyle = '#0f172a';
-          ctx.fillRect(435, 82, 395, 225);
-          const monGrad = ctx.createLinearGradient(442, 88, 822, 300);
-          monGrad.addColorStop(0, '#06266e');
-          monGrad.addColorStop(0.65, '#0b44b8');
-          monGrad.addColorStop(1, '#991b1b');
-          ctx.fillStyle = monGrad;
-          ctx.fillRect(442, 88, 380, 212);
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 34px sans-serif';
-          ctx.fillText('BAZAARO NEWS', 478, 152);
-          ctx.fillStyle = '#dc2626';
-          ctx.fillRect(478, 164, 215, 42);
-          ctx.fillStyle = '#fde047';
-          ctx.font = 'bold 28px sans-serif';
-          ctx.fillText('LIVE 24x7', 494, 195);
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 17px sans-serif';
-          ctx.fillText(seg.screenSub, 478, 238);
-
-          // Anchor Meera (Moving + Checking Phone when Chat arrives)
-          drawMovingPresenter(ctx, {
-            x: 215, baseY: 175,
-            skin: '#edb58a', hair: '#111827', outfit: '#0f5c6e',
-            sariGold: true, isFemale: true, hasMic: false,
-            phoneLook: isPresenterCheckingPhone
-          });
-
-          // Curved White News Desk
-          const deskGrad = ctx.createLinearGradient(0, 305, W, 395);
-          deskGrad.addColorStop(0, '#cbd5e1');
-          deskGrad.addColorStop(0.5, '#f8fafc');
-          deskGrad.addColorStop(1, '#94a3b8');
-          ctx.fillStyle = deskGrad;
-          ctx.beginPath();
-          ctx.moveTo(0, 308);
-          ctx.quadraticCurveTo(W * 0.45, 298, W, 345);
-          ctx.lineTo(W, 395);
-          ctx.lineTo(0, 395);
-          ctx.closePath();
-          ctx.fill();
-
-          // Laptop & Water Glass
-          ctx.fillStyle = '#334155';
-          ctx.beginPath();
-          ctx.moveTo(315, 315); ctx.lineTo(445, 260); ctx.lineTo(465, 322); ctx.lineTo(335, 345); ctx.closePath();
-          ctx.fill();
-          ctx.fillStyle = 'rgba(224, 242, 254, 0.65)';
-          ctx.fillRect(505, 282, 22, 36);
+      // Subtle Live Audio Equalizer Bar in Corner
+      if (isTvPresenterSpeaking) {
+        for (let b = 0; b < 14; b++) {
+          const bh = 6 + Math.abs(Math.sin(fxTick * 0.3 + b)) * 22;
+          ctx.fillStyle = b % 2 === 0 ? '#00f0ff' : '#fbbf24';
+          ctx.fillRect(18 + b * 7, H - 72 - bh, 4, bh);
         }
-      } else if (seg.type === 'COMEDY') {
-        // --- STAGE 2: COMEDY CLUB STAGE + HOST RAJU BHAI ---
-        const comGrad = ctx.createLinearGradient(0, 0, W, H);
-        comGrad.addColorStop(0, '#3b1d06');
-        comGrad.addColorStop(0.5, '#1f1005');
-        comGrad.addColorStop(1, '#090502');
-        ctx.fillStyle = comGrad;
-        ctx.fillRect(0, 0, W, H);
+      }
 
-        // Warm Comedy Club Brick & Neon Sign Backdrop
-        ctx.strokeStyle = 'rgba(251, 191, 36, 0.16)';
-        ctx.lineWidth = 2;
-        for (let by = 40; by < 340; by += 36) {
-          ctx.beginPath(); ctx.moveTo(0, by); ctx.lineTo(W, by); ctx.stroke();
-        }
-        // Moving Warm Spotlights
-        const swayC = Math.sin(tvTickCounter * 0.05) * 90;
-        ctx.fillStyle = 'rgba(251, 191, 36, 0.18)';
-        ctx.beginPath();
-        ctx.moveTo(260, 0); ctx.lineTo(140 + swayC, 390); ctx.lineTo(380 + swayC, 390); ctx.closePath(); ctx.fill();
-
-        // Neon Comedy Banner on Stage Wall
-        ctx.fillStyle = '#180c04';
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.roundRect(450, 95, 360, 175, 16); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = 'bold 34px sans-serif';
-        ctx.fillText('😂 COMEDY CLUB', 482, 160);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 20px sans-serif';
-        ctx.fillText('Raju Bhai Live Show', 505, 205);
-
-        // Wooden Comedy Stage Floor
-        ctx.fillStyle = '#451a03';
-        ctx.fillRect(0, 330, W, 70);
-
-        // Comedy Host Raju Bhai (Different Person, Bright Yellow Jacket + Mic)
-        drawMovingPresenter(ctx, {
-          x: 245, baseY: 185,
-          skin: '#e0a275', hair: '#1f2937', outfit: '#f59e0b',
-          sariGold: false, isFemale: false, hasMic: true,
-          phoneLook: isPresenterCheckingPhone
-        });
-      } else if (seg.type === 'STAGE') {
-        // --- STAGE 3: CONCERT STAGE WITH SMOKE & MOVING LASER LIGHTS + SINGER ARUN ---
-        const stgGrad = ctx.createLinearGradient(0, 0, W, H);
-        stgGrad.addColorStop(0, '#14052b');
-        stgGrad.addColorStop(0.5, '#071830');
-        stgGrad.addColorStop(1, '#03060f');
-        ctx.fillStyle = stgGrad;
-        ctx.fillRect(0, 0, W, H);
-
-        // Stage Truss & Animated Equalizer Wall
-        for (let eq = 0; eq < 26; eq++) {
-          const barH = 25 + Math.abs(Math.sin(tvTickCounter * 0.22 + eq * 0.6)) * 130;
-          ctx.fillStyle = eq % 2 === 0 ? 'rgba(0, 240, 255, 0.35)' : 'rgba(255, 0, 85, 0.35)';
-          ctx.fillRect(360 + eq * 18, 290 - barH, 12, barH);
-        }
-
-        // Concert Stage Floor
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(0, 325, W, 75);
-
-        // Singer & Stage Host Arun (Purple Concert Jacket + Mic)
-        drawMovingPresenter(ctx, {
-          x: 245, baseY: 185,
-          skin: '#d99b70', hair: '#090d16', outfit: '#7c3aed',
-          sariGold: false, isFemale: false, hasMic: true,
-          phoneLook: isPresenterCheckingPhone
-        });
-
-        // Rotating Multi-Color Concert Spotlights
-        const beamColors = ['rgba(0, 240, 255, 0.26)', 'rgba(255, 0, 85, 0.26)', 'rgba(251, 191, 36, 0.26)'];
+      // Stage Show & Song Smoke + Rotating Laser Spotlights
+      if (seg.type === 'STAGE') {
+        const colors = ['rgba(0, 240, 255, 0.26)', 'rgba(255, 0, 85, 0.26)', 'rgba(251, 191, 36, 0.26)'];
         for (let s = 0; s < 3; s++) {
           const bx = 160 + s * 260;
-          const sway = Math.sin(tvTickCounter * 0.05 + s * 2) * 150;
-          ctx.fillStyle = beamColors[s];
+          const sway = Math.sin(fxTick * 0.05 + s * 2) * 160;
+          ctx.fillStyle = colors[s];
           ctx.beginPath();
           ctx.moveTo(bx, 0);
-          ctx.lineTo(bx + sway - 95, H - 80);
-          ctx.lineTo(bx + sway + 95, H - 80);
+          ctx.lineTo(bx + sway - 105, H - 55);
+          ctx.lineTo(bx + sway + 105, H - 55);
           ctx.closePath();
           ctx.fill();
         }
-
-        // Moving Stage Smoke Clouds
-        stageSmokeParticles.forEach(p => {
-          p.y -= p.speedY;
-          p.x += p.drift;
-          if (p.y < 140) {
-            p.y = 390;
-            p.x = (p.x + 130) % W;
-          }
-          const smokeGrad = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, p.r);
-          smokeGrad.addColorStop(0, `rgba(241, 245, 249, ${p.alpha})`);
-          smokeGrad.addColorStop(1, 'rgba(241, 245, 249, 0)');
-          ctx.fillStyle = smokeGrad;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        });
-      } else {
-        // --- STAGE 4: 1-MINUTE AD PROMOTION STUDIO + PRESENTER PRIYA ---
-        const adGrad = ctx.createLinearGradient(0, 0, W, H);
-        adGrad.addColorStop(0, '#36071c');
-        adGrad.addColorStop(0.5, '#190a33');
-        adGrad.addColorStop(1, '#060c1f');
-        ctx.fillStyle = adGrad;
-        ctx.fillRect(0, 0, W, H);
-
-        // Glowing Ad Showcase Board on Right
-        ctx.fillStyle = '#091229';
-        ctx.strokeStyle = '#ff0055';
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.roundRect(425, 82, 405, 225, 16); ctx.fill(); ctx.stroke();
-
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = 'bold 24px sans-serif';
-        ctx.fillText('AETHER AI CREATIVE STUDIO', 452, 132);
-        ctx.fillStyle = '#00f0ff';
-        ctx.font = 'bold 18px sans-serif';
-        ctx.fillText('Websites • Apps • Posters • Videos', 452, 170);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 18px sans-serif';
-        ctx.fillText('📞 +91 9778197726, +91 7012253516', 452, 208);
-        ctx.fillStyle = '#34d399';
-        ctx.font = 'bold 16px sans-serif';
-        ctx.fillText('BOSS: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)', 452, 246);
-
-        // Promo Desk
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(0, 315, W, 80);
-
-        // Ad Presenter Priya (Different Person in Pink Blazer)
-        drawMovingPresenter(ctx, {
-          x: 225, baseY: 180,
-          skin: '#f2be96', hair: '#1e1b4b', outfit: '#db2777',
-          sariGold: false, isFemale: true, hasMic: false,
-          phoneLook: isPresenterCheckingPhone
+        stageSmokeClouds.forEach(p => {
+          p.y -= p.vy;
+          p.x += p.vx;
+          if (p.y < 120) { p.y = 410; p.x = (p.x + 140) % W; }
+          const g = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, p.r);
+          g.addColorStop(0, `rgba(248, 250, 252, ${p.alpha})`);
+          g.addColorStop(1, 'rgba(248, 250, 252, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
         });
       }
 
-      // TOP-LEFT LIVE BADGE
-      ctx.fillStyle = '#facc15';
-      ctx.fillRect(16, 16, 125, 22);
-      ctx.fillStyle = '#050811';
-      ctx.font = 'bold 13px sans-serif';
-      ctx.fillText('തത്സമയം', 36, 32);
-
-      ctx.fillStyle = '#dc2626';
-      ctx.fillRect(16, 38, 125, 20);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 11.5px sans-serif';
-      ctx.fillText('● ' + seg.badge, 22, 52);
-
-      // TOP-RIGHT CHANNEL WATERMARK
-      ctx.fillStyle = 'rgba(0,0,0,0.72)';
-      ctx.fillRect(W - 305, 16, 288, 28);
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = 'bold 13px sans-serif';
-      ctx.fillText('BAZAARO NEWS • BOSS: MUHAMMED ADHIL', W - 296, 34);
-
-      // LOWER-THIRD BROADCAST BANNERS (EXACTLY SHOWING WHAT IS BEING SPOKEN!)
-      ctx.fillStyle = '#991b1b';
-      ctx.fillRect(0, H - 84, 135, 52);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 17px sans-serif';
-      ctx.fillText('BAZAARO', 18, H - 60);
-      ctx.fillStyle = '#fde047';
-      ctx.font = 'bold 15px sans-serif';
-      ctx.fillText('NEWS 24x7', 22, H - 40);
-
-      // Main Red Lower-Third Spoken Subtitle Strip
-      ctx.fillStyle = '#b91c1c';
-      ctx.fillRect(135, H - 84, W - 135, 52);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 19px sans-serif';
-      const spokenScrollX = W - ((tvTickCounter * 3.2) % (W + ctx.measureText(currentTvSubtitle).width + 120));
-      ctx.fillText(currentTvSubtitle, Math.max(146, spokenScrollX), H - 51);
-
-      // Bottom Yellow Ticker Strip (Exact Spoken Words)
-      ctx.fillStyle = '#facc15';
-      ctx.fillRect(0, H - 32, W, 32);
-      ctx.fillStyle = '#050811';
-      ctx.font = 'bold 15px sans-serif';
-      ctx.fillText(`${seg.hostTitle} : ${currentTvSubtitle}`, 14, H - 10);
-
-      requestAnimationFrame(renderOriginal16x9BroadcastFrame);
+      requestAnimationFrame(renderStageFxOverlay);
     }
-
-    // Start 16:9 Broadcast Video Canvas immediately
-    renderOriginal16x9BroadcastFrame();
+    renderStageFxOverlay();
 
     function startAdBreakCountdown(seconds) {
       if (adBreakInterval) clearInterval(adBreakInterval);
@@ -2523,8 +2344,11 @@
     }
 
     function getFreshDailyNewsText(lang) {
-      const list = FRESH_DAILY_NEWS_LIST[lang] || FRESH_DAILY_NEWS_LIST['ml-IN'];
-      const chosen = list[newsBulletinRotationIdx % list.length];
+      // Combine live internet RSS headlines + user-posted News in Firebase so it never repeats!
+      const rssPool = liveFetchedNewsHeadlines[lang] || liveFetchedNewsHeadlines['ml-IN'];
+      const userNewsPosts = getPosts().filter(p => p.cat === 'News' && p.text).map(p => `${p.location ? p.location + ' വാർത്ത: ' : ''}${p.text}`);
+      const combinedPool = [...userNewsPosts, ...rssPool];
+      const chosen = combinedPool[newsBulletinRotationIdx % combinedPool.length];
       newsBulletinRotationIdx++;
       return chosen;
     }
@@ -2534,16 +2358,32 @@
       const seg = TV_SEGMENTS[currentTvSegIdx];
       const lang = document.getElementById('liveTvLangSelect').value;
 
+      // Change Realistic Stage Photo & Wall Screen immediately when program switches!
+      const bgImgEl = document.getElementById('tvRealisticBgPhoto');
+      if (seg.type === 'NEWS' && customStudioPhotoDataUrl) {
+        bgImgEl.src = customStudioPhotoDataUrl;
+      } else {
+        bgImgEl.src = seg.bgPhoto;
+      }
+
+      document.getElementById('tvProgramBadge').innerText = '● ' + seg.badge;
+      document.getElementById('tvWallTitle').innerText = seg.wallTitle;
+      document.getElementById('tvWallTag').innerText = seg.wallTag;
+      document.getElementById('tvWallSub').innerText = seg.wallSub;
+      document.getElementById('tvHostNameTag').innerText = seg.hostTitle;
+
       let scriptText = '';
       if (seg.type === 'NEWS') {
         scriptText = getFreshDailyNewsText(lang);
       } else {
         scriptText = seg.scripts[lang] || seg.scripts['ml-IN'];
       }
-      currentTvSubtitle = scriptText;
+
+      document.getElementById('tvSpokenMainBanner').innerText = scriptText;
+      document.getElementById('tvBottomYellowTicker').innerText = `🔴 ${seg.hostTitle} : ${scriptText}`;
 
       if (seg.type === 'AD_BREAK') {
-        startAdBreakCountdown(60); // Exact 1-minute (60 seconds) Ad Break!
+        startAdBreakCountdown(60); // 1-minute Ad Break
       } else {
         if (adBreakInterval) clearInterval(adBreakInterval);
         document.getElementById('adRestCountdownBadge').innerText = '';
@@ -2573,7 +2413,7 @@
     function start24x7LiveTvBroadcast() {
       isLiveTvRunning = true;
       const btn = document.getElementById('tvPlayStopBtn');
-      btn.innerText = '⏹️ Stop Live Audio';
+      btn.innerText = '⏹️ Stop Live TV';
       btn.classList.remove('btn-gold');
       btn.classList.add('btn-danger');
       switchTvProgramSegment(currentTvSegIdx);
@@ -2587,7 +2427,7 @@
         if (adBreakInterval) clearInterval(adBreakInterval);
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         const btn = document.getElementById('tvPlayStopBtn');
-        btn.innerText = '▶ Play Live Video & Audio';
+        btn.innerText = '▶ Play Live TV & Audio';
         btn.classList.remove('btn-danger');
         btn.classList.add('btn-gold');
       } else {
@@ -2595,7 +2435,7 @@
       }
     }
 
-    // Live TV Like & Audience Chat (Presenter looks down at Smartphone to read incoming message!)
+    // Live TV Like & Audience Chat (Shows Incoming Smartphone Card + Camera Zoom on Message!)
     rtdb.ref('bazaaro/liveTv/likes').on('value', (snap) => {
       const val = snap.val() || {};
       const cntEl = document.getElementById('tvLikeCount');
@@ -2623,12 +2463,17 @@
       box.scrollTop = box.scrollHeight;
     });
 
-    function triggerPresenterPhoneCheck(durationMs = 4500) {
-      isPresenterCheckingPhone = true;
-      if (phoneCheckTimer) clearTimeout(phoneCheckTimer);
-      phoneCheckTimer = setTimeout(() => {
-        isPresenterCheckingPhone = false;
-      }, durationMs);
+    function showIncomingPhoneOnTv(senderName, msgText) {
+      const phoneCard = document.getElementById('tvIncomingPhoneCard');
+      const bgImg = document.getElementById('tvRealisticBgPhoto');
+      document.getElementById('tvPhoneScreenSender').innerText = senderName;
+      document.getElementById('tvPhoneScreenText').innerText = msgText;
+      phoneCard.classList.remove('hidden');
+      bgImg.classList.add('zoom-phone-check');
+      setTimeout(() => {
+        phoneCard.classList.add('hidden');
+        bgImg.classList.remove('zoom-phone-check');
+      }, 5500);
     }
 
     function sendLiveTvAudienceMessage() {
@@ -2644,8 +2489,8 @@
         isHost: false
       });
 
-      // Immediately make presenter raise smartphone and look down to read the message!
-      triggerPresenterPhoneCheck(5000);
+      // Pop up smartphone card on TV & zoom camera so presenter reads the message!
+      showIncomingPhoneOnTv(me.name, txt);
 
       const low = txt.toLowerCase();
       let hostReply = `നന്ദി ${me.name}! ഇത് നമ്മുടെ സ്വന്തം BAZAARO സൂപ്പർ ആപ്പും AETHER AI CREATIVE STUDIO സംവിധാനവുമാണ്. ഞങ്ങളുടെ ബോസ് MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) ആണ്.`;
@@ -2656,7 +2501,7 @@
       } else if (low.includes('ആര്') || low.includes('സ്വന്തം') || low.includes('owner') || low.includes('boss')) {
         hostReply = `ഇത് നമ്മുടെ സ്വന്തം BAZAARO & AETHER AI CREATIVE STUDIO സംവിധാനമാണ്! ഞങ്ങളുടെ ബോസ് MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) ആണ്.`;
       } else if (low.includes('comedy') || low.includes('കോമഡി')) {
-        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ ഇതാ കോമഡി സ്റ്റേജിലേക്ക് രാജു ഭായിയെ മാറ്റുന്നു!`;
+        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ ഇതാ കോമഡി ക്ലബ്ബ് സ്റ്റേജിലേക്ക് രാജു ഭായിയെ മാറ്റുന്നു!`;
         autoAction = () => switchTvProgramSegment(1);
       } else if (low.includes('news') || low.includes('വാർത്ത')) {
         hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ മീര അവതരിപ്പിക്കുന്ന BAZAARO NEWS സ്റ്റുഡിയോയിലേക്ക് മാറ്റുന്നു!`;
@@ -2677,7 +2522,8 @@
           text: hostReply,
           isHost: true
         });
-        currentTvSubtitle = hostReply;
+        document.getElementById('tvSpokenMainBanner').innerText = hostReply;
+        document.getElementById('tvBottomYellowTicker').innerText = `🔴 LIVE REPLY : ${hostReply}`;
         isTvPresenterSpeaking = true;
         speakHelpVoice(hostReply, 'ml-IN');
         if (autoAction) autoAction();
@@ -2694,7 +2540,7 @@
         return alert('തൽക്കാലം ഇന്ത്യയിലെ 10 അക്ക മൊബൈൽ നമ്പറുകൾ (+91) മാത്രമേ വിളിക്കാൻ സാധിക്കുകയുള്ളൂ.');
       }
 
-      const pitch = `നമസ്കാരം ${callee}! ഒരു നിമിഷം ശ്രദ്ധിക്കൂ... നമ്മുടെ സ്വന്തം ബോസ് മുഹമ്മദ് ആദിൽ നേതൃത്വം നൽകുന്ന BAZAARO സൂപ്പർ ആപ്പിൽ നിന്നും വിളിക്കുകയാണ്. ഇന്ത്യയിലെയും ലോകമെമ്പാടുമുള്ള 24 മണിക്കൂർ BAZAARO NEWS ലൈവ് വീഡിയോ ടിവി, കോമഡി ഷോ, സ്റ്റേജ് ഷോ, വീഡിയോ കോളിലൂടെ വിദേശ ഭാഷകൾ പഠിക്കാനുള്ള സൗകര്യം, കോടതി നിയമങ്ങൾ, ഷോപ്പിംഗ്, റീൽസ്, ജോലികൾ എന്നിവയെല്ലാം ഒരൊറ്റ ആപ്പിൽ ലഭ്യമാണ്. കൂടാതെ വെബ്‌സൈറ്റുകൾ, ആപ്പുകൾ, പോസ്റ്ററുകൾ, വീഡിയോകൾ എന്നിവ നിർമ്മിക്കാൻ നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO സേവനങ്ങളും ഉണ്ട്. നിങ്ങൾക്ക് ആപ്പിന്റെ ലിങ്ക് അയച്ചു തരണമെങ്കിൽ നിങ്ങളുടെ WhatsApp നമ്പർ പറയൂ, ഉടൻ തന്നെ ലിങ്ക് അയച്ചു തരാം!`;
+      const pitch = `നമസ്കാരം ${callee}! ഒരു നിമിഷം ശ്രദ്ധിക്കൂ... നമ്മുടെ സ്വന്തം ബോസ് മുഹമ്മദ് ആദിൽ നേതൃത്വം നൽകുന്ന BAZAARO സൂപ്പർ ആപ്പിൽ നിന്നും വിളിക്കുകയാണ്. ഇന്ത്യയിലെയും ലോകമെമ്പാടുമുള്ള 24 മണിക്കൂർ BAZAARO NEWS ലൈവ് ടിവി, കോമഡി ഷോ, സ്റ്റേജ് ഷോ, വീഡിയോ കോളിലൂടെ വിദേശ ഭാഷകൾ പഠിക്കാനുള്ള സൗകര്യം, കോടതി നിയമങ്ങൾ, ഷോപ്പിംഗ്, റീൽസ്, ജോലികൾ എന്നിവയെല്ലാം ഒരൊറ്റ ആപ്പിൽ ലഭ്യമാണ്. കൂടാതെ വെബ്‌സൈറ്റുകൾ, ആപ്പുകൾ, പോസ്റ്ററുകൾ, വീഡിയോകൾ എന്നിവ നിർമ്മിക്കാൻ നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO സേവനങ്ങളും ഉണ്ട്. നിങ്ങൾക്ക് ആപ്പിന്റെ ലിങ്ക് അയച്ചു തരണമെങ്കിൽ നിങ്ങളുടെ WhatsApp നമ്പർ പറയൂ, ഉടൻ തന്നെ ലിങ്ക് അയച്ചു തരാം!`;
       speakHelpVoice(pitch, 'ml-IN');
 
       if (phoneRaw.length === 10) {
@@ -2738,7 +2584,7 @@
           if (asked) waNum = asked.replace(/\D/g, '').slice(-10);
         }
         if (waNum && waNum.length === 10) {
-          const inviteMsg = `നമസ്കാരം ${callee}! 🌟\nനമ്മുടെ സ്വന്തം ബോസ് *MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)* നേതൃത്വം നൽകുന്ന *BAZAARO Super App*-ലേക്ക് സ്വാഗതം!\n\n✅ 24x7 BAZAARO NEWS Live Video TV (വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ)\n✅ Video Call വഴി ഭാഷാ പഠനം\n✅ ലോക-ജില്ലാ വാർത്തകൾ & കോടതി നിയമങ്ങൾ\n✅ ഷോപ്പിംഗ്, റീൽസ്, ജോലികൾ & നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO സേവനങ്ങൾ\n\nഇപ്പോൾ തന്നെ തുറന്നു നോക്കൂ 👉 https://bazaaro1.vercel.app\nബന്ധപ്പെടാൻ: +91 9778197726, +91 7012253516`;
+          const inviteMsg = `നമസ്കാരം ${callee}! 🌟\nനമ്മുടെ സ്വന്തം ബോസ് *MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)* നേതൃത്വം നൽകുന്ന *BAZAARO Super App*-ലേക്ക് സ്വാഗതം!\n\n✅ 24x7 BAZAARO NEWS Live TV (വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ)\n✅ Video Call വഴി ഭാഷാ പഠനം\n✅ ലോക-ജില്ലാ വാർത്തകൾ & കോടതി നിയമങ്ങൾ\n✅ ഷോപ്പിംഗ്, റീൽസ്, ജോലികൾ & നമ്മുടെ സ്വന്തം AETHER AI CREATIVE STUDIO സേവനങ്ങൾ\n\nഇപ്പോൾ തന്നെ തുറന്നു നോക്കൂ 👉 https://bazaaro1.vercel.app\nബന്ധപ്പെടാൻ: +91 9778197726, +91 7012253516`;
           window.open(`https://wa.me/91${waNum}?text=${encodeURIComponent(inviteMsg)}`, '_blank');
         }
       }
@@ -2764,51 +2610,28 @@
     });
 
     // ==========================================
-    // 5. LIVE MULTI-LANGUAGE DAILY NEWS + NON-REPEATING VOICE ANCHOR
+    // 5. RENDER LIVE INTERNET NEWS LIST & NON-REPEATING VOICE READER
     // ==========================================
-    const AI_DAILY_NEWS_PACK = {
-      ml: {
-        voiceLang: 'ml-IN',
-        items: FRESH_DAILY_NEWS_LIST['ml-IN']
-      },
-      en: {
-        voiceLang: 'en-US',
-        items: FRESH_DAILY_NEWS_LIST['en-US']
-      },
-      hi: {
-        voiceLang: 'hi-IN',
-        items: FRESH_DAILY_NEWS_LIST['hi-IN']
-      },
-      ta: {
-        voiceLang: 'ta-IN',
-        items: FRESH_DAILY_NEWS_LIST['ta-IN']
-      },
-      ar: {
-        voiceLang: 'ar-SA',
-        items: FRESH_DAILY_NEWS_LIST['ar-SA']
-      }
-    };
-
     function renderAiDailyNewsFeed() {
-      const lang = document.getElementById('aiNewsLangSelect') ? document.getElementById('aiNewsLangSelect').value : 'ml';
-      const pack = AI_DAILY_NEWS_PACK[lang] || AI_DAILY_NEWS_PACK.ml;
+      const lang = document.getElementById('aiNewsLangSelect') ? document.getElementById('aiNewsLangSelect').value : 'ml-IN';
+      const items = liveFetchedNewsHeadlines[lang] || liveFetchedNewsHeadlines['ml-IN'];
       const dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
       const box = document.getElementById('aiDailyNewsBox');
       if (!box) return;
-      box.innerHTML = pack.items.map((line, i) => `
+      box.innerHTML = items.map((line, i) => `
         <div style="background:#040812;border-left:3px solid var(--gold);padding:6px 8px;border-radius:6px;margin-bottom:5px;font-size:11.5px;line-height:1.45;">
-          <span style="color:var(--gold);font-size:9.5px;font-weight:900;">[${dateStr} • BULLETIN #${i + 1}]</span> ${line}
+          <span style="color:var(--gold);font-size:9.5px;font-weight:900;">[${dateStr} • LIVE #${i + 1}]</span> ${line}
         </div>
       `).join('');
     }
     renderAiDailyNewsFeed();
 
     function readNextUnheardNewsBulletin() {
-      const lang = document.getElementById('aiNewsLangSelect') ? document.getElementById('aiNewsLangSelect').value : 'ml';
-      const pack = AI_DAILY_NEWS_PACK[lang] || AI_DAILY_NEWS_PACK.ml;
-      const nextStory = getFreshDailyNewsText(pack.voiceLang);
-      currentTvSubtitle = nextStory;
-      speakHelpVoice(nextStory, pack.voiceLang);
+      const lang = document.getElementById('aiNewsLangSelect') ? document.getElementById('aiNewsLangSelect').value : 'ml-IN';
+      const nextStory = getFreshDailyNewsText(lang);
+      document.getElementById('tvSpokenMainBanner').innerText = nextStory;
+      document.getElementById('tvBottomYellowTicker').innerText = `🔴 BAZAARO NEWS : ${nextStory}`;
+      speakHelpVoice(nextStory, lang);
     }
 
     // ==========================================
