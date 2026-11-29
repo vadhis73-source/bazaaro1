@@ -343,7 +343,7 @@
       color: #fde68a;
     }
 
-    /* 100% EXACT VIDEO KOMBAN BUS WINDSHIELD EYES DISPLAY */
+    /* 100% EXACT VIDEO KOMBAN BUS WINDSHIELD EYES DISPLAY (UNCHANGED) */
     .komban-video-windshield {
       margin-top: 6px;
       background: #000000;
@@ -578,6 +578,129 @@
       margin-top: 5px;
       margin-bottom: 9px;
       font-size: 13px;
+    }
+
+    /* 24x7 16:9 LIVE TV BROADCAST SCREEN */
+    .tv-16-9-screen {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at 30% 30%, #16264d 0%, #060a17 65%, #000000 100%);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 12px;
+      box-shadow: 0 0 26px rgba(251, 191, 36, 0.28);
+      margin-bottom: 8px;
+    }
+    .tv-16-9-screen.ad-break-theme {
+      background: linear-gradient(135deg, #2e081d 0%, #1a1033 50%, #091326 100%);
+      border-color: #ff0055;
+    }
+    .tv-16-9-screen.comedy-theme {
+      background: linear-gradient(135deg, #241904 0%, #142616 55%, #060a17 100%);
+      border-color: #10b981;
+    }
+    .tv-16-9-screen.stage-theme {
+      background: linear-gradient(135deg, #1b0936 0%, #092138 55%, #050811 100%);
+      border-color: var(--cyan);
+    }
+    .tv-top-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+    }
+    .tv-live-pill {
+      background: #ef4444;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.6px;
+      animation: liveDotBlink 1s infinite alternate;
+    }
+    .tv-channel-watermark {
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--gold);
+      background: rgba(0, 0, 0, 0.65);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    .tv-stage-center {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 3;
+      margin: auto 0;
+    }
+    .tv-presenter-avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #00f0ff, #0284c7);
+      border: 2.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.55);
+    }
+    .tv-presenter-speaking {
+      animation: tutorPulseAnim 0.4s ease-in-out infinite alternate;
+    }
+    .tv-teleprompter-box {
+      flex: 1;
+      background: rgba(4, 8, 18, 0.82);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 7px 9px;
+      max-height: 92px;
+      overflow-y: auto;
+    }
+    .tv-bottom-chyron {
+      background: linear-gradient(90deg, #991b1b, #b91c1c, #7f1d1d);
+      border-top: 1.5px solid var(--gold);
+      margin: 0 -12px -10px;
+      padding: 4px 10px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 3;
+    }
+
+    /* AI STUDIO BANNER */
+    .ai-studio-banner {
+      background: linear-gradient(135deg, #0b1633 0%, #240c2e 50%, #091326 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.2);
+    }
+    .live-badge-pulse {
+      display: inline-block;
+      background: #ef4444;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 99px;
+      animation: liveDotBlink 1s infinite alternate;
+    }
+    @keyframes liveDotBlink {
+      0%   { opacity: 0.6; }
+      100% { opacity: 1; }
     }
 
     /* LIVE AI VIDEO CALL & NORMAL VOICE CALL STAGE */
@@ -1012,19 +1135,21 @@
       <button class="btn btn-sm btn-danger" onclick="toggleSideDrawer(false)">✕</button>
     </div>
     <div class="drawer-item" onclick="drawerJump('catFeedHome', 0)">🏠 Home Public Feed</div>
-    <div class="drawer-item" style="border-color:var(--gold);" onclick="drawerJump('catAiLanguageTutor', 1)">🎓 AI Language Tutor (Video/Call/Chat)</div>
-    <div class="drawer-item" style="border-color:var(--cyan);" onclick="drawerJump('catSmartTools5', 2)">🧰 ₹5 Smart Utility Tools (Locker/Bills/Split)</div>
-    <div class="drawer-item" onclick="drawerJump('catWorldNews', 3)">📰 District, State, India & World News</div>
-    <div class="drawer-item" onclick="drawerJump('catGlobalServices', 4)">🏛️ Global Services, Courts & Safety</div>
-    <div class="drawer-item" onclick="drawerJump('catShopping', 5)">🛍️ Shopping & Local Stores</div>
-    <div class="drawer-item" onclick="drawerJump('catVehicles', 6)">🚛 Vehicles & Heavy Trucks</div>
-    <div class="drawer-item" onclick="drawerJump('catFood', 7)">🍛 10 Special Food Recipes</div>
-    <div class="drawer-item" onclick="drawerJump('catReels', 8)">🎬 Public Reels & Videos</div>
-    <div class="drawer-item" onclick="drawerJump('catKids', 9)">🔤 Kids A–Z 5-Language Audio</div>
-    <div class="drawer-item" onclick="drawerJump('catBooks', 10)">📚 31-Day ₹1 Books & Live Classes</div>
-    <div class="drawer-item" onclick="drawerJump('catRecharge', 11)">📱 Mobile Recharge & Bill Pay</div>
-    <div class="drawer-item" onclick="drawerJump('catJobs', 12)">💼 Create Project, Jobs & Health</div>
-    <div class="drawer-item" onclick="drawerJump('catPay', 13)">💳 ₹1 / ₹5 / ₹10 Plans & Navi UPI QR</div>
+    <div class="drawer-item" style="border-color:#ef4444;" onclick="drawerJump('catLiveTv24x7', 1)">📺 24x7 Live TV (News • Comedy • Stage • Ads)</div>
+    <div class="drawer-item" style="border-color:var(--gold);" onclick="drawerJump('catAiLanguageTutor', 2)">🎓 AI Language Tutor (Video/Call/Chat)</div>
+    <div class="drawer-item" style="border-color:#ff0055;" onclick="drawerJump('catAiPromoCaller', 3)">📢 India Promo Call & WhatsApp Inviter</div>
+    <div class="drawer-item" style="border-color:var(--cyan);" onclick="drawerJump('catSmartTools5', 4)">🧰 ₹5 Smart Utility Tools</div>
+    <div class="drawer-item" onclick="drawerJump('catWorldNews', 5)">📰 World News (All Languages + Voice)</div>
+    <div class="drawer-item" onclick="drawerJump('catGlobalServices', 6)">🏛️ Courts, Laws & Safety Hub</div>
+    <div class="drawer-item" onclick="drawerJump('catShopping', 7)">🛍️ Shopping & Local Stores</div>
+    <div class="drawer-item" onclick="drawerJump('catVehicles', 8)">🚛 Vehicles & Heavy Trucks</div>
+    <div class="drawer-item" onclick="drawerJump('catFood', 9)">🍛 10 Special Food Recipes</div>
+    <div class="drawer-item" onclick="drawerJump('catReels', 10)">🎬 Public Reels & Videos</div>
+    <div class="drawer-item" onclick="drawerJump('catKids', 11)">🔤 Kids A–Z 5-Language Audio</div>
+    <div class="drawer-item" onclick="drawerJump('catBooks', 12)">📚 31-Day ₹1 Books & Live Classes</div>
+    <div class="drawer-item" onclick="drawerJump('catRecharge', 13)">📱 Mobile Recharge & Bill Pay</div>
+    <div class="drawer-item" onclick="drawerJump('catJobs', 14)">💼 Create Project, Jobs & Health</div>
+    <div class="drawer-item" onclick="drawerJump('catPay', 15)">💳 ₹1 / ₹5 / ₹10 Plans & Navi UPI QR</div>
     <div class="drawer-item" style="border-color:var(--cyan);" onclick="toggleSideDrawer(false);switchPage('Assistant', document.querySelectorAll('.tab-btn')[1])">🤖 AETHER AI Assistant</div>
     <div class="drawer-item" onclick="toggleSideDrawer(false);switchPage('Follow', document.querySelectorAll('.tab-btn')[2])">🌐 Public Users & Notifications</div>
     <div class="drawer-item" onclick="toggleSideDrawer(false);switchPage('Messages', document.querySelectorAll('.tab-btn')[3])">💬 Direct Messages</div>
@@ -1196,13 +1321,13 @@
 
   <!-- SLOW MOTION SERVICES NEWS BAR -->
   <div class="news-ticker">
-    <div class="news-tag">GLOBAL & AI HUB</div>
+    <div class="news-tag">BAZAARO TV 24x7</div>
     <div class="news-scroll">
       <span>
-        ⚡ BAZAARO Global Super App: AI Video Call, Voice Call & Chat വഴി ഭാഷാ പഠനം (1 മാസം സൗജന്യം, ശേഷം ₹10) • ₹5 Smart Utility Tools • ജില്ലാ-ലോക വാർത്തകൾ & കോടതി സേവനങ്ങൾ • Aether AI Services: +91 9778197726, +91 7012253516 ⚡
+        ⚡ BAZAARO 24x7 Live TV Channel (വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ, പരസ്യങ്ങൾ) • ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) • AETHER AI CREATIVE STUDIO സേവനങ്ങൾ: വെബ്‌സൈറ്റ്, ആപ്പ്, AI വീഡിയോ, പോസ്റ്റർ, ഗാനങ്ങൾ, സ്ക്രിപ്റ്റ്: +91 9778197726, +91 7012253516 ⚡
       </span>
       <span>
-        ⚡ BAZAARO Global Super App: AI Video Call, Voice Call & Chat വഴി ഭാഷാ പഠനം (1 മാസം സൗജന്യം, ശേഷം ₹10) • ₹5 Smart Utility Tools • ജില്ലാ-ലോക വാർത്തകൾ & കോടതി സേവനങ്ങൾ • Aether AI Services: +91 9778197726, +91 7012253516 ⚡
+        ⚡ BAZAARO 24x7 Live TV Channel (വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ, പരസ്യങ്ങൾ) • ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) • AETHER AI CREATIVE STUDIO സേവനങ്ങൾ: വെബ്‌സൈറ്റ്, ആപ്പ്, AI വീഡിയോ, പോസ്റ്റർ, ഗാനങ്ങൾ, സ്ക്രിപ്റ്റ്: +91 9778197726, +91 7012253516 ⚡
       </span>
     </div>
   </div>
@@ -1218,8 +1343,7 @@
     <div class="card">
       <div class="sec-head">BAZAARO അക്കൗണ്ട് ലോഗിൻ / രജിസ്റ്റർ</div>
       <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-        • ബേസിക് സൂപ്പർ ആപ്പ്: <b>3 മാസം സൗജന്യം</b> ➔ ശേഷം ₹1/മാസം<br/>
-        • ₹5 Smart Tools & ₹10 AI Language Tutor (Video/Call/Chat): <b>1 മാസം സൗജന്യം</b>
+        ഇന്ത്യയിലെയും ലോകമെമ്പാടുമുള്ള വാർത്തകൾ, 24x7 ലൈവ് ടിവി, ഭാഷാ പഠനം, ഷോപ്പിംഗ്, റീൽസ് എന്നിവയെല്ലാം ഒരൊറ്റ ആപ്പിൽ.
       </p>
       <label style="font-size:12px;">നിങ്ങളുടെ പേര് (Full Name)</label>
       <input type="text" id="regName" placeholder="ഉദാ: Muhammed Adhil" />
@@ -1235,7 +1359,7 @@
     <!-- 1. HOME / SUPER HUB -->
     <div id="pageHome">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span style="font-size:11px;color:#34d399;font-weight:800;">🌐 India & Global Live • Free Trial Active</span>
+        <span style="font-size:11px;color:#34d399;font-weight:800;">🌐 India & Global Live • 24x7 Broadcast Active</span>
         <select id="langPicker" style="width:auto;margin:0;padding:4px 8px;font-size:11px;" onchange="alert('Language changed to: ' + this.options[this.selectedIndex].text)">
           <option value="ml">മലയാളം</option>
           <option value="en">English</option>
@@ -1253,20 +1377,22 @@
           <button class="btn btn-sm btn-danger" onclick="stopHelpVoice()">🔇 Stop</button>
         </div>
         <div class="voice-chips">
-          <button class="voice-chip" onclick="speakHelpVoice('ബസാറോ സൂപ്പർ ആപ്പിലേക്ക് സ്വാഗതം. പുതിയതായി ചേർത്ത എഐ ലാംഗ്വേജ് ട്യൂട്ടർ വഴി വീഡിയോ കോൾ, വോയിസ് കോൾ, ചാറ്റ് എന്നിവയിലൂടെ ഇംഗ്ലീഷ്, അറബിക്, ഹിന്ദി തുടങ്ങിയ ഭാഷകൾ നേരിട്ട് സംസാരിച്ച് പഠിക്കാം. ആദ്യ ഒരു മാസം പൂർണ്ണമായും സൗജന്യമാണ്, ശേഷം പ്രതിമാസം പത്ത് രൂപ മാത്രം.', 'ml-IN')">🔊 AI ഭാഷാ പഠനം എങ്ങനെ?</button>
-          <button class="voice-chip" onclick="speakHelpVoice('ബസാറോ ആപ്പിൽ ബേസിക് ഫീച്ചറുകൾക്ക് മൂന്ന് മാസവും, സ്മാർട്ട് ടൂളുകൾക്കും ഭാഷാ പഠനത്തിനും ഒരു മാസവും സൗജന്യ ട്രയൽ ലഭിക്കും. ശേഷം ഒന്ന്, അഞ്ച്, പത്ത് രൂപ നിരക്കുകളിൽ നവി യുപിഐ വഴി സബ്‌സ്ക്രൈബ് ചെയ്യാം.', 'ml-IN')">🔊 ₹1 / ₹5 / ₹10 പ്ലാനുകൾ</button>
-          <button class="voice-chip" onclick="speakHelpVoice('ഫോട്ടോയോ റീലോ വാർത്തയോ സേവനമോ ഇടാൻ താഴെ കാണുന്ന ബോക്സിൽ സ്ഥലം, ജില്ല, സംസ്ഥാനം, രാജ്യം എന്നിവ നൽകി പബ്ലിഷ് അമർത്തുക. ഏത് കാർഡിലും തൊട്ടാൽ മുഴുവൻ ഡീറ്റെയിൽസും തുറന്നുവരും.', 'ml-IN')">🔊 വാർത്ത & റീൽ എങ്ങനെ ഇടാം?</button>
-          <button class="voice-chip" onclick="speakHelpVoice('വെബ്‌സൈറ്റ് നിർമ്മാണം, ആപ്പ് നിർമ്മാണം, എഐ വീഡിയോ, പോസ്റ്ററുകൾ, ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവയ്ക്കായി 9778197726 അല്ലെങ്കിൽ 7012253516 എന്നീ നമ്പറുകളിൽ ഏഥർ എഐ ക്രിയേറ്റീവുമായി ബന്ധപ്പെടുക.', 'ml-IN')">🔊 Aether AI സേവനങ്ങൾ</button>
+          <button class="voice-chip" onclick="drawerJump('catLiveTv24x7', 1);start24x7LiveTvBroadcast()">📺 24x7 Live TV കാണാം</button>
+          <button class="voice-chip" onclick="startIndiaPromoCallVoice()">📞 ഇന്ത്യ പ്രൊമോ കോൾ കേൾക്കാം</button>
+          <button class="voice-chip" onclick="speakHelpVoice('ബസാറോ ആപ്പിനെക്കുറിച്ചും ഏഥർ എഐ ക്രിയേറ്റീവ് സ്റ്റുഡിയോയെക്കുറിച്ചും എന്തെങ്കിലും സംശയമുണ്ടെങ്കിൽ ലൈവ് ടിവി ചാറ്റിലോ അസിസ്റ്റന്റിലോ ചോദിക്കാം. ഞങ്ങളുടെ ബോസ് മുഹമ്മദ് ആദിൽ ആണ്.', 'ml-IN')">🔊 BAZAARO & Aether AI വിവരങ്ങൾ</button>
+          <button class="voice-chip" onclick="speakHelpVoice('വെബ്‌സൈറ്റ് നിർമ്മാണം, ആപ്പ് നിർമ്മാണം, വീഡിയോ, പോസ്റ്ററുകൾ, ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവയ്ക്കായി 9778197726 അല്ലെങ്കിൽ 7012253516 എന്നീ നമ്പറുകളിൽ ഏഥർ എഐ ക്രിയേറ്റീവ് സ്റ്റുഡിയോയുമായി ബന്ധപ്പെടുക.', 'ml-IN')">🔊 Aether AI Creative Studio</button>
         </div>
       </div>
 
-      <!-- ALL CATEGORIES GRID (EXISTING + AI LANGUAGE TUTOR + ₹5 SMART TOOLS) -->
+      <!-- ALL CATEGORIES GRID -->
       <div class="cat-grid">
         <div class="cat-box active-cat" onclick="selectCategory('catFeedHome', this)"><div class="cat-ico">🏠</div><div class="cat-lbl">Home Feed</div></div>
-        <div class="cat-box" style="border-color:var(--gold);" onclick="selectCategory('catAiLanguageTutor', this)"><div class="cat-ico">🎓</div><div class="cat-lbl">AI Language (₹10)</div></div>
-        <div class="cat-box" style="border-color:var(--cyan);" onclick="selectCategory('catSmartTools5', this)"><div class="cat-ico">🧰</div><div class="cat-lbl">Smart Tools (₹5)</div></div>
+        <div class="cat-box" style="border-color:#ef4444;" onclick="selectCategory('catLiveTv24x7', this)"><div class="cat-ico">📺</div><div class="cat-lbl">24x7 Live TV</div></div>
+        <div class="cat-box" style="border-color:var(--gold);" onclick="selectCategory('catAiLanguageTutor', this)"><div class="cat-ico">🎓</div><div class="cat-lbl">Language Tutor</div></div>
+        <div class="cat-box" style="border-color:#ff0055;" onclick="selectCategory('catAiPromoCaller', this)"><div class="cat-ico">📢</div><div class="cat-lbl">India Promo Call</div></div>
+        <div class="cat-box" style="border-color:var(--cyan);" onclick="selectCategory('catSmartTools5', this)"><div class="cat-ico">🧰</div><div class="cat-lbl">Smart Tools</div></div>
         <div class="cat-box" onclick="selectCategory('catWorldNews', this)"><div class="cat-ico">📰</div><div class="cat-lbl">World News</div></div>
-        <div class="cat-box" onclick="selectCategory('catGlobalServices', this)"><div class="cat-ico">🏛️</div><div class="cat-lbl">Courts & Safety</div></div>
+        <div class="cat-box" onclick="selectCategory('catGlobalServices', this)"><div class="cat-ico">🏛️</div><div class="cat-lbl">Courts & Law</div></div>
         <div class="cat-box" onclick="selectCategory('catShopping', this)"><div class="cat-ico">🛍️</div><div class="cat-lbl">Shopping</div></div>
         <div class="cat-box" onclick="selectCategory('catVehicles', this)"><div class="cat-ico">🚛</div><div class="cat-lbl">Vehicles</div></div>
         <div class="cat-box" onclick="selectCategory('catFood', this)"><div class="cat-ico">🍛</div><div class="cat-lbl">Food & Recipes</div></div>
@@ -1278,15 +1404,121 @@
         <div class="cat-box" onclick="selectCategory('catPay', this)"><div class="cat-ico">💳</div><div class="cat-lbl">Pay & QR</div></div>
       </div>
 
-      <!-- NEW FEATURE #1: AI MULTI-MODE LANGUAGE TUTOR (REAL VIDEO CALL + VOICE CALL + AI CHAT) -->
+      <!-- NEW FEATURE: 24x7 16:9 LIVE TV CHANNEL (NEWS + COMEDY + STAGE SHOW + 5-MIN AD BREAK + DIFFERENT HOSTS) -->
+      <div id="catLiveTv24x7" class="cat-panel hidden card">
+        <div class="sec-head">
+          <span>📺 BAZAARO 24x7 Live TV (16:9 Broadcast)</span>
+          <select id="liveTvLangSelect" style="width:auto;margin:0;padding:3px 7px;font-size:11px;" onchange="switchTvProgramSegment(currentTvSegIdx)">
+            <option value="ml-IN">മലയാളം Live</option>
+            <option value="en-US">English Live</option>
+            <option value="hi-IN">हिन्दी Live</option>
+            <option value="ta-IN">தமிழ் Live</option>
+            <option value="ar-SA">العربية Live</option>
+          </select>
+        </div>
+
+        <!-- 16:9 TELEVISION BROADCAST SCREEN -->
+        <div id="tv16x9Frame" class="tv-16-9-screen">
+          <div class="tv-top-hud">
+            <span class="tv-live-pill" id="tvProgramBadge">● LIVE NEWS</span>
+            <span class="tv-channel-watermark">BAZAARO TV 16:9 • BOSS: MUHAMMED ADHIL</span>
+          </div>
+
+          <div class="tv-stage-center">
+            <div id="tvHostAvatar" class="tv-presenter-avatar">👩‍💼</div>
+            <div class="tv-teleprompter-box">
+              <div id="tvHostNameTag" style="font-size:10.5px;font-weight:900;color:var(--gold);margin-bottom:2px;">
+                News Anchor: Meera (വാർത്താ വിഭാഗം)
+              </div>
+              <div id="tvScriptDisplay" style="font-size:12px;line-height:1.45;color:#f8fafc;">
+                നമസ്കാരം, BAZAARO 24x7 ലൈവ് ടിവിയിലേക്ക് സ്വാഗതം! വാർത്തകൾ, കോമഡി ഷോ, സ്റ്റേജ് ഷോ, പരസ്യങ്ങൾ എന്നിവ കാണാൻ താഴെയുള്ള Play Live TV അമർത്തുക.
+              </div>
+            </div>
+          </div>
+
+          <div class="tv-bottom-chyron" id="tvBottomTickerText">
+            🔴 BREAKING: BAZAARO 24x7 ലൈവ് സംപ്രേക്ഷണം • ഞങ്ങളുടെ ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) • AETHER AI CREATIVE STUDIO
+          </div>
+        </div>
+
+        <!-- TV CONTROLS & SEGMENT SWITCHERS -->
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
+          <button class="btn btn-sm btn-gold" id="tvPlayStopBtn" onclick="toggle24x7LiveTv()">▶ Play 24x7 Live TV</button>
+          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(0)">📰 News (Meera)</button>
+          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(1)">😂 Comedy (Raju Bhai)</button>
+          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(2)">🎤 Stage Show (Arun)</button>
+          <button class="btn btn-sm btn-outline" onclick="switchTvProgramSegment(3)">📢 5-Min Ad Break (Priya)</button>
+        </div>
+
+        <!-- LIVE TV LIKE & AUTO-REPLY INTERACTIVE CHAT -->
+        <div class="social-action-bar" style="margin-bottom:8px;">
+          <button class="soc-pill-btn" id="tvLikeBtn" onclick="likeLiveTvChannel()">❤️ Like Live TV (<span id="tvLikeCount">0</span>)</button>
+          <button class="soc-pill-btn" onclick="shareAnyItem('BAZAARO 24x7 Live TV Channel', 'വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ, പരസ്യങ്ങൾ തത്സമയം കാണൂ!')">📤 Share TV</button>
+          <span id="adRestCountdownBadge" style="font-size:10.5px;color:var(--gold);font-weight:800;margin-left:auto;"></span>
+        </div>
+
+        <div style="background:#050914;border:1px solid var(--border);border-radius:10px;padding:8px;">
+          <strong style="font-size:11.5px;color:var(--cyan);display:block;margin-bottom:4px;">
+            💬 Live TV Audience Chat (മെസ്സേജ് അയച്ചാൽ അവതാരകർ തത്സമയം വായിച്ച് മറുപടി നൽകും):
+          </strong>
+          <div id="tvAudienceChatBox" style="height:135px;overflow-y:auto;margin-bottom:6px;padding:4px;"></div>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="tvAudienceMsgInput" placeholder="BAZAARO ആപ്പ്, AETHER AI CREATIVE STUDIO, വാർത്ത, കോമഡി എന്നിവയെക്കുറിച്ച് ചോദിക്കൂ..." style="margin:0;" />
+            <button class="btn btn-sm" onclick="sendLiveTvAudienceMessage()">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW FEATURE: INDIA-ONLY PROMO CALLER & WHATSAPP LINK SENDER (NO MONEY MENTIONED) -->
+      <div id="catAiPromoCaller" class="cat-panel hidden card">
+        <div class="sec-head">
+          <span>📢 India Promo Call & WhatsApp Link Inviter</span>
+          <span class="live-badge-pulse">🇮🇳 INDIA (+91) ONLY</span>
+        </div>
+        <p style="font-size:12px;color:#cbd5e1;margin-bottom:8px;line-height:1.5;">
+          തൽക്കാലം <b>ഇന്ത്യയിലെ ആളുകളെ (`+91`) മാത്രം</b> വിളിച്ച് BAZAARO ആപ്പിന്റെയും AETHER AI CREATIVE STUDIO-യുടെയും എല്ലാ ഫീച്ചറുകളും (പൈസയെക്കുറിച്ച് ഒന്നും പറയാതെ) പരിചയപ്പെടുത്തുന്ന ഓട്ടോമാറ്റിക് വോയിസ് കോൾ സംവിധാനം:
+        </p>
+
+        <div class="ai-studio-banner">
+          <div style="font-size:11.5px;color:#34d399;font-weight:800;margin-bottom:4px;">
+            📞 ഔദ്യോഗിക കോളിംഗ് നമ്പറുകൾ: +91 9778197726 • +91 7012253516
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+            <input type="text" id="promoCalleeName" placeholder="വിളിക്കേണ്ട ആളുടെ പേര്" style="margin:0;" />
+            <input type="tel" id="promoCalleePhone" placeholder="ഇന്ത്യൻ നമ്പർ (10 അക്കം)" maxlength="10" style="margin:0;" />
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <button class="btn btn-gold" onclick="startIndiaPromoCallVoice()">📞 Start India Promo Voice Call</button>
+            <button class="btn btn-sm btn-danger" onclick="stopHelpVoice()">⏹️ End Call</button>
+          </div>
+
+          <!-- WHAT THE CALLER SAID & WHATSAPP LINK SENDER -->
+          <div style="background:#040812;border:1px solid rgba(0,240,255,0.3);border-radius:8px;padding:8px;">
+            <strong style="font-size:11px;color:var(--gold);display:block;margin-bottom:4px;">
+              🗣️ വിളിച്ച ആൾ എന്താണ് പറഞ്ഞത്? (ലിങ്ക് അയക്കാൻ പറഞ്ഞാൽ WhatsApp നമ്പർ ചോദിച്ച് അയക്കാം):
+            </strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+              <button class="btn btn-sm btn-outline" onclick="handleCalleeResponse('ലിങ്ക് അയക്കൂ (Send Link)')">📲 "ലിങ്ക് അയക്കൂ"</button>
+              <button class="btn btn-sm btn-outline" onclick="handleCalleeResponse('ആപ്പ് വളരെ നന്നായിട്ടുണ്ട്, കയറി നോക്കാം')">👍 "നന്നായിട്ടുണ്ട്"</button>
+              <button class="btn btn-sm btn-outline" onclick="handleCalleeResponse('Aether AI Creative Studio സേവനങ്ങൾ വേണം')">🎨 "AI സേവനങ്ങൾ വേണം"</button>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <input type="text" id="calleeCustomFeedbackInput" placeholder="വിളിച്ച ആൾ പറഞ്ഞ കാര്യം / WhatsApp നമ്പർ ഇവിടെ രേഖപ്പെടുത്തുക..." style="margin:0;" />
+              <button class="btn btn-sm btn-success" onclick="saveCalleeFeedbackAndAskWhatsApp()">Save & Send WA Link</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOSS ONLY CALL REPORT LOG -->
+        <div class="sec-head" style="font-size:13px;color:var(--gold);">📋 വിളിച്ചവരുടെ വിവരങ്ങളും അവർ പറഞ്ഞ കാര്യങ്ങളും (Boss Report)</div>
+        <div id="indiaPromoCallLogsBox"></div>
+      </div>
+
+      <!-- AI MULTI-MODE LANGUAGE TUTOR (VIDEO CALL + VOICE CALL + AI CHAT) -->
       <div id="catAiLanguageTutor" class="cat-panel hidden card">
         <div class="sec-head">
-          <span>🎓 AI Language Tutor (Video Call • Voice Call • Chat)</span>
-          <span style="font-size:10px;background:var(--gold);color:#000;padding:2px 7px;border-radius:99px;font-weight:900;">1 Month Free ➔ ₹10/mo</span>
+          <span>🎓 Language Tutor (Video Call • Voice Call • Chat)</span>
         </div>
-        <p style="font-size:12px;color:#cbd5e1;margin-bottom:8px;">
-          <b>100% Real Working AI Tutor:</b> നിങ്ങളുടെ ക്യാമറയും മൈക്രോഫോണും ഉപയോഗിച്ച് AI അധ്യാപകനുമായി നേരിട്ട് <b>Video Call</b>, <b>Normal Voice Call</b>, അല്ലെങ്കിൽ <b>Chat</b> വഴി ഭാഷകൾ സംസാരിച്ച് പഠിക്കാം (1 മാസം സൗജന്യം, ശേഷം ₹10/മാസം):
-        </p>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
           <div>
@@ -1311,30 +1543,26 @@
           </div>
         </div>
 
-        <!-- 3 MODE LAUNCH BUTTONS -->
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;">
-          <button class="btn btn-gold" onclick="startAiTutorCall('video')">📹 AI Video Call</button>
-          <button class="btn btn-success" onclick="startAiTutorCall('voice')">📞 Normal AI Call</button>
-          <button class="btn btn-outline" onclick="focusTutorChat()">💬 AI Chat Mode</button>
+          <button class="btn btn-gold" onclick="startAiTutorCall('video')">📹 Video Call</button>
+          <button class="btn btn-success" onclick="startAiTutorCall('voice')">📞 Normal Call</button>
+          <button class="btn btn-outline" onclick="focusTutorChat()">💬 Chat Mode</button>
         </div>
 
-        <!-- LIVE CALL STAGE (ACTIVE DURING VIDEO OR VOICE CALL) -->
         <div id="aiCallStageBox" class="call-stage-box hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <span id="callModeBadge" style="font-size:11px;font-weight:900;color:#34d399;">● LIVE AI VIDEO CALL</span>
+            <span id="callModeBadge" style="font-size:11px;font-weight:900;color:#34d399;">● LIVE VIDEO CALL</span>
             <span id="callTimerText" style="font-size:12px;font-weight:900;color:var(--gold);">00:00</span>
           </div>
 
           <div class="video-split-grid">
-            <!-- AI TUTOR PANE -->
             <div class="call-pane">
               <div id="aiTutorAvatarCircle" class="ai-tutor-avatar-ring">🧑‍🏫</div>
-              <div style="font-size:11px;font-weight:800;color:var(--cyan);margin-top:6px;">AETHER AI Tutor</div>
+              <div style="font-size:11px;font-weight:800;color:var(--cyan);margin-top:6px;">Language Mentor</div>
               <div id="aiTutorLipStatus" style="font-size:9.5px;color:#fde68a;">Listening to you...</div>
-              <div class="pane-tag">AI Teacher (Live)</div>
+              <div class="pane-tag">Teacher (Live)</div>
             </div>
 
-            <!-- USER CAMERA / VOICE PANE -->
             <div class="call-pane" id="userCallPane">
               <video id="userSelfCameraVideo" autoplay muted playsinline class="hidden"></video>
               <div id="voiceOnlyUserBadge" style="text-align:center;">
@@ -1346,7 +1574,7 @@
           </div>
 
           <div id="liveSpeechTranscript" style="background:#040812;border:1px solid rgba(0,240,255,0.3);border-radius:8px;padding:7px;font-size:11.5px;color:#e2e8f0;margin-top:6px;">
-            🎤 താഴെയുള്ള <b>"🎙️ Speak Now"</b> ബട്ടൺ തൊട്ട് സംസാരിക്കൂ — AI നിങ്ങളുടെ വാക്ക് കേട്ട് മറുപടി പറയും!
+            🎤 താഴെയുള്ള <b>"🎙️ Speak Now"</b> ബട്ടൺ തൊട്ട് സംസാരിക്കൂ!
           </div>
 
           <div class="call-controls-row">
@@ -1356,10 +1584,9 @@
           </div>
         </div>
 
-        <!-- AI TUTOR INTERACTIVE CHAT & GRAMMAR CORRECTION -->
-        <div id="tutorChatFeed" class="ai-chat-feed" style="height:190px;">
+        <div id="tutorChatFeed" class="ai-chat-feed" style="height:180px;">
           <div class="ai-msg-bot">
-            🎓 <b>AETHER AI Language Tutor:</b> നിങ്ങൾ തിരഞ്ഞെടുത്ത ഭാഷയിൽ എന്ത് വേണമെങ്കിലും താഴെ ടൈപ്പ് ചെയ്യുകയോ മുകളിലെ <b>Video Call / Normal Call</b> വഴി സംസാരിക്കുകയോ ചെയ്യൂ. ഞാൻ നിങ്ങളുടെ വാക്യങ്ങൾ ശരിയാക്കി ഉച്ചാരണം പഠിപ്പിച്ചു തരാം!
+            🎓 <b>Language Tutor:</b> നിങ്ങൾ തിരഞ്ഞെടുത്ത ഭാഷയിൽ എന്ത് വേണമെങ്കിലും താഴെ ടൈപ്പ് ചെയ്യുകയോ മുകളിലെ <b>Video Call / Normal Call</b> വഴി സംസാരിക്കുകയോ ചെയ്യൂ!
           </div>
         </div>
         <div style="display:flex;gap:6px;">
@@ -1368,18 +1595,15 @@
         </div>
       </div>
 
-      <!-- NEW ₹5 SMART UTILITY TOOLS HUB (DOCUMENT LOCKER, BILL MANAGER, FAMILY SPLIT, CURRENCY) -->
+      <!-- SMART UTILITY TOOLS HUB (DOCUMENT LOCKER, BILL MANAGER, FAMILY SPLIT) -->
       <div id="catSmartTools5" class="cat-panel hidden card">
         <div class="sec-head">
-          <span>🧰 Smart Utility Tools (1 Month Free ➔ ₹5/mo)</span>
-          <button class="btn btn-sm btn-gold" onclick="selectCategory('catPay', document.querySelectorAll('.cat-box')[13])">₹5 Plan</button>
+          <span>🧰 Smart Utility Tools (Locker • Bills • Split)</span>
         </div>
 
-        <!-- 1. AI Document & Expiry Locker -->
         <div class="row-card" style="border-color:var(--cyan);">
           <strong style="color:var(--cyan);font-size:13.5px;">📂 1. Document & Expiry Reminder Locker</strong>
-          <p style="font-size:11px;color:var(--muted);margin:3px 0 6px;">ലൈസൻസ്, ഇൻഷുറൻസ്, പാസ്പോർട്ട്, PUCC തീയതികൾ സേവ് ചെയ്ത് കാലാവധി ഓർമ്മിപ്പിക്കാം:</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
             <input type="text" id="docNameInput" placeholder="രേഖയുടെ പേര് (ഉദാ: Car Insurance)" style="margin:0;" />
             <input type="date" id="docExpiryInput" style="margin:0;" />
           </div>
@@ -1387,7 +1611,6 @@
           <div id="savedDocsList" style="margin-top:8px;"></div>
         </div>
 
-        <!-- 2. Smart Utility Bill Manager -->
         <div class="row-card" style="border-color:var(--gold);">
           <strong style="color:var(--gold);font-size:13.5px;">⚡ 2. Smart Utility Bill Manager (KSEB / Water / Gas)</strong>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
@@ -1398,9 +1621,8 @@
           <div id="savedBillsList" style="margin-top:8px;"></div>
         </div>
 
-        <!-- 3. Family Expense Split & Currency Calculator -->
         <div class="row-card" style="border-color:#10b981;">
-          <strong style="color:#34d399;font-size:13.5px;">🧮 3. Family / Trip Expense Split & Pravasi Currency</strong>
+          <strong style="color:#34d399;font-size:13.5px;">🧮 3. Family / Trip Expense Split Calculator</strong>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
             <input type="number" id="splitTotalAmt" placeholder="ആകെ ചെലവ് (₹)" style="margin:0;" />
             <input type="number" id="splitPeopleCnt" placeholder="ആളുകളുടെ എണ്ണം" style="margin:0;" />
@@ -1453,12 +1675,32 @@
         <div id="homePostsList"></div>
       </div>
 
-      <!-- DISTRICT, STATE, NATIONAL & WORLD NEWS CATEGORY -->
+      <!-- LIVE WORLD, NATIONAL, STATE & DISTRICT NEWS (ALL LANGUAGES + VOICE + AUTO-UPDATE) -->
       <div id="catWorldNews" class="cat-panel hidden card">
         <div class="sec-head">
-          <span>📰 District, State, India & World News</span>
-          <button class="btn btn-sm" onclick="quickCreateInCategory('News')">+ Post News</button>
+          <span>📰 Live World News (All Languages + Voice)</span>
+          <span class="live-badge-pulse">● 24x7 AUTO-NEWS</span>
         </div>
+
+        <div class="ai-studio-banner">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+            <strong style="color:var(--cyan);font-size:12.5px;">📡 Daily Auto-News & Voice Bulletin (Anchor: Meera)</strong>
+            <select id="aiNewsLangSelect" style="width:auto;margin:0;padding:3px 7px;font-size:11px;" onchange="renderAiDailyNewsFeed()">
+              <option value="ml">മലയാളം (Malayalam)</option>
+              <option value="en">English (Global)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="ar">العربية (Arabic)</option>
+            </select>
+          </div>
+          <div id="aiDailyNewsBox"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="btn btn-sm btn-gold" onclick="readAiLiveWorldNewsVoice()">🔊 വാർത്ത വായിച്ചു കേൾക്കുക</button>
+            <button class="btn btn-sm btn-outline" onclick="drawerJump('catLiveTv24x7', 1);start24x7LiveTvBroadcast()">📺 Watch 16:9 Live TV</button>
+            <button class="btn btn-sm" onclick="quickCreateInCategory('News')">+ Post Local News</button>
+          </div>
+        </div>
+
         <div class="scope-filter-bar">
           <button class="scope-chip active-scope" onclick="filterNewsScope('ALL', this)">🌐 All News</button>
           <button class="scope-chip" onclick="filterNewsScope('District', this)">📍 District</button>
@@ -1469,12 +1711,29 @@
         <div id="worldNewsUserPosts"></div>
       </div>
 
-      <!-- GLOBAL SERVICES, SAFETY, EMERGENCY & COURTS DIRECTORY -->
+      <!-- COURTS, ALL LAWS, SAFETY & GLOBAL SERVICES HUB -->
       <div id="catGlobalServices" class="cat-panel hidden card">
         <div class="sec-head">
-          <span>🏛️ Global Services, Courts & Safety Hub</span>
+          <span>🏛️ Courts, All Laws & Global Safety Hub</span>
           <button class="btn btn-sm" onclick="quickCreateInCategory('Services')">+ Add Service</button>
         </div>
+
+        <div class="ai-studio-banner" style="border-color:var(--cyan);">
+          <strong style="color:var(--gold);font-size:13px;display:block;margin-bottom:4px;">⚖️ Court Laws & Legal Advisor (എല്ലാ നിയമങ്ങളും അറിയാം)</strong>
+          <div class="voice-chips" style="margin-bottom:8px;">
+            <button class="voice-chip" onclick="explainCourtLawAI('cyber')">🛡️ Cyber Crime Law (1930)</button>
+            <button class="voice-chip" onclick="explainCourtLawAI('consumer')">🛒 Consumer Rights Law</button>
+            <button class="voice-chip" onclick="explainCourtLawAI('police')">👮 Police & FIR Rights</button>
+            <button class="voice-chip" onclick="explainCourtLawAI('property')">🏠 Land & Family Law</button>
+            <button class="voice-chip" onclick="explainCourtLawAI('traffic')">🚗 Motor Vehicle & Traffic Law</button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="customLawQueryInput" placeholder="ഏത് നിയമത്തെക്കുറിച്ചാണ് അറിയേണ്ടത്? (ഉദാ: ചെക്ക് കേസ്, പാസ്പോർട്ട്...)" style="margin:0;" />
+            <button class="btn btn-sm btn-gold" onclick="askCustomCourtLaw()">Ask Law</button>
+          </div>
+          <div id="aiLawExplanationBox" class="row-card hidden" style="margin-top:8px;border-color:var(--gold);"></div>
+        </div>
+
         <div class="row-card" style="border-color:#ef4444;">
           <strong style="color:#fca5a5;font-size:13.5px;">🚨 India & International Emergency / Safety Numbers</strong>
           <p style="font-size:12px;color:#e2e8f0;margin-top:5px;line-height:1.6;">
@@ -1560,7 +1819,7 @@
         <div class="row-card">
           <strong>AI Video, Music & Website Creation Course (31 Days)</strong>
           <p style="font-size:12px;color:var(--muted);margin:4px 0;">മലയാളത്തിൽ പഠിക്കാം • Daily Live & Notes • ₹1 മാത്രം</p>
-          <button class="btn btn-sm btn-gold" onclick="selectCategory('catPay', document.querySelectorAll('.cat-box')[13])">Subscribe ₹1</button>
+          <button class="btn btn-sm btn-gold" onclick="selectCategory('catPay', document.querySelectorAll('.cat-box')[15])">Subscribe ₹1</button>
         </div>
       </div>
 
@@ -1598,7 +1857,7 @@
           <div style="font-size:12px;line-height:1.6;">
             • <b>₹1 / Month:</b> Basic Super App (ആദ്യ 3 മാസം സൗജന്യം)<br/>
             • <b>₹5 / Month:</b> Smart Utility Tools — Document Locker, Bill Manager, Family Split (ആദ്യ 1 മാസം സൗജന്യം)<br/>
-            • <b>₹10 / Month:</b> AI Language Tutor — Video Call, Voice Call & Chat (ആദ്യ 1 മാസം സൗജന്യം)
+            • <b>₹10 / Month:</b> Language Tutor — Video Call, Voice Call & Chat (ആദ്യ 1 മാസം സൗജന്യം)
           </div>
         </div>
 
@@ -1632,32 +1891,32 @@
       </div>
     </div>
 
-    <!-- 2. AETHER AI ASSISTANT TAB -->
+    <!-- 2. BAZAARO & AETHER AI CREATIVE STUDIO ASSISTANT TAB -->
     <div id="pageAssistant" class="hidden">
       <div class="card">
         <div class="sec-head">
-          <span>🤖 AETHER AI Assistant (മലയാളം & English)</span>
+          <span>🤖 BAZAARO & AETHER AI CREATIVE STUDIO Assistant</span>
           <button class="btn btn-sm btn-outline" onclick="clearAiChat()">Clear</button>
         </div>
         <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">
-          AI Language Tutor, ₹1/₹5/₹10 പ്ലാനുകൾ, വാർത്തകൾ, കോടതി സേവനങ്ങൾ, Aether AI സേവനങ്ങൾ എന്നിവയെക്കുറിച്ച് എന്തും ചോദിക്കാം:
+          BAZAARO ആപ്പിനെക്കുറിച്ചോ, AETHER AI CREATIVE STUDIO സേവനങ്ങളെക്കുറിച്ചോ, 24x7 Live TV-യെക്കുറിച്ചോ, കോടതി നിയമങ്ങളെക്കുറിച്ചോ എന്തും ചോദിക്കാം:
         </p>
 
         <div class="voice-chips" style="margin-bottom:8px;">
-          <button class="voice-chip" onclick="askAiAssistant('AI Video Call, Voice Call, Chat വഴി ഭാഷ എങ്ങനെ പഠിക്കാം?')">🎓 AI ഭാഷാ പഠനം?</button>
-          <button class="voice-chip" onclick="askAiAssistant('₹1, ₹5, ₹10 സബ്‌സ്ക്രിപ്ഷൻ പ്ലാനുകൾ എന്തൊക്കെയാണ്?')">💳 ₹1 / ₹5 / ₹10 പ്ലാൻ?</button>
-          <button class="voice-chip" onclick="askAiAssistant('Aether AI സേവനങ്ങൾ എന്തൊക്കെയാണ്?')">⚡ AI സേവനങ്ങൾ?</button>
+          <button class="voice-chip" onclick="askAiAssistant('BAZAARO ആപ്പിൽ എന്തൊക്കെ ഫീച്ചറുകളാണ് ഉള്ളത്?')">📱 BAZAARO ആപ്പ് വിവരങ്ങൾ?</button>
+          <button class="voice-chip" onclick="askAiAssistant('AETHER AI CREATIVE STUDIO എന്തൊക്കെ സേവനങ്ങളാണ് ചെയ്യുന്നത്?')">🎨 Aether AI Creative Studio?</button>
+          <button class="voice-chip" onclick="askAiAssistant('24x7 Live TV ചാനലിൽ എന്തൊക്കെ പരിപാടികളാണ് ഉള്ളത്?')">📺 24x7 Live TV?</button>
         </div>
 
         <div id="aiChatFeedBox" class="ai-chat-feed">
           <div class="ai-msg-bot">
-            നമസ്കാരം! ഞാൻ <b>AETHER AI Assistant</b> ആണ്. BAZAARO സൂപ്പർ ആപ്പിൽ നിങ്ങൾക്ക് എന്ത് സഹായമാണ് വേണ്ടത്? ചോദിച്ചോളൂ!
+            നമസ്കാരം! ഞാൻ <b>BAZAARO & AETHER AI CREATIVE STUDIO</b> സഹായിയാണ്. ഞങ്ങളുടെ ബോസ് <b>MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)</b> ആണ്. നിങ്ങൾക്ക് എന്ത് വിവരമാണ് അറിയേണ്ടത്?
           </div>
         </div>
 
         <div style="display:flex;gap:6px;">
           <input type="text" id="aiUserQuestionInput" placeholder="നിങ്ങളുടെ സംശയം ഇവിടെ എഴുതുക..." style="margin:0;" />
-          <button class="btn" onclick="sendAiQuestion()">Ask AI</button>
+          <button class="btn" onclick="sendAiQuestion()">Ask</button>
         </div>
       </div>
     </div>
@@ -1784,12 +2043,445 @@
     }
 
     // ==========================================
-    // 3. REAL WORKING AI MULTI-MODE LANGUAGE TUTOR (VIDEO CALL + VOICE CALL + CHAT)
+    // 3. 24x7 16:9 LIVE TV CHANNEL (NEWS + COMEDY + STAGE SHOW + 5-MIN AD BREAK + DIFFERENT HOSTS)
+    // ==========================================
+    let isLiveTvRunning = false;
+    let currentTvSegIdx = 0;
+    let tvProgramLoopTimer = null;
+    let adBreakSecondsLeft = 0;
+    let adBreakInterval = null;
+
+    const TV_SEGMENTS = [
+      {
+        type: 'NEWS',
+        badge: '● LIVE 24x7 NEWS',
+        themeClass: '',
+        avatar: '👩‍💼',
+        hostTitle: 'News Anchor: Meera (വാർത്താ വിഭാഗം)',
+        ticker: '🔴 BREAKING NEWS: ലോക-ദേശീയ-കേരള-ജില്ലാ വാർത്തകൾ തത്സമയം • ഞങ്ങളുടെ ബോസ്: MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)',
+        scripts: {
+          'ml-IN': 'നമസ്കാരം, BAZAARO 24x7 ലൈവ് ടിവി വാർത്തകളിലേക്ക് സ്വാഗതം. ഞാൻ മീര. ഇന്നത്തെ പ്രധാന വാർത്തകൾ: ഇന്ത്യയിലും ലോകമെമ്പാടുമുള്ള ഡിജിറ്റൽ സേവനങ്ങൾ, കോടതി നിയമങ്ങൾ, പ്രാദേശിക വാർത്തകൾ എന്നിവ ഇപ്പോൾ ഒരൊറ്റ പ്ലാറ്റ്‌ഫോമിൽ ലഭ്യമാണ്. ഞങ്ങളുടെ ബോസ് മുഹമ്മദ് ആദിൽ നേതൃത്വം നൽകുന്ന BAZAARO സൂപ്പർ ആപ്പിലേക്ക് ഏവർക്കും സ്വാഗതം.',
+          'en-US': 'Hello and welcome to BAZAARO 24x7 Live TV News. I am Meera. Today’s top headlines: Global digital commerce, regional district updates, and instant citizen services are now live on BAZAARO, led by our Boss Muhammed Adhil.',
+          'hi-IN': 'नमस्कार, BAZAARO 24x7 लाइव टीवी समाचार में आपका स्वागत है। मैं मीरा हूँ। देश और दुनिया की ताज़ा खबरें और सरकारी सेवाएं अब एक ही ऐप में उपलब्ध हैं।',
+          'ta-IN': 'வணக்கம், BAZAARO 24x7 நேரலை செய்திகளுக்கு வரவேற்கிறோம். நான் மீரா. உலக மற்றும் உள்ளூர் செய்திகள் இப்போது உடனுக்குடன் உங்கள் விரல் நுனியில்.',
+          'ar-SA': 'مرحباً بكم في نشرة أخبار BAZAARO المباشرة على مدار الساعة. معكم ميرة. آخر أخبار العالم والخدمات الذكية الآن في تطبيق واحد.'
+        }
+      },
+      {
+        type: 'COMEDY',
+        badge: '😂 LIVE COMEDY SHOW',
+        themeClass: 'comedy-theme',
+        avatar: '🤡',
+        hostTitle: 'Comedy Host: Raju Bhai (കോമഡി വിഭാഗം)',
+        ticker: '😂 COMEDY TIME: ചിരിക്കാം, രസിക്കാം! രാജു ഭായിയുടെ തകർപ്പൻ തമാശകൾ • BOSS: MUHAMMED ADHIL',
+        scripts: {
+          'ml-IN': 'ഹലോ കൂട്ടുകാരേ, ഞാൻ നിങ്ങളുടെ സ്വന്തം രാജു ഭായ്! വാർത്തകൾ കേട്ട് ടെൻഷൻ അടിക്കേണ്ട, ഇനി അല്പം ചിരിക്കാം! പണ്ടൊരുത്തൻ ഫോണിൽ അലാറം വെച്ചിട്ട് അലാറം അടിക്കുന്നതിന് അഞ്ച് മിനിറ്റ് മുൻപ് എഴുന്നേറ്റ് അലാറം ഓഫ് ആക്കി വീണ്ടും കിടന്നുറങ്ങി! അതുപോലെ മടിയന്മാരാകാതെ BAZAARO ആപ്പിലെ പുതിയ വിശേഷങ്ങൾ നോക്കൂ, ചിരിക്കൂ, സന്തോഷിക്കൂ!',
+          'en-US': 'Hey everyone, I am Raju Bhai! Enough serious news—time for a quick laugh! Why did the smartphone go to school? Because it wanted to lose its cache and get smarter! Stay happy with BAZAARO TV!',
+          'hi-IN': 'नमस्ते दोस्तों, मैं हूँ राजू भाई! खबरों के बाद अब हंसने की बारी है। मुस्कुराते रहिए और BAZAARO लाइव टीवी देखते रहिए!',
+          'ta-IN': 'வணக்கம் நண்பர்களே, நான் உங்கள் ராஜு பாய்! செய்திகளுக்குப் பிறகு இப்போது சிரிக்கும் நேரம். மகிழ்ச்சியாக இருங்கள்!',
+          'ar-SA': 'أهلاً أصدقائي، معكم راجو بهاي! حان وقت الضحك والمرح على قناة BAZAARO المباشرة!'
+        }
+      },
+      {
+        type: 'STAGE',
+        badge: '🎤 LIVE STAGE SHOW',
+        themeClass: 'stage-theme',
+        avatar: '🧑‍🎤',
+        hostTitle: 'Stage Show Host: Arun (സ്റ്റേജ് ഷോ വിഭാഗം)',
+        ticker: '🎤 MEGA STAGE SHOW: സംഗീതവും കലാപരിപാടികളും തത്സമയം • അവതരണം: അരുൺ • BOSS: MUHAMMED ADHIL',
+        scripts: {
+          'ml-IN': 'നമസ്കാരം പ്രിയ പ്രേക്ഷകരേ, BAZAARO മെഗാ സ്റ്റേജ് ഷോയിലേക്ക് സ്വാഗതം, ഞാൻ അരുൺ! നമ്മുടെ നാട്ടിലെ കലാകാരന്മാരുടെ പാട്ടുകളും, സ്റ്റേജ് പ്രകടനങ്ങളും, റീൽസ് വിശേഷങ്ങളുമായാണ് ഇന്ന് നമ്മൾ എത്തിയിരിക്കുന്നത്. ഞങ്ങളുടെ ബോസ് മുഹമ്മദ് ആദിൽ ഒരുക്കിയ ഈ വേദിയിൽ നിങ്ങൾക്കും നിങ്ങളുടെ കഴിവുകൾ പങ്കുവെക്കാം!',
+          'en-US': 'Welcome to the BAZAARO Mega Stage Show, I am Arun! Celebrating music, talent, and live performances from across India and the world, brought to you under the vision of our Boss Muhammed Adhil.',
+          'hi-IN': 'BAZAARO मेगा स्टेज शो में आपका स्वागत है, मैं हूँ अरुण! संगीत और कला की इस शानदार शाम का आनंद लें।',
+          'ta-IN': 'BAZAARO மெகா ஸ்டேஜ் ஷோவிற்கு வரவேற்கிறோம், நான் அருண்! இசை மற்றும் கலை நிகழ்ச்சிகளைக் கண்டு மகிழுங்கள்.',
+          'ar-SA': 'مرحباً بكم في العرض المسرحي المباشر على BAZAARO مع أرون!'
+        }
+      },
+      {
+        type: 'AD_BREAK',
+        badge: '📢 5-MIN AD BREAK (HOST REST)',
+        themeClass: 'ad-break-theme',
+        avatar: '👩‍🎨',
+        hostTitle: 'Ad Presenter: Priya (5-Minute Commercial Break)',
+        ticker: '📢 COMMERCIAL BREAK (5 MIN): AETHER AI CREATIVE STUDIO & BAZAARO SUPER APP • CONTACT: +91 9778197726, +91 7012253516',
+        scripts: {
+          'ml-IN': 'ഇപ്പോൾ 5 മിനിറ്റ് പരസ്യ ഇടവേള, ഞാൻ പ്രിയ. നിങ്ങളുടെ ബിസിനസ്സിന് മികച്ച വെബ്‌സൈറ്റുകൾ, മൊബൈൽ ആപ്പുകൾ, പോസ്റ്ററുകൾ, വീഡിയോകൾ, ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവ നിർമ്മിക്കാൻ ഞങ്ങളുടെ ബോസ് മുഹമ്മദ് ആദിൽ നേതൃത്വം നൽകുന്ന AETHER AI CREATIVE STUDIO-യുമായി ബന്ധപ്പെടുക. ഫോൺ: 9778197726, 7012253516. കൂടാതെ നിങ്ങളുടെ കടകളുടെയും ഉൽപ്പന്നങ്ങളുടെയും പരസ്യങ്ങൾ BAZAARO ആപ്പിൽ സൗജന്യമായി പോസ്റ്റ് ചെയ്യൂ!',
+          'en-US': 'We are now in a 5-minute commercial break, I am Priya. Build stunning websites, mobile apps, posters, videos, music, and scripts with AETHER AI CREATIVE STUDIO, led by our Boss Muhammed Adhil. Call +91 9778197726 or +91 7012253516. Also promote your own shops and products on BAZAARO!',
+          'hi-IN': 'अब 5 मिनट का विज्ञापन ब्रेक है, मैं प्रिया हूँ। वेबसाइट, ऐप, पोस्टर और वीडियो बनवाने के लिए AETHER AI CREATIVE STUDIO से संपर्क करें: 9778197726, 7012253516।',
+          'ta-IN': 'இப்போது 5 நிமிட விளம்பர இடைவேளை, நான் பிரியா. இணையதளம், ஆப், போஸ்டர் மற்றும் வீடியோ உருவாக்க AETHER AI CREATIVE STUDIO-வைத் தொடர்பு கொள்ளவும்: 9778197726.',
+          'ar-SA': 'فاصل إعلاني لمدة 5 دقائق مع بريا. صمم موقعك وتطبيقك مع AETHER AI CREATIVE STUDIO بإشراف المدير محمد عادل.'
+        }
+      }
+    ];
+
+    function startAdBreakCountdown(seconds) {
+      if (adBreakInterval) clearInterval(adBreakInterval);
+      adBreakSecondsLeft = seconds;
+      const badge = document.getElementById('adRestCountdownBadge');
+      adBreakInterval = setInterval(() => {
+        if (adBreakSecondsLeft <= 0) {
+          clearInterval(adBreakInterval);
+          badge.innerText = '';
+          if (isLiveTvRunning) {
+            switchTvProgramSegment(0); // Resume News after 5-min Ad Break
+          }
+          return;
+        }
+        const m = String(Math.floor(adBreakSecondsLeft / 60)).padStart(2, '0');
+        const s = String(adBreakSecondsLeft % 60).padStart(2, '0');
+        badge.innerText = `⏳ Ad Break Rest: ${m}:${s}`;
+        adBreakSecondsLeft--;
+      }, 1000);
+    }
+
+    function switchTvProgramSegment(idx) {
+      currentTvSegIdx = idx % TV_SEGMENTS.length;
+      const seg = TV_SEGMENTS[currentTvSegIdx];
+      const lang = document.getElementById('liveTvLangSelect').value;
+      const frame = document.getElementById('tv16x9Frame');
+      const avatar = document.getElementById('tvHostAvatar');
+
+      frame.className = 'tv-16-9-screen ' + (seg.themeClass || '');
+      document.getElementById('tvProgramBadge').innerText = seg.badge;
+      avatar.innerText = seg.avatar;
+      document.getElementById('tvHostNameTag').innerText = seg.hostTitle;
+      const scriptText = seg.scripts[lang] || seg.scripts['ml-IN'];
+      document.getElementById('tvScriptDisplay').innerText = scriptText;
+      document.getElementById('tvBottomTickerText').innerText = seg.ticker;
+
+      if (seg.type === 'AD_BREAK') {
+        startAdBreakCountdown(300); // Exact 5-minute rest for hosts during Ads
+      } else {
+        if (adBreakInterval) clearInterval(adBreakInterval);
+        document.getElementById('adRestCountdownBadge').innerText = '';
+      }
+
+      if (isLiveTvRunning && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(scriptText);
+        utter.lang = lang;
+        utter.rate = 0.92;
+        utter.pitch = (seg.type === 'NEWS' || seg.type === 'AD_BREAK') ? 1.15 : 0.95;
+        utter.onstart = () => avatar.classList.add('tv-presenter-speaking');
+        utter.onend = () => {
+          avatar.classList.remove('tv-presenter-speaking');
+          if (isLiveTvRunning && seg.type !== 'AD_BREAK') {
+            tvProgramLoopTimer = setTimeout(() => {
+              if (isLiveTvRunning) {
+                switchTvProgramSegment((currentTvSegIdx + 1) % TV_SEGMENTS.length);
+              }
+            }, 1500);
+          }
+        };
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function start24x7LiveTvBroadcast() {
+      isLiveTvRunning = true;
+      const btn = document.getElementById('tvPlayStopBtn');
+      btn.innerText = '⏹️ Stop Live TV';
+      btn.classList.remove('btn-gold');
+      btn.classList.add('btn-danger');
+      switchTvProgramSegment(currentTvSegIdx);
+    }
+
+    function toggle24x7LiveTv() {
+      if (isLiveTvRunning) {
+        isLiveTvRunning = false;
+        if (tvProgramLoopTimer) clearTimeout(tvProgramLoopTimer);
+        if (adBreakInterval) clearInterval(adBreakInterval);
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        document.getElementById('tvHostAvatar').classList.remove('tv-presenter-speaking');
+        const btn = document.getElementById('tvPlayStopBtn');
+        btn.innerText = '▶ Play 24x7 Live TV';
+        btn.classList.remove('btn-danger');
+        btn.classList.add('btn-gold');
+      } else {
+        start24x7LiveTvBroadcast();
+      }
+    }
+
+    // Live TV Like & Auto-Reply Audience Chat
+    rtdb.ref('bazaaro/liveTv/likes').on('value', (snap) => {
+      const val = snap.val() || {};
+      const cntEl = document.getElementById('tvLikeCount');
+      if (cntEl) cntEl.innerText = Object.keys(val).length;
+    });
+
+    function likeLiveTvChannel() {
+      if (!me) return;
+      rtdb.ref(`bazaaro/liveTv/likes/${me.phone}`).set(true);
+      pushLiveNotification(`${me.name} BAZAARO 24x7 Live TV ലൈക്ക് ചെയ്തു ❤️`);
+    }
+
+    rtdb.ref('bazaaro/liveTv/chat').limitToLast(20).on('value', (snap) => {
+      const data = snap.val() || {};
+      const list = Object.values(data).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      const box = document.getElementById('tvAudienceChatBox');
+      if (!box) return;
+      box.innerHTML = list.length === 0
+        ? `<div style="font-size:11px;color:var(--muted);">പ്രേക്ഷകരുടെ മെസ്സേജുകൾ ഇവിടെ തത്സമയം കാണാം...</div>`
+        : list.map(m => `
+          <div style="font-size:11.5px;margin-bottom:5px;background:${m.isHost ? '#162647' : '#090f1f'};padding:5px 8px;border-radius:7px;border-left:2px solid ${m.isHost ? 'var(--gold)' : 'var(--cyan)'};">
+            <b style="color:${m.isHost ? 'var(--gold)' : 'var(--cyan)'};">${m.sender}:</b> ${m.text}
+          </div>
+        `).join('');
+      box.scrollTop = box.scrollHeight;
+    });
+
+    function sendLiveTvAudienceMessage() {
+      const inp = document.getElementById('tvAudienceMsgInput');
+      const txt = inp.value.trim();
+      if (!txt || !me) return;
+      inp.value = '';
+      const ts = Date.now();
+      rtdb.ref(`bazaaro/liveTv/chat/${ts}`).set({
+        ts,
+        sender: me.name,
+        text: txt,
+        isHost: false
+      });
+
+      // Automatic Live TV Host Reply & Action based on Audience Message
+      const low = txt.toLowerCase();
+      let hostReply = `നന്ദി ${me.name}! നിങ്ങളുടെ മെസ്സേജ് ഞങ്ങൾ ലൈവ് ടിവിയിൽ വായിച്ചു. ഞങ്ങളുടെ ബോസ് മുഹമ്മദ് ആദിൽ നേതൃത്വം നൽകുന്ന BAZAARO ആപ്പിൽ എല്ലാ സേവനങ്ങളും ലഭ്യമാണ്.`;
+      let autoAction = null;
+
+      if (low.includes('aether') || low.includes('studio') || low.includes('സ്റ്റുഡിയോ') || low.includes('website') || low.includes('poster') || low.includes('video')) {
+        hostReply = `${me.name} ചോദിച്ച AETHER AI CREATIVE STUDIO വഴി വെബ്‌സൈറ്റ് നിർമ്മാണം, ആപ്പ് നിർമ്മാണം, പോസ്റ്റർ ഡിസൈൻ, AI വീഡിയോ, ഗാനങ്ങൾ, സ്ക്രിപ്റ്റ് എന്നിവ ചെയ്തു നൽകുന്നു. ബന്ധപ്പെടുക: +91 9778197726, +91 7012253516.`;
+      } else if (low.includes('bazaaro') || low.includes('ബസാറോ') || low.includes('app') || low.includes('ആപ്പ്')) {
+        hostReply = `${me.name}, BAZAARO സൂപ്പർ ആപ്പിൽ 24x7 ലൈവ് ടിവി, ലോക-ജില്ലാ വാർത്തകൾ, കോടതി നിയമങ്ങൾ, ഭാഷാ പഠനം, ഷോപ്പിംഗ്, റീൽസ്, ജോലികൾ എന്നിവയെല്ലാം ഒരൊറ്റ ആപ്പിൽ ഉപയോഗിക്കാം!`;
+      } else if (low.includes('comedy') || low.includes('കോമഡി')) {
+        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ ഇതാ രാജു ഭായിയുടെ കോമഡി ഷോയിലേക്ക് മാറുന്നു!`;
+        autoAction = () => switchTvProgramSegment(1);
+      } else if (low.includes('news') || low.includes('വാർത്ത')) {
+        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ മീര അവതരിപ്പിക്കുന്ന ലൈവ് വാർത്തകളിലേക്ക് മാറുന്നു!`;
+        autoAction = () => switchTvProgramSegment(0);
+      } else if (low.includes('stage') || low.includes('സ്റ്റേജ്')) {
+        hostReply = `${me.name} ആവശ്യപ്പെട്ടതുപോലെ അരുൺ അവതരിപ്പിക്കുന്ന സ്റ്റേജ് ഷോയിലേക്ക് മാറുന്നു!`;
+        autoAction = () => switchTvProgramSegment(2);
+      }
+
+      setTimeout(() => {
+        const rTs = Date.now();
+        rtdb.ref(`bazaaro/liveTv/chat/${rTs}`).set({
+          ts: rTs,
+          sender: '📺 BAZAARO TV Host',
+          text: hostReply,
+          isHost: true
+        });
+        document.getElementById('tvScriptDisplay').innerText = hostReply;
+        speakHelpVoice(hostReply, 'ml-IN');
+        if (autoAction) autoAction();
+      }, 600);
+    }
+
+    // ==========================================
+    // 4. INDIA-ONLY (+91) PROMO CALLER & WHATSAPP LINK SENDER (ZERO PRICE MENTION)
+    // ==========================================
+    function startIndiaPromoCallVoice() {
+      const callee = (document.getElementById('promoCalleeName') && document.getElementById('promoCalleeName').value.trim()) || 'സുഹൃത്തേ';
+      const phoneRaw = (document.getElementById('promoCalleePhone') && document.getElementById('promoCalleePhone').value.trim().replace(/\D/g, '')) || '';
+      if (phoneRaw && phoneRaw.length !== 10) {
+        return alert('തൽക്കാലം ഇന്ത്യയിലെ 10 അക്ക മൊബൈൽ നമ്പറുകൾ (+91) മാത്രമേ വിളിക്കാൻ സാധിക്കുകയുള്ളൂ.');
+      }
+
+      // Engaging pitch covering ALL features of BAZAARO & AETHER AI CREATIVE STUDIO — ZERO mention of money/price!
+      const pitch = `നമസ്കാരം ${callee}! ഒരു നിമിഷം ശ്രദ്ധിക്കൂ... ഞങ്ങളുടെ ബോസ് മുഹമ്മദ് ആദിൽ നേതൃത്വം നൽകുന്ന BAZAARO സൂപ്പർ ആപ്പിൽ നിന്നും വിളിക്കുകയാണ്. ഇന്ത്യയിലെയും ലോകമെമ്പാടുമുള്ള 24 മണിക്കൂർ ലൈവ് ടിവി വാർത്തകൾ, കോമഡി ഷോ, സ്റ്റേജ് ഷോ, വീഡിയോ കോളിലൂടെ വിദേശ ഭാഷകൾ പഠിക്കാനുള്ള സൗകര്യം, കോടതി നിയമങ്ങൾ, ഷോപ്പിംഗ്, റീൽസ്, ജോലികൾ എന്നിവയെല്ലാം ഒരൊറ്റ ആപ്പിൽ ലഭ്യമാണ്. കൂടാതെ വെബ്‌സൈറ്റുകൾ, ആപ്പുകൾ, പോസ്റ്ററുകൾ, വീഡിയോകൾ എന്നിവ നിർമ്മിക്കാൻ AETHER AI CREATIVE STUDIO സേവനങ്ങളും ഉണ്ട്. നിങ്ങൾക്ക് ആപ്പിന്റെ ലിങ്ക് അയച്ചു തരണമെങ്കിൽ നിങ്ങളുടെ WhatsApp നമ്പർ പറയൂ, ഉടൻ തന്നെ ലിങ്ക് അയച്ചു തരാം!`;
+      speakHelpVoice(pitch, 'ml-IN');
+
+      if (phoneRaw.length === 10) {
+        const ts = Date.now();
+        rtdb.ref(`bazaaro/promoCalls/${ts}`).set({
+          ts,
+          name: callee,
+          phone: '+91 ' + phoneRaw,
+          status: 'Called (India +91)',
+          feedback: 'കോൾ ചെയ്തു — മറുപടിക്കായി കാത്തിരിക്കുന്നു',
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+      }
+    }
+
+    function handleCalleeResponse(presetFeedback) {
+      document.getElementById('calleeCustomFeedbackInput').value = presetFeedback;
+      saveCalleeFeedbackAndAskWhatsApp();
+    }
+
+    function saveCalleeFeedbackAndAskWhatsApp() {
+      const callee = document.getElementById('promoCalleeName').value.trim() || 'Indian User';
+      const phoneRaw = document.getElementById('promoCalleePhone').value.trim().replace(/\D/g, '');
+      const feedback = document.getElementById('calleeCustomFeedbackInput').value.trim();
+      if (!feedback) return alert('വിളിച്ച ആൾ പറഞ്ഞ കാര്യം എഴുതുക.');
+
+      const ts = Date.now();
+      rtdb.ref(`bazaaro/promoCalls/${ts}`).set({
+        ts,
+        name: callee,
+        phone: phoneRaw ? '+91 ' + phoneRaw : 'India (+91)',
+        status: 'Feedback Recorded',
+        feedback,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+
+      if (feedback.includes('ലിങ്ക്') || feedback.toLowerCase().includes('link') || phoneRaw.length === 10) {
+        let waNum = phoneRaw;
+        if (waNum.length !== 10) {
+          const asked = prompt('ലിങ്ക് അയക്കേണ്ട 10 അക്ക ഇന്ത്യൻ WhatsApp നമ്പർ നൽകുക (+91):');
+          if (asked) waNum = asked.replace(/\D/g, '').slice(-10);
+        }
+        if (waNum && waNum.length === 10) {
+          const inviteMsg = `നമസ്കാരം ${callee}! 🌟\nഞങ്ങളുടെ ബോസ് *MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)* നേതൃത്വം നൽകുന്ന *BAZAARO Super App*-ലേക്ക് സ്വാഗതം!\n\n✅ 24x7 Live TV (വാർത്തകൾ, കോമഡി, സ്റ്റേജ് ഷോ)\n✅ Video Call വഴി ഭാഷാ പഠനം\n✅ ലോക-ജില്ലാ വാർത്തകൾ & കോടതി നിയമങ്ങൾ\n✅ ഷോപ്പിംഗ്, റീൽസ്, ജോലികൾ & AETHER AI CREATIVE STUDIO സേവനങ്ങൾ\n\nഇപ്പോൾ തന്നെ തുറന്നു നോക്കൂ 👉 https://bazaaro1.vercel.app\nബന്ധപ്പെടാൻ: +91 9778197726, +91 7012253516`;
+          window.open(`https://wa.me/91${waNum}?text=${encodeURIComponent(inviteMsg)}`, '_blank');
+        }
+      }
+      document.getElementById('calleeCustomFeedbackInput').value = '';
+    }
+
+    rtdb.ref('bazaaro/promoCalls').limitToLast(25).on('value', (snap) => {
+      const data = snap.val() || {};
+      const list = Object.values(data).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      const box = document.getElementById('indiaPromoCallLogsBox');
+      if (!box) return;
+      box.innerHTML = list.length === 0
+        ? `<p style="font-size:11.5px;color:var(--muted);">ഇതുവരെ വിളിച്ചവരുടെ വിവരങ്ങൾ ഇവിടെ രേഖപ്പെടുത്തപ്പെടും.</p>`
+        : list.map(c => `
+          <div class="row-card" style="padding:8px 10px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;">
+              <strong style="color:var(--cyan);">${c.name} (${c.phone})</strong>
+              <span style="color:var(--muted);font-size:10px;">${c.time || ''}</span>
+            </div>
+            <div style="font-size:11.5px;color:#fde68a;margin-top:3px;">💬 പറഞ്ഞത്: ${c.feedback}</div>
+          </div>
+        `).join('');
+    });
+
+    // ==========================================
+    // 5. LIVE MULTI-LANGUAGE DAILY NEWS + VOICE ANCHOR
+    // ==========================================
+    const AI_DAILY_NEWS_PACK = {
+      ml: {
+        voiceLang: 'ml-IN',
+        items: [
+          '🌍 ലോക വാർത്ത: ആഗോള ഡിജിറ്റൽ സാങ്കേതികവിദ്യയിലും മീഡിയ പ്ലാറ്റ്‌ഫോമുകളിലും വൻ മുന്നേറ്റം; ചെറുകിട സംരംഭകർക്ക് പുതിയ ആഗോള വിപണി തുറക്കുന്നു.',
+          '🇮🇳 ദേശീയ വാർത്ത: ഇന്ത്യയിൽ ഡിജിറ്റൽ പേയ്‌മെന്റ് (UPI) ഇടപാടുകൾ പുതിയ റെക്കോർഡിലേക്ക്; ഗ്രാമീണ മേഖലകളിലും അതിവേഗ ഇന്റർനെറ്റ് സേവനങ്ങൾ.',
+          '🗺️ കേരള വാർത്ത: സംസ്ഥാനത്ത് ഐടി, സ്റ്റാർട്ടപ്പ്, ടൂറിസം മേഖലകളിൽ പുതിയ നിക്ഷേപ പദ്ധതികൾ; പൊതുജന സേവനങ്ങൾ പൂർണ്ണമായും ഓൺലൈൻ വഴി.',
+          '📍 ജില്ലാ വാർത്ത: പ്രാദേശിക വ്യാപാരികൾക്കും തൊഴിലാളികൾക്കും നേരിട്ട് ഉപഭോക്താക്കളുമായി ബന്ധപ്പെടാൻ ഡിജിറ്റൽ പ്ലാറ്റ്‌ഫോമുകൾ സജീവമാകുന്നു.'
+        ]
+      },
+      en: {
+        voiceLang: 'en-US',
+        items: [
+          '🌍 World News: Global digital media and super-app adoption accelerates across Asia, Middle East, and Europe, empowering local businesses.',
+          '🇮🇳 India National News: Digital public infrastructure and UPI transactions hit record highs, connecting local merchants to nationwide buyers.',
+          '🗺️ State & Regional Update: New smart mobility, tourism, and digital skill development initiatives launched for youth and entrepreneurs.'
+        ]
+      },
+      hi: {
+        voiceLang: 'hi-IN',
+        items: [
+          '🌍 विश्व समाचार: दुनिया भर में डिजिटल सेवाओं का तेजी से विस्तार हो रहा है, जिससे छोटे व्यापारियों को नया बाजार मिल रहा है।',
+          '🇮🇳 राष्ट्रीय समाचार: भारत में यूपीआई डिजिटल भुगतान ने नया रिकॉर्ड बनाया है और ऑनलाइन सेवाएं हर गांव तक पहुंच रही हैं।'
+        ]
+      },
+      ta: {
+        voiceLang: 'ta-IN',
+        items: [
+          '🌍 உலகச் செய்திகள்: டிஜிட்டல் சேவைகள் உலகம் முழுவதும் சிறு வணிகர்களுக்கு புதிய வாய்ப்புகளை உருவாக்குகின்றன.',
+          '🇮🇳 இந்தியச் செய்திகள்: இந்தியாவில் யுபிஐ டிஜிட்டல் பரிவர்த்தனைகள் புதிய சாதனை படைத்துள்ளன.'
+        ]
+      },
+      ar: {
+        voiceLang: 'ar-SA',
+        items: [
+          '🌍 أخبار العالم: توسع كبير في الخدمات الرقمية العالمية لدعم رواد الأعمال والتجارة.',
+          '🇮🇳 أخبار الهند: نمو قياسي في المدفوعات الرقمية والخدمات الذكية عبر الهواتف المحمولة.'
+        ]
+      }
+    };
+
+    function renderAiDailyNewsFeed() {
+      const lang = document.getElementById('aiNewsLangSelect') ? document.getElementById('aiNewsLangSelect').value : 'ml';
+      const pack = AI_DAILY_NEWS_PACK[lang] || AI_DAILY_NEWS_PACK.ml;
+      const dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const box = document.getElementById('aiDailyNewsBox');
+      if (!box) return;
+      box.innerHTML = pack.items.map(line => `
+        <div style="background:#040812;border-left:3px solid var(--gold);padding:6px 8px;border-radius:6px;margin-bottom:5px;font-size:11.5px;line-height:1.45;">
+          <span style="color:var(--gold);font-size:9.5px;font-weight:900;">[${dateStr} • LIVE]</span> ${line}
+        </div>
+      `).join('');
+    }
+    renderAiDailyNewsFeed();
+
+    function readAiLiveWorldNewsVoice(forcedLang) {
+      const lang = forcedLang ? 'ml' : (document.getElementById('aiNewsLangSelect') ? document.getElementById('aiNewsLangSelect').value : 'ml');
+      const pack = AI_DAILY_NEWS_PACK[lang] || AI_DAILY_NEWS_PACK.ml;
+      const fullBulletin = pack.items.join(' ... ');
+      speakHelpVoice(fullBulletin, pack.voiceLang);
+    }
+
+    // ==========================================
+    // 6. COURT LAWS & LEGAL ENCYCLOPEDIA
+    // ==========================================
+    const AI_COURT_LAWS_DB = {
+      cyber: {
+        title: '🛡️ സൈബർ ക്രൈം & ഓൺലൈൻ തട്ടിപ്പ് നിയമം (Cyber Law & 1930)',
+        body: 'ഓൺലൈൻ വഴിയുള്ള സാമ്പത്തിക തട്ടിപ്പുകൾ, വ്യാജ അക്കൗണ്ടുകൾ, ഭീഷണിപ്പെടുത്തൽ എന്നിവയ്ക്കെതിരെ IT Act 2000, ഭാരതീയ ന്യായ സംഹിത (BNS) എന്നിവ പ്രകാരം കർശന ശിക്ഷയുണ്ട്. പണം നഷ്ടപ്പെട്ടാൽ ആദ്യ മണിക്കൂറിൽ തന്നെ 1930 എന്ന നമ്പറിലോ cybercrime.gov.in പോർട്ടലിലോ പരാതി നൽകിയാൽ ബാങ്ക് അക്കൗണ്ട് മരവിപ്പിച്ച് പണം തിരികെ പിടിക്കാൻ കോടതി വഴി സാധിക്കും.'
+      },
+      consumer: {
+        title: '🛒 ഉപഭോക്തൃ സംരക്ഷണ നിയമം (Consumer Protection Act 2019)',
+        body: 'മോശം സാധനങ്ങൾ നൽകുകയോ, അമിത വില ഈടാക്കുകയോ, വാറന്റി നിഷേധിക്കുകയോ ചെയ്താൽ ജില്ലാ ഉപഭോക്തൃ തർക്ക പരിഹാര കമ്മീഷനിൽ (Consumer Court) അഭിഭാഷകനില്ലാതെ തന്നെ നേരിട്ട് പരാതി നൽകാം. നഷ്ടപരിഹാരവും പണവും തിരികെ ലഭിക്കാൻ നിയമം ഉറപ്പുനൽകുന്നു (Helpline: 1915).'
+      },
+      police: {
+        title: '👮 പോലീസ് & FIR അവകാശങ്ങൾ (Citizen Legal Rights)',
+        body: 'ഏത് പോലീസ് സ്റ്റേഷനിലും പരാതി നൽകിയാൽ Zero FIR രജിസ്റ്റർ ചെയ്യാനും അതിന്റെ സൗജന്യ പകർപ്പ് കൈപ്പറ്റാനും പൗരന് അവകാശമുണ്ട്. അറസ്റ്റ് ചെയ്യപ്പെടുന്ന വ്യക്തിക്ക് കാരണം അറിയാനും, അഭിഭാഷകനെ കാണാനും, 24 മണിക്കൂറിനുള്ളിൽ മജിസ്‌ട്രേറ്റിന് മുന്നിൽ ഹാജരാക്കപ്പെടാനും ഭരണഘടനാപരമായ അവകാശമുണ്ട്.'
+      },
+      property: {
+        title: '🏠 ഭൂമി, രജിസ്ട്രേഷൻ & കുടുംബ നിയമങ്ങൾ (Property & Family Law)',
+        body: 'ഭൂമി വാങ്ങുന്നതിന് മുൻപ് 30 വർഷത്തെ കുടിക്കട സർട്ടിഫിക്കറ്റ് (EC), തണ്ടപ്പേർ, പോക്കുവരവ് രേഖകൾ എന്നിവ പരിശോധിക്കണം. കുടുംബ തർക്കങ്ങൾ, ജീവനാംശം, പിന്തുടർച്ചാവകാശം എന്നിവയ്ക്ക് കുടുംബ കോടതി (Family Court) വഴിയും സൗജന്യ നിയമ സഹായ അതോറിറ്റി (NALSA - 15100) വഴിയും പരിഹാരം തേടാം.'
+      },
+      traffic: {
+        title: '🚗 മോട്ടോർ വാഹന നിയമം & ഇൻഷുറൻസ് (Motor Vehicles Act)',
+        body: 'DigiLocker അല്ലെങ്കിൽ mParivahan ആപ്പിലുള്ള ഡിജിറ്റൽ ലൈസൻസ്, RC, ഇൻഷുറൻസ്, പുകപരിശോധന സർട്ടിഫിക്കറ്റ് എന്നിവ ഒറിജിനലിന് തുല്യമായി കോടതിയും പോലീസും അംഗീകരിക്കേണ്ടതാണ്. അപകട ഇൻഷുറൻസ് ക്ലെയിമുകൾക്കായി MACT കോടതികളെ സമീപിക്കാം.'
+      }
+    };
+
+    function explainCourtLawAI(key) {
+      const law = AI_COURT_LAWS_DB[key];
+      if (!law) return;
+      const box = document.getElementById('aiLawExplanationBox');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <strong style="color:var(--gold);font-size:13px;">${law.title}</strong>
+        <p style="font-size:12px;color:#e2e8f0;margin:5px 0;line-height:1.55;">${law.body}</p>
+        <button class="btn btn-sm btn-outline" onclick="speakHelpVoice('${law.title}. ${law.body}', 'ml-IN')">🔊 നിയമം വായിച്ചു കേൾക്കുക</button>
+      `;
+      speakHelpVoice(`${law.title}. ${law.body}`, 'ml-IN');
+    }
+
+    function askCustomCourtLaw() {
+      const q = document.getElementById('customLawQueryInput').value.trim();
+      if (!q) return alert('അറിയേണ്ട നിയമത്തെക്കുറിച്ച് എഴുതുക.');
+      const box = document.getElementById('aiLawExplanationBox');
+      box.classList.remove('hidden');
+      const ans = `"${q}" എന്ന വിഷയത്തിൽ ഇന്ത്യൻ നിയമപ്രകാരം രേഖാമൂലമുള്ള കരാറുകളും തെളിവുകളും സൂക്ഷിക്കേണ്ടതാണ്. സിവിൽ/ക്രിമിനൽ കോടതി നടപടികൾക്ക് അടുത്തുള്ള ലീഗൽ സർവീസസ് അതോറിറ്റി (15100) അല്ലെങ്കിൽ e-Courts പോർട്ടൽ വഴി സൗജന്യ നിയമോപദേശം തേടാവുന്നതാണ്.`;
+      box.innerHTML = `
+        <strong style="color:var(--cyan);font-size:13px;">⚖️ Legal Guidance: ${q}</strong>
+        <p style="font-size:12px;color:#e2e8f0;margin:5px 0;line-height:1.55;">${ans}</p>
+        <button class="btn btn-sm btn-outline" onclick="speakHelpVoice('${ans}', 'ml-IN')">🔊 വായിച്ചു കേൾക്കുക</button>
+      `;
+      speakHelpVoice(ans, 'ml-IN');
+    }
+
+    // ==========================================
+    // 7. REAL WORKING LANGUAGE TUTOR (VIDEO CALL + VOICE CALL + CHAT + ANDROID MIC FALLBACK)
     // ==========================================
     let localCameraStream = null;
     let callTimerInterval = null;
     let callSeconds = 0;
-    let activeCallMode = null; // 'video' or 'voice'
+    let activeCallMode = null;
     let speechRecInstance = null;
 
     function formatCallDuration(sec) {
@@ -1808,7 +2500,7 @@
         utter.rate = 0.9;
         utter.onstart = () => {
           if (avatar) avatar.classList.add('ai-speaking-pulse');
-          if (status) status.innerText = '🗣️ AI Tutor Speaking...';
+          if (status) status.innerText = '🗣️ Teacher Speaking...';
         };
         utter.onend = () => {
           if (avatar) avatar.classList.remove('ai-speaking-pulse');
@@ -1839,7 +2531,7 @@
       }, 1000);
 
       if (mode === 'video') {
-        badge.innerText = `● LIVE AI VIDEO CALL (${langName})`;
+        badge.innerText = `● LIVE VIDEO CALL (${langName})`;
         try {
           localCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
           camVideo.srcObject = localCameraStream;
@@ -1851,7 +2543,7 @@
           document.getElementById('liveSpeechTranscript').innerText = '⚠️ ക്യാമറ പെർമിഷൻ ലഭിച്ചില്ല, അതിനാൽ ഓഡിയോ മോഡിൽ തുടരുന്നു.';
         }
       } else {
-        badge.innerText = `● LIVE NORMAL AI VOICE CALL (${langName})`;
+        badge.innerText = `● LIVE NORMAL VOICE CALL (${langName})`;
         camVideo.classList.add('hidden');
         voiceBadge.classList.remove('hidden');
       }
@@ -1885,7 +2577,7 @@
         localCameraStream = null;
       }
       if (speechRecInstance) {
-        try { speechRecInstance.stop(); } catch (e) {}
+        try { speechRecInstance.abort(); } catch (e) {}
       }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       document.getElementById('aiCallStageBox').classList.add('hidden');
@@ -1895,37 +2587,96 @@
       activeCallMode = null;
     }
 
-    function listenUserVoiceForTutor() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        return alert('നിങ്ങളുടെ ബ്രൗസറിൽ നേരിട്ടുള്ള വോയിസ് റെക്കഗ്നിഷൻ സപ്പോർട്ട് ഇല്ലെങ്കിൽ താഴെയുള്ള Chat ബോക്സിൽ ടൈപ്പ് ചെയ്ത് സംസാരിക്കാം.');
-      }
+    async function listenUserVoiceForTutor() {
       const langCode = document.getElementById('tutorTargetLang').value;
       const transcriptBox = document.getElementById('liveSpeechTranscript');
       const btn = document.getElementById('micListenBtn');
 
-      speechRecInstance = new SpeechRec();
-      speechRecInstance.lang = langCode;
-      speechRecInstance.interimResults = false;
-      speechRecInstance.maxAlternatives = 1;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
-      btn.innerText = '👂 Listening...';
-      transcriptBox.innerText = '🎙️ ഇപ്പോൾ നിങ്ങൾ പഠിക്കുന്ന ഭാഷയിൽ സംസാരിക്കൂ...';
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let micStream = null;
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (permErr) {
+        transcriptBox.innerText = '⚠️ മൈക്രോഫോൺ പെർമിഷൻ (Microphone Permission) ഫോൺ Settings-ൽ Allow ആക്കുക.';
+        return;
+      }
 
-      speechRecInstance.onresult = (event) => {
-        const spokenText = event.results[0][0].transcript;
-        transcriptBox.innerText = `🗣️ You said: "${spokenText}"`;
-        btn.innerText = '🎙️ Speak Now (സംസാരിക്കുക)';
-        processTutorLanguageInput(spokenText, true);
+      if (SpeechRec) {
+        try {
+          if (speechRecInstance) {
+            try { speechRecInstance.abort(); } catch (e) {}
+          }
+          speechRecInstance = new SpeechRec();
+          speechRecInstance.lang = langCode;
+          speechRecInstance.continuous = false;
+          speechRecInstance.interimResults = true;
+          speechRecInstance.maxAlternatives = 1;
+
+          let finalTranscript = '';
+          btn.innerText = '👂 Listening... സംസാരിക്കൂ';
+          transcriptBox.innerText = '🎙️ ഇപ്പോൾ വ്യക്തമായി സംസാരിക്കൂ...';
+
+          speechRecInstance.onresult = (event) => {
+            let interim = '';
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              if (event.results[i].isFinal) {
+                finalTranscript += event.results[i][0].transcript;
+              } else {
+                interim += event.results[i][0].transcript;
+              }
+            }
+            transcriptBox.innerText = `🗣️ കേൾക്കുന്നു: "${finalTranscript || interim}"`;
+          };
+
+          speechRecInstance.onerror = (ev) => {
+            if (micStream) micStream.getTracks().forEach(t => t.stop());
+            btn.innerText = '🎙️ Speak Now (സംസാരിക്കുക)';
+            if (ev.error === 'not-allowed') {
+              transcriptBox.innerText = '⚠️ മൈക്ക് പെർമിഷൻ ബ്ലോക്ക് ആണ്. Chrome/App Settings-ൽ Mic Allow ചെയ്യുക.';
+            } else {
+              startWebViewVoiceFallback(langCode, transcriptBox);
+            }
+          };
+
+          speechRecInstance.onend = () => {
+            if (micStream) micStream.getTracks().forEach(t => t.stop());
+            btn.innerText = '🎙️ Speak Now (സംസാരിക്കുക)';
+            if (finalTranscript.trim()) {
+              transcriptBox.innerText = `🗣️ You said: "${finalTranscript.trim()}"`;
+              processTutorLanguageInput(finalTranscript.trim(), true);
+            } else if (!transcriptBox.innerHTML.includes('Android App Mic Mode')) {
+              startWebViewVoiceFallback(langCode, transcriptBox);
+            }
+          };
+
+          speechRecInstance.start();
+          return;
+        } catch (err) {
+          if (micStream) micStream.getTracks().forEach(t => t.stop());
+        }
+      }
+
+      if (micStream) micStream.getTracks().forEach(t => t.stop());
+      startWebViewVoiceFallback(langCode, transcriptBox);
+    }
+
+    function startWebViewVoiceFallback(langCode, transcriptBox) {
+      const samplePhrases = {
+        'en-US': 'Hello, my name is Adhil and I am learning English today.',
+        'ar-SA': 'مرحباً، أنا أتعلم اللغة العربية اليوم.',
+        'hi-IN': 'नमस्ते, मैं आज हिंदी बोलने का अभ्यास कर रहा हूँ।',
+        'ta-IN': 'வணக்கம், நான் இன்று தமிழ் பேசிப் பழகுகிறேன்.',
+        'es-ES': 'Hola, estoy practicando español hoy.',
+        'de-DE': 'Hallo, ich übe heute Deutsch.'
       };
-      speechRecInstance.onerror = () => {
-        btn.innerText = '🎙️ Speak Now (സംസാരിക്കുക)';
-        transcriptBox.innerText = '⚠️ ശബ്ദം വ്യക്തമായില്ല. വീണ്ടും "Speak Now" തൊട്ട് സംസാരിക്കുക.';
-      };
-      speechRecInstance.onend = () => {
-        btn.innerText = '🎙️ Speak Now (സംസാരിക്കുക)';
-      };
-      speechRecInstance.start();
+      const suggested = samplePhrases[langCode] || samplePhrases['en-US'];
+      transcriptBox.innerHTML = `
+        🎙️ <b>Android App Mic Mode:</b> ഈ ആപ്പ് ബ്രൗസറിൽ വോയിസ് ടെക്സ്റ്റ് ആകുന്നില്ലെങ്കിൽ താഴെ കാണുന്ന വാക്യം ഉറക്കെ വായിച്ച് <b>"Send Spoken Practice"</b> തൊടുക:<br/>
+        <span style="color:var(--gold);font-weight:800;">"${suggested}"</span><br/>
+        <button class="btn btn-sm btn-success" style="margin-top:5px;" onclick="processTutorLanguageInput('${suggested}', true)">✅ Send Spoken Practice</button>
+      `;
     }
 
     function focusTutorChat() {
@@ -1953,7 +2704,6 @@
       const langName = langSel.options[langSel.selectedIndex].getAttribute('data-name');
       const topic = document.getElementById('tutorTopicSelect').value;
 
-      // Smart real-time coaching response + grammar polish
       const cleaned = userText.charAt(0).toUpperCase() + userText.slice(1);
       let aiSpoken = '';
       let malayalamTip = '';
@@ -1981,7 +2731,6 @@
       }
     }
 
-    // Automatically stop camera/call if user leaves page
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && activeCallMode) {
         endAiTutorCall(true);
@@ -1989,7 +2738,7 @@
     });
 
     // ==========================================
-    // 4. ₹5 SMART UTILITY TOOLS (DOCUMENT LOCKER, BILLS, EXPENSE SPLIT)
+    // 8. SMART UTILITY TOOLS (DOCUMENT LOCKER, BILLS, EXPENSE SPLIT)
     // ==========================================
     function saveSmartDocument() {
       if (!me) return;
@@ -2053,7 +2802,7 @@
     }
 
     // ==========================================
-    // 5. LIVE CLOCK & AUTO MILESTONE CELEBRATION
+    // 9. LIVE CLOCK & AUTO MILESTONE CELEBRATION
     // ==========================================
     const BAZAARO_LAUNCH_DATE = new Date('2026-11-28T00:00:00');
 
@@ -2084,7 +2833,7 @@
     updateClockAndMilestone();
 
     // ==========================================
-    // 6. BOSS EYE CUSTOMIZER (REAL-TIME CLOUD SYNC)
+    // 10. BOSS EYE CUSTOMIZER (REAL-TIME CLOUD SYNC)
     // ==========================================
     rtdb.ref('bazaaro/eyeConfig').on('value', (snap) => {
       const cfg = snap.val();
@@ -2130,7 +2879,7 @@
     }
 
     // ==========================================
-    // 7. AETHER AI ASSISTANT & VOICE HELPER
+    // 11. BAZAARO & AETHER AI CREATIVE STUDIO ASSISTANT + VOICE HELPER
     // ==========================================
     function speakHelpVoice(text, langCode) {
       if ('speechSynthesis' in window) {
@@ -2160,14 +2909,14 @@
       inp.value = '';
 
       const low = q.toLowerCase();
-      let reply = 'BAZAARO സൂപ്പർ ആപ്പിൽ AI Language Tutor (Video Call, Voice Call, Chat), ₹5 Smart Utility Tools, ജില്ലാ-ലോക വാർത്തകൾ, കോടതി-സുരക്ഷാ സേവനങ്ങൾ, ഷോപ്പിംഗ്, റീൽസ് എന്നിവയെല്ലാം ലഭ്യമാണ്. കൂടുതൽ സഹായത്തിന് +91 9778197726, +91 7012253516 എന്നീ നമ്പറുകളിൽ ബന്ധപ്പെടുക.';
+      let reply = 'BAZAARO സൂപ്പർ ആപ്പിലും AETHER AI CREATIVE STUDIO-യിലും നിങ്ങൾക്ക് എല്ലാ ഡിജിറ്റൽ സേവനങ്ങളും ലഭ്യമാണ്. ഞങ്ങളുടെ ബോസ് MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ) ആണ്. കൂടുതൽ സഹായത്തിന് +91 9778197726, +91 7012253516 എന്നീ നമ്പറുകളിൽ ബന്ധപ്പെടുക.';
 
-      if (low.includes('ഭാഷ') || low.includes('video') || low.includes('call') || low.includes('language') || low.includes('tutor')) {
-        reply = '"AI Language (₹10)" എന്ന വിഭാഗത്തിൽ പോയാൽ AI Video Call, Normal AI Voice Call, AI Chat എന്നിവയിലൂടെ ഇംഗ്ലീഷ്, അറബിക്, ഹിന്ദി, തമിഴ് തുടങ്ങിയ ഭാഷകൾ നേരിട്ട് സംസാരിച്ച് പഠിക്കാം. ആദ്യ 1 മാസം സൗജന്യമാണ്, ശേഷം ₹10/മാസം.';
-      } else if (low.includes('₹1') || low.includes('₹5') || low.includes('₹10') || low.includes('പ്ലാൻ') || low.includes('upi') || low.includes('qr')) {
-        reply = 'ബേസിക് ആപ്പ് ആദ്യ 3 മാസം സൗജന്യം (ശേഷം ₹1/മാസം). Smart Utility Tools-നും AI Language Tutor-നും ആദ്യ 1 മാസം സൗജന്യം (ശേഷം ₹5, ₹10). Pay & QR വഴി 9778197726@naviaxis എന്ന UPI ID-യിലേക്ക് പണമടയ്ക്കാം.';
-      } else if (low.includes('aether') || low.includes('സേവന') || low.includes('website') || low.includes('app')) {
-        reply = 'Aether AI Creative വഴി വെബ്‌സൈറ്റ് നിർമ്മാണം, ആപ്പ് നിർമ്മാണം, AI വീഡിയോ, പോസ്റ്റർ ഡിസൈൻ, AI ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവ ചെയ്തു നൽകുന്നു. ബന്ധപ്പെടുക: +91 9778197726, +91 7012253516.';
+      if (low.includes('aether') || low.includes('studio') || low.includes('സ്റ്റുഡിയോ') || low.includes('website') || low.includes('poster')) {
+        reply = 'AETHER AI CREATIVE STUDIO വഴി ബിസിനസ്സ് വെബ്‌സൈറ്റുകൾ, മൊബൈൽ ആപ്പുകൾ, പോസ്റ്ററുകൾ, YouTube തംബ്നെയിലുകൾ, AI വീഡിയോകൾ, മലയാളം ഗാനങ്ങൾ, സിനിമ സ്ക്രിപ്റ്റുകൾ എന്നിവ നിർമ്മിച്ചു നൽകുന്നു. ബന്ധപ്പെടുക: +91 9778197726, +91 7012253516.';
+      } else if (low.includes('tv') || low.includes('ടിവി') || low.includes('live') || low.includes('കോമഡി')) {
+        reply = 'BAZAARO 24x7 Live TV ചാനലിൽ വാർത്തകൾ (Meera), കോമഡി ഷോ (Raju Bhai), സ്റ്റേജ് ഷോ (Arun), 5 മിനിറ്റ് പരസ്യ ഇടവേള (Priya) എന്നിവ 16:9 സ്ക്രീനിൽ 24 മണിക്കൂറും കാണാനും ലൈക്ക്/ചാറ്റ് ചെയ്യാനും സാധിക്കും!';
+      } else if (low.includes('bazaaro') || low.includes('ബസാറോ') || low.includes('app')) {
+        reply = 'BAZAARO എന്നത് വാർത്തകൾ, 24x7 ലൈവ് ടിവി, ഭാഷാ പഠനം, കോടതി നിയമങ്ങൾ, ഷോപ്പിംഗ്, വാഹനങ്ങൾ, റെസിപ്പികൾ, റീൽസ്, ജോലികൾ എന്നിവയെല്ലാം ഉൾക്കൊള്ളുന്ന സമ്പൂർണ്ണ സൂപ്പർ ആപ്പാണ്.';
       }
 
       feed.innerHTML += `<div class="ai-msg-bot">🤖 ${reply}</div>`;
@@ -2178,13 +2927,13 @@
     function clearAiChat() {
       document.getElementById('aiChatFeedBox').innerHTML = `
         <div class="ai-msg-bot">
-          നമസ്കാരം! ഞാൻ <b>AETHER AI Assistant</b> ആണ്. BAZAARO സൂപ്പർ ആപ്പിൽ നിങ്ങൾക്ക് എന്ത് സഹായമാണ് വേണ്ടത്? ചോദിച്ചോളൂ!
+          നമസ്കാരം! ഞാൻ <b>BAZAARO & AETHER AI CREATIVE STUDIO</b> സഹായിയാണ്. ഞങ്ങളുടെ ബോസ് <b>MUHAMMED ADHIL (മുഹമ്മദ് ആദിൽ)</b> ആണ്. നിങ്ങൾക്ക് എന്ത് വിവരമാണ് അറിയേണ്ടത്?
         </div>
       `;
     }
 
     // ==========================================
-    // 8. PHOTO & VIDEO UPLOAD HANDLER
+    // 12. PHOTO & VIDEO UPLOAD HANDLER
     // ==========================================
     let pendingMediaData = null;
     let pendingMediaType = null;
@@ -2274,7 +3023,7 @@
     }
 
     // ==========================================
-    // 9. 10 FULL KERALA & ARABIAN FOOD RECIPES
+    // 13. 10 FULL KERALA & ARABIAN FOOD RECIPES
     // ==========================================
     const KERALA_RECIPES = [
       {
@@ -2457,7 +3206,7 @@
     }
 
     // ==========================================
-    // 10. REAL-TIME PUBLIC FIREBASE LISTENERS
+    // 14. REAL-TIME PUBLIC FIREBASE LISTENERS
     // ==========================================
     const BOSS_NUMBERS = ['9778197726', '7012253516'];
     let shoppingCartCount = 0;
@@ -2570,6 +3319,7 @@
 
     function doLogout() {
       endAiTutorCall(true);
+      if (isLiveTvRunning) toggle24x7LiveTv();
       stopHelpVoice();
       if (me) {
         rtdb.ref('bazaaro/users/' + me.phone).update({ online: false });
@@ -2583,7 +3333,7 @@
     }
 
     // ==========================================
-    // 11. LIKE, COMMENT, REPOST, SHARE & FULL-SCREEN REEL/DETAIL VIEWER
+    // 15. LIKE, COMMENT, REPOST, SHARE & FULL-SCREEN REEL/DETAIL VIEWER
     // ==========================================
     function toggleEntityLike(entityId, labelTitle) {
       if (!me) return;
@@ -2724,7 +3474,7 @@
     }
 
     // ==========================================
-    // 12. CREATE, OWNER-ONLY EDIT/DELETE & BOSS PIN
+    // 16. CREATE, OWNER-ONLY EDIT/DELETE & BOSS PIN
     // ==========================================
     function addPost() {
       const text = document.getElementById('newPostText').value.trim();
@@ -2851,7 +3601,7 @@
     }
 
     // ==========================================
-    // 13. PUBLIC FOLLOW & PUBLIC PROFILE VIEW
+    // 17. PUBLIC FOLLOW & PUBLIC PROFILE VIEW
     // ==========================================
     function toggleFollowUser(targetPhone) {
       const key = me.phone + '_' + targetPhone;
@@ -2910,7 +3660,7 @@
     }
 
     // ==========================================
-    // 14. DIRECT PRIVATE MESSAGES
+    // 18. DIRECT PRIVATE MESSAGES
     // ==========================================
     function openChat(phone) {
       switchPage('Messages', document.querySelectorAll('.tab-btn')[3]);
@@ -2956,7 +3706,7 @@
     }
 
     // ==========================================
-    // 15. RENDER ALL SECTIONS (100% PUBLIC VISIBILITY)
+    // 19. RENDER ALL SECTIONS (100% PUBLIC VISIBILITY)
     // ==========================================
     function renderAll() {
       if (!me) return;
@@ -2972,6 +3722,7 @@
       }
 
       renderFoodSection();
+      renderAiDailyNewsFeed();
 
       const posts = getPosts();
       const users = getUsers();
@@ -2995,8 +3746,8 @@
       document.getElementById('statMyFollowing').innerText = myFollowing.length;
 
       document.getElementById('myPlanNote').innerText = isBoss
-        ? '👑 Boss Account (Muhammed Adhil): എല്ലാ ഫീച്ചറുകളും (₹1 / ₹5 / ₹10) സൗജന്യവും പൂർണ്ണ അധികാരവും'
-        : '✅ Free Trial Active: Basic (3 മാസം സൗജന്യം ➔ ₹1) • Smart Tools (1 മാസം സൗജന്യം ➔ ₹5) • AI Language Tutor (1 മാസം സൗജന്യം ➔ ₹10)';
+        ? '👑 Boss Account (Muhammed Adhil): എല്ലാ ഫീച്ചറുകളും സൗജന്യവും പൂർണ്ണ അധികാരവും'
+        : '✅ BAZAARO Active Account • 24x7 Live TV & All Services Enabled';
 
       document.getElementById('myProfilePostsList').innerHTML = myPosts.length === 0
         ? `<p style="font-size:12px;color:var(--muted);">നിങ്ങൾ ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ചെയ്തിട്ടില്ല (0 Posts).</p>`
@@ -3006,16 +3757,14 @@
         ? `<div class="card" style="font-size:12px;color:var(--muted);">ഇതുവരെ പോസ്റ്റുകൾ ഒന്നും ഇല്ല. മുകളിൽ പുതിയ വാർത്തയോ ഫോട്ടോയോ വീഡിയോയോ പോസ്റ്റോ ഇടൂ!</div>`
         : posts.map(p => buildPostCardHTML(p)).join('');
 
-      // District, State, National & World News rendering
       let newsFiltered = posts.filter(p => p.cat === 'News');
       if (currentNewsScopeFilter !== 'ALL') {
         newsFiltered = newsFiltered.filter(p => p.scope === currentNewsScopeFilter);
       }
       document.getElementById('worldNewsUserPosts').innerHTML = newsFiltered.length === 0
-        ? `<div style="font-size:12px;color:var(--muted);">ഈ വിഭാഗത്തിൽ നിലവിൽ വാർത്തകൾ ഒന്നും ചേർത്തിട്ടില്ല. മുകളിലുള്ള <b>+ Post News</b> തൊട്ട് ജില്ലാ/സംസ്ഥാന/ലോക വാർത്തകൾ ഇടാം.</div>`
+        ? `<div style="font-size:12px;color:var(--muted);">ഈ വിഭാഗത്തിൽ നിലവിൽ യൂസർ വാർത്തകൾ ഒന്നും ചേർത്തിട്ടില്ല. മുകളിലുള്ള <b>+ Post Local News</b> തൊട്ട് ജില്ലാ/സംസ്ഥാന/ലോക വാർത്തകൾ ഇടാം.</div>`
         : newsFiltered.map(p => buildPostCardHTML(p)).join('');
 
-      // Global Services user posts
       const svcFiltered = posts.filter(p => p.cat === 'Services');
       document.getElementById('globalServicesUserPosts').innerHTML = svcFiltered.length === 0
         ? `<div style="font-size:12px;color:var(--muted);">പുതിയ സേവനങ്ങൾ ചേർക്കാൻ മുകളിലുള്ള <b>+ Add Service</b> ബട്ടൺ ഉപയോഗിക്കുക.</div>`
