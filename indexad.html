@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>StoreForge - Enterprise Storefront & App Builder</title>
+    <link id="dynamic-favicon" rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes pulseScale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .splash-anim { animation: pulseScale 1.5s infinite ease-in-out; }
+        @media print {
+            body * { visibility: hidden; }
+            #printable-invoice, #printable-invoice * { visibility: visible; }
+            #printable-invoice { position: absolute; left: 0; top: 0; width: 100%; background: white !important; color: black !important; }
+        }
+    </style>
+</head>
+<body class="antialiased select-none bg-[#0b0f19] text-slate-100">
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" class="fixed inset-0 z-50 bg-[#0b0f19] flex flex-col items-center justify-center hidden transition-opacity duration-500">
+        <img id="splash-logo-img" src="" alt="Store Logo" class="w-28 h-28 object-contain rounded-3xl shadow-2xl mb-4 splash-anim bg-white p-2">
+        <h1 id="splash-store-name" class="text-2xl font-extrabold text-white tracking-tight"></h1>
+        <div class="mt-4 flex items-center space-x-2">
+            <div class="w-2 h-2 rounded-full bg-indigo-500 animate-bounce"></div>
+            <div class="w-2 h-2 rounded-full bg-indigo-500 animate-bounce" style="animation-delay: 0.15s"></div>
+            <div class="w-2 h-2 rounded-full bg-indigo-500 animate-bounce" style="animation-delay: 0.3s"></div>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="app" class="min-h-screen flex flex-col"></div>
+
+    <!-- MODAL CONTAINER -->
+    <div id="modal-root"></div>
+
+    <script>
+        // ==========================================
+        // AGENCY OWNER CONFIGURATION (100% FREE FOREVER)
+        // ==========================================
+        const AGENCY = {
+            ownerName: "MUHAMMED ADHIL",
+            exemptPhones: ["9778197726", "7012253516"],
+            primarySupportPhone: "9778197726",
+            secondarySupportPhone: "7012253516",
+            defaultUpi: "9778197726@upi"
+        };
+
+        // ==========================================
+        // DATABASE (Zero Demo Data - 100% Real Storage)
+        // ==========================================
+        let db = {
+            agencySettings: JSON.parse(localStorage.getItem('sf_agency_v3') || JSON.stringify({
+                upiId: AGENCY.defaultUpi,
+                qrImage: ""
+            })),
+            stores: JSON.parse(localStorage.getItem('sf_stores_v3') || '[]'),
+            products: JSON.parse(localStorage.getItem('sf_products_v3') || '[]'),
+            orders: JSON.parse(localStorage.getItem('sf_orders_v3') || '[]')
+        };
+
+        function saveDB() {
+            localStorage.setItem('sf_agency_v3', JSON.stringify(db.agencySettings));
+            localStorage.setItem('sf_stores_v3', JSON.stringify(db.stores));
+            localStorage.setItem('sf_products_v3', JSON.stringify(db.products));
+            localStorage.setItem('sf_orders_v3', JSON.stringify(db.orders));
+        }
+
+        // Current Session State
+        let session = {
+            mode: 'agency_login', // 'agency_login', 'agency_dashboard', 'client_store'
+            currentStore: null,
+            storeRole: 'customer', // 'customer', 'owner', 'staff', 'delivery'
+            adminTab: 'home', // 'home', 'orders', 'catalogue', 'invoice', 'menu'
+            orderFilter: 'All',
+            cart: [],
+            tempProductImages: []
+        };
+
+        // ==========================================
+        // IMAGE COMPRESSION & GALLERY UPLOADER
+        // ==========================================
+        function handleSingleImageUpload(inputEl, hiddenId, previewId) {
+            const file = inputEl.files[0];
+            if (!file) return;
+            compressImageFile(file, 360, (dataUrl) => {
+                document.getElementById(hiddenId).value = dataUrl;
+                if (previewId && document.getElementById(previewId)) {
+                    const img = document.getElementById(previewId);
+                    img.src = dataUrl;
+                    img.classList.remove('hidden');
+                }
+            });
+        }
+
+        function handleMultiProductImages(inputEl) {
+            const files = Array.from(inputEl.files).slice(0, 6 - session.tempProductImages.length);
+            files.forEach(file => {
+                compressImageFile(file, 450, (dataUrl) => {
+                    if (session.tempProductImages.length < 6) {
+                        session.tempProductImages.push(dataUrl);
+                        renderTempProductImages();
+                    }
+                });
+            });
+        }
+
+        function renderTempProductImages() {
+            const container = document.getElementById('prod-img-grid');
+            if (!container) return;
+            container.innerHTML = session.tempProductImages.map((src, idx) => `
+                <div class="relative w-16 h-16 rounded-xl overflow-hidden border border-slate-700 bg-slate-800">
+                    <img src="${src}" class="w-full h-full object-cover">
+                    ${idx === 0 ? `<span class="absolute bottom-0 inset-x-0 bg-indigo-600 text-[9px] text-white text-center font-bold">Cover</span>` : ''}
+                    <button type="button" onclick="session.tempProductImages.splice(${idx},1); renderTempProductImages();" 
+                        class="absolute top-0.5 right-0.5 w-4 h-4 bg-red-600 text-white rounded-full text-[9px] flex items-center justify-center">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function compressImageFile(file, maxDim, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    let w = img.width, h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    callback(canvas.toDataURL('image/jpeg', 0.82));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==========================================
+        // CLEAN CLICKABLE LINK & FAVICON ENGINE
+        // ==========================================
+        function getCleanStoreUrl(storeId) {
+            const cleanBase = window.location.href.split('?')[0].split('#')[0];
+            return `${cleanBase}?s=${storeId}`;
+        }
+
+        function setFavicon(iconUrl) {
+            if (!iconUrl) return;
+            const link = document.getElementById('dynamic-favicon');
+            if (link) link.href = iconUrl;
+        }
+
+        function initApp() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const storeId = urlParams.get('s') || urlParams.get('store');
+
+            if (storeId) {
+                const targetStore = db.stores.find(st => st.id === storeId);
+                if (targetStore) {
+                    session.mode = 'client_store';
+                    session.currentStore = targetStore;
+                    document.title = targetStore.storeName;
+                    setFavicon(targetStore.faviconUrl || targetStore.logoUrl);
+                    triggerSplashScreen(targetStore);
+                    return;
+                }
+            }
+
+            const savedAdmin = localStorage.getItem('sf_admin_logged');
+            if (savedAdmin && AGENCY.exemptPhones.includes(savedAdmin)) {
+                session.mode = 'agency_dashboard';
+            } else {
+                session.mode = 'agency_login';
+            }
+            render();
+        }
+
+        function triggerSplashScreen(store) {
+            const splash = document.getElementById('splash-screen');
+            const img = document.getElementById('splash-logo-img');
+            const title = document.getElementById('splash-store-name');
+            
+            img.src = store.splashLogoUrl || store.logoUrl || 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png';
+            title.innerText = store.storeName;
+            
+            splash.classList.remove('hidden');
+            setTimeout(() => {
+                splash.style.opacity = '0';
+                setTimeout(() => {
+                    splash.classList.add('hidden');
+                    splash.style.opacity = '1';
+                    render();
+                }, 400);
+            }, 1400);
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+            if (session.mode === 'agency_login') {
+                document.body.className = "antialiased select-none bg-[#0b0f19] text-slate-100";
+                app.innerHTML = renderAgencyLogin();
+            } else if (session.mode === 'agency_dashboard') {
+                document.body.className = "antialiased select-none bg-[#0b0f19] text-slate-100";
+                app.innerHTML = renderAgencyDashboard();
+            } else if (session.mode === 'client_store') {
+                if (['owner', 'staff', 'delivery'].includes(session.storeRole)) {
+                    document.body.className = "antialiased select-none bg-[#0b0f19] text-slate-100";
+                    app.innerHTML = renderClientAdminSuite();
+                } else {
+                    document.body.className = "antialiased select-none bg-slate-50 text-slate-800";
+                    app.innerHTML = renderPublicStorefront();
+                }
+            }
+        }
+
+        // ==========================================
+        // 1. AGENCY MASTER LOGIN
+        // ==========================================
+        function renderAgencyLogin() {
+            return `
+                <div class="min-h-screen flex items-center justify-center p-4 bg-[#0b0f19]">
+                    <div class="bg-[#131929] border border-slate-800 w-full max-w-md rounded-3xl p-8 shadow-2xl">
+                        <div class="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mb-6 shadow-lg shadow-indigo-600/30">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-bold rounded-full border border-emerald-500/20">
+                            Lifetime Free Agency Owner Access
+                        </span>
+                        <h1 class="text-2xl font-extrabold text-white mt-3">MY BOSS: ${AGENCY.ownerName}</h1>
+                        <p class="text-sm text-slate-400 mt-1">ക്ലയന്റുകൾക്കായി പ്രൊഫഷണൽ വെബ്സൈറ്റുകളും Android/iOS ആപ്പുകളും നിർമ്മിക്കാനും നിയന്ത്രിക്കാനും ലോഗിൻ ചെയ്യുക.</p>
+                        
+                        <div class="mt-6 space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-1.5">Owner Mobile Number</label>
+                                <input type="tel" id="admin-phone-input" placeholder="9778197726 അല്ലെങ്കിൽ 7012253516" 
+                                    class="w-full px-4 py-3.5 rounded-xl bg-[#0b0f19] border border-slate-700 focus:border-indigo-500 outline-none font-bold text-white">
+                            </div>
+                            <button onclick="handleAdminLogin()" 
+                                class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-indigo-600/20 transition active:scale-95">
+                                Master Dashboard തുറക്കുക <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleAdminLogin() {
+            const phone = document.getElementById('admin-phone-input').value.trim();
+            if (AGENCY.exemptPhones.includes(phone)) {
+                localStorage.setItem('sf_admin_logged', phone);
+                session.mode = 'agency_dashboard';
+                render();
+            } else {
+                alert("അഡ്മിൻ നമ്പർ തെറ്റാണ്! 9778197726 അല്ലെങ്കിൽ 7012253516 നൽകുക.");
+            }
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem('sf_admin_logged');
+            session.mode = 'agency_login';
+            render();
+        }
+
+        // ==========================================
+        // 2. AGENCY MASTER DASHBOARD (Shows All Client Details, Active Status, Direct Product Add)
+        // ==========================================
+        function renderAgencyDashboard() {
+            const activeStores = db.stores.filter(s => new Date(s.expiryDate) >= new Date()).length;
+            const expiredStores = db.stores.length - activeStores;
+
+            return `
+                <header class="bg-[#131929] border-b border-slate-800 sticky top-0 z-30">
+                    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center font-extrabold text-white">
+                                MA
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h1 class="font-extrabold text-sm text-white">MY BOSS: ${AGENCY.ownerName}</h1>
+                                    <span class="bg-emerald-500/20 text-emerald-400 text-[10px] px-2 py-0.5 rounded-full font-bold">FREE FOREVER</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400">Website & Mobile App Agency</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openAgencyQrSettings()" class="bg-slate-800 hover:bg-slate-700 text-amber-400 px-3 py-2 rounded-xl text-xs font-bold border border-slate-700">
+                                <i class="fas fa-qrcode mr-1"></i> എന്റെ QR/UPI
+                            </button>
+                            <button onclick="logoutAdmin()" class="bg-slate-800 text-slate-400 hover:text-white p-2 rounded-xl">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </header>
+
+                <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-1 space-y-6">
+                    <!-- Overview Metrics -->
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="bg-[#131929] p-4 rounded-2xl border border-slate-800">
+                            <p class="text-[11px] text-slate-400 font-semibold">ആകെ ക്ലയന്റുകൾ</p>
+                            <p class="text-2xl font-extrabold text-white mt-1">${db.stores.length}</p>
+                        </div>
+                        <div class="bg-[#131929] p-4 rounded-2xl border border-slate-800">
+                            <p class="text-[11px] text-slate-400 font-semibold">Active / Online</p>
+                            <p class="text-2xl font-extrabold text-emerald-400 mt-1">${activeStores}</p>
+                        </div>
+                        <div class="bg-[#131929] p-4 rounded-2xl border border-slate-800">
+                            <p class="text-[11px] text-slate-400 font-semibold">Expired / Locked</p>
+                            <p class="text-2xl font-extrabold text-red-400 mt-1">${expiredStores}</p>
+                        </div>
+                    </div>
+
+                    <!-- Create New Client CTA -->
+                    <button onclick="openCreateStoreModal()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white p-4 rounded-2xl shadow-lg shadow-indigo-600/20 flex items-center justify-between transition active:scale-[0.99]">
+                        <div class="text-left">
+                            <p class="text-xs text-indigo-200 font-bold">ഒരു ഡെമോയും ഇല്ല • 1st Month Free Trial</p>
+                            <p class="text-base font-extrabold mt-0.5">+ പുതിയ ക്ലയന്റ് വെബ്സൈറ്റ് & ആപ്പ് നിർമ്മിക്കുക</p>
+                        </div>
+                        <div class="w-11 h-11 bg-white/20 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </button>
+
+                    <!-- Agency QR Alert -->
+                    ${!db.agencySettings.qrImage ? `
+                        <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-center justify-between gap-3">
+                            <div class="text-xs text-amber-200">
+                                <p class="font-bold text-amber-400"><i class="fas fa-qrcode mr-1"></i> നിങ്ങളുടെ പേയ്‌മെന്റ് QR കോഡ് ചേർക്കുക</p>
+                                <p class="mt-0.5 text-slate-300">ക്ലയന്റുകൾ പ്രതിമാസ റീചാർജ് ചെയ്യുമ്പോൾ കാണിക്കേണ്ട നിങ്ങളുടെ QR കോഡ് ഗാലറിയിൽ നിന്ന് അപ്‌ലോഡ് ചെയ്യുക.</p>
+                            </div>
+                            <button onclick="openAgencyQrSettings()" class="bg-amber-500 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap">
+                                QR ചേർക്കുക
+                            </button>
+                        </div>
+                    ` : ''}
+
+                    <!-- Client Stores Full Details List -->
+                    <div>
+                        <h2 class="text-base font-extrabold text-white mb-3">എല്ലാ ക്ലയന്റ് വെബ്സൈറ്റുകളും & ഡീറ്റെയിൽസും (${db.stores.length})</h2>
+                        ${db.stores.length === 0 ? `
+                            <div class="bg-[#131929] rounded-3xl p-10 text-center border border-dashed border-slate-700">
+                                <i class="fas fa-store text-3xl text-indigo-400 mb-3"></i>
+                                <h3 class="text-base font-bold text-white">നിലവിൽ വെബ്സൈറ്റുകൾ ഒന്നും നിർമ്മിച്ചിട്ടില്ല</h3>
+                                <p class="text-xs text-slate-400 max-w-sm mx-auto mt-1">മുകളിലുള്ള ബട്ടൺ അമർത്തി കസ്റ്റമറുടെ പേര്, ലോഗോ, ഫേവിക്കോൺ, QR കോഡ്, സ്റ്റാഫ്/ഡെലിവറി നമ്പറുകൾ എന്നിവ നൽകി ആദ്യത്തെ വെബ്സൈറ്റ് നിർമ്മിക്കൂ.</p>
+                            </div>
+                        ` : `
+                            <div class="space-y-4">
+                                ${db.stores.map(store => renderAgencyStoreCard(store)).join('')}
+                            </div>
+                        `}
+                    </div>
+                </main>
+            `;
+        }
+
+        function renderAgencyStoreCard(store) {
+            const daysLeft = Math.ceil((new Date(store.expiryDate) - new Date()) / (1000 * 60 * 60 * 24));
+            const isExpired = daysLeft < 0;
+            const prodCount = db.products.filter(p => p.storeId === store.id).length;
+            const orderCount = db.orders.filter(o => o.storeId === store.id).length;
+
+            return `
+                <div class="bg-[#131929] rounded-2xl p-5 border ${isExpired ? 'border-red-500/40' : 'border-slate-800'} shadow-lg space-y-4">
+                    <!-- Top Row -->
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center space-x-3.5">
+                            <img src="${store.logoUrl || 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png'}" 
+                                 class="w-14 h-14 rounded-2xl object-contain bg-white p-1 border border-slate-700">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="font-extrabold text-white text-base">${store.storeName}</h3>
+                                    ${isExpired 
+                                        ? `<span class="px-2.5 py-0.5 bg-red-500/20 text-red-400 text-[10px] font-extrabold rounded-full border border-red-500/30">● Inactive / Locked</span>`
+                                        : `<span class="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold rounded-full border border-emerald-500/30">● Active (${daysLeft} ദിവസം ബാക്കി)</span>`
+                                    }
+                                </div>
+                                <p class="text-xs text-slate-300 mt-1"><i class="fas fa-user text-indigo-400 mr-1"></i> ${store.ownerName} • ${store.ownerPhone}</p>
+                                <p class="text-[11px] text-slate-400"><i class="fas fa-envelope mr-1"></i> ${store.ownerEmail}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="openEditStoreModal('${store.id}')" title="Edit Store" class="p-2 text-slate-300 hover:text-white bg-slate-800 rounded-xl">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="deleteStore('${store.id}')" title="Delete" class="p-2 text-slate-400 hover:text-red-400 bg-slate-800 rounded-xl">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Complete Client Details Grid -->
+                    <div class="bg-[#0b0f19] p-3.5 rounded-xl border border-slate-800/90 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-[11px]">
+                        <div>
+                            <span class="text-slate-500 block">Plan & Expiry</span>
+                            <strong class="text-indigo-400">${store.plan}</strong>
+                            <span class="block text-slate-400">Exp: ${store.expiryDate}</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">Products & Orders</span>
+                            <strong class="text-white">${prodCount} Products</strong>
+                            <span class="block text-emerald-400">${orderCount} Orders</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">Staff & Delivery</span>
+                            <span class="text-slate-300 block">Staff: ${store.staffPhone || 'None'}</span>
+                            <span class="text-slate-300 block">Del: ${store.deliveryPhone || 'None'}</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">Mobile Apps</span>
+                            <span class="text-emerald-400 block">${store.androidEnabled ? '✓ Android (Free)' : '✗ Android'}</span>
+                            <span class="text-amber-400 block">${store.iosEnabled ? '✓ iOS (₹1,200/mo)' : '✗ iOS'}</span>
+                        </div>
+                    </div>
+
+                    <!-- Agency Actions (Direct Product Add, Copy Blue Link, WhatsApp Share, Open Store, Extend) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <button onclick="openAddProductModal('${store.id}')" class="bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fas fa-plus-circle"></i> പ്രൊഡക്റ്റ് ചേർക്കുക
+                        </button>
+                        <button onclick="shareCleanWhatsApp('${store.id}')" class="bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fab fa-whatsapp text-sm"></i> WhatsApp ലിങ്ക്
+                        </button>
+                        <button onclick="copyCleanLink('${store.id}')" class="bg-slate-800 hover:bg-slate-700 text-white py-2.5 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fas fa-link text-indigo-400"></i> ലിങ്ക് കോപ്പി
+                        </button>
+                        <button onclick="openClientLive('${store.id}')" class="bg-slate-800 hover:bg-slate-700 text-indigo-300 py-2.5 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fas fa-external-link-alt"></i> വെബ്സൈറ്റ്
+                        </button>
+                        <button onclick="extendDays('${store.id}', 30)" class="col-span-2 sm:col-span-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 py-2.5 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fas fa-calendar-plus"></i> +30 ദിവസം
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // AGENCY QR & UPI SETTINGS MODAL
+        // ==========================================
+        function openAgencyQrSettings() {
+            const modalHtml = `
+                <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div class="bg-[#131929] border border-slate-700 w-full max-w-md rounded-3xl p-6 text-white shadow-2xl">
+                        <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+                            <h3 class="text-base font-extrabold">എന്റെ പേയ്‌മെന്റ് QR & UPI (Agency Recharge)</h3>
+                            <button onclick="closeModal()" class="text-slate-400"><i class="fas fa-times"></i></button>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2">ക്ലയന്റുകൾ പ്രതിമാസ പ്ലാൻ പുതുക്കുമ്പോൾ പണം അയക്കേണ്ട നിങ്ങളുടെ QR കോഡും UPI ID-യും ഇവിടെ സെറ്റ് ചെയ്യുക.</p>
+                        
+                        <div class="mt-4 space-y-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-300">നിങ്ങളുടെ UPI ID</label>
+                                <input type="text" id="ag-upi" value="${db.agencySettings.upiId}" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-slate-700 text-sm font-bold text-white">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-300 block mb-1.5">ഗാലറിയിൽ നിന്ന് QR Code ഫോട്ടോ തിരഞ്ഞെടുക്കുക</label>
+                                <input type="file" accept="image/*" onchange="handleSingleImageUpload(this, 'ag-qr-hidden', 'ag-qr-preview')" 
+                                    class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white">
+                                <input type="hidden" id="ag-qr-hidden" value="${db.agencySettings.qrImage}">
+                                <img id="ag-qr-preview" src="${db.agencySettings.qrImage}" class="mt-3 w-40 h-40 object-contain rounded-2xl bg-white p-2 mx-auto ${db.agencySettings.qrImage ? '' : 'hidden'}">
+                            </div>
+                            <button onclick="saveAgencyQr()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 rounded-xl">
+                                QR & UPI സേവ് ചെയ്യുക
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-root').innerHTML = modalHtml;
+        }
+
+        function saveAgencyQr() {
+            db.agencySettings.upiId = document.getElementById('ag-upi').value.trim();
+            db.agencySettings.qrImage = document.getElementById('ag-qr-hidden').value;
+            saveDB();
+            closeModal();
+            render();
+            alert("നിങ്ങളുടെ പേയ്‌മെന്റ് QR കോഡും UPI ID-യും സേവ് ചെയ്തു!");
+        }
+
+        // ==========================================
+        // CREATE / EDIT STORE MODAL (A-to-Z Setup)
+        // ==========================================
+        function openCreateStoreModal(editStore = null) {
+            const isEdit = !!editStore;
+            const defaultExp = new Date();
+            defaultExp.setDate(defaultExp.getDate() + 30); // 1st Month Free Trial
+            const expiryVal = editStore ? editStore.expiryDate : defaultExp.toISOString().split('T')[0];
+
+            const modalHtml = `
+                <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+                    <div class="bg-[#131929] border border-slate-700 text-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-6 max-h-[92vh] overflow-y-auto shadow-2xl">
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-800 sticky top-0 bg-[#131929] z-10">
+                            <div>
+                                <h2 class="text-lg font-extrabold">${isEdit ? 'വെബ്സൈറ്റ്/ആപ്പ് എഡിറ്റ് ചെയ്യുക' : 'പുതിയ ക്ലയന്റ് വെബ്സൈറ്റ് & ആപ്പ്'}</h2>
+                                <p class="text-xs text-emerald-400 font-semibold">1st Month Free Trial (30 Days) • Zero Demo</p>
+                            </div>
+                            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+
+                        <form onsubmit="saveStoreForm(event, '${editStore ? editStore.id : ''}')" class="mt-4 space-y-4">
+                            <!-- 1. Store & Owner -->
+                            <div class="bg-[#0b0f19] p-4 rounded-2xl border border-slate-800 space-y-3">
+                                <p class="text-xs font-extrabold text-indigo-400 uppercase">1. കടയുടെയും ഉടമയുടെയും വിവരങ്ങൾ</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="text-xs font-bold text-slate-300">കടയുടെ പേര് (Store Name) *</label>
+                                        <input type="text" id="f-storeName" required value="${editStore ? editStore.storeName : ''}" placeholder="ഉദാ: CM Stores"
+                                            class="w-full mt-1 px-3 py-2.5 rounded-xl bg-[#131929] border border-slate-700 text-sm font-semibold">
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-bold text-slate-300">ഉടമയുടെ പേര് (Owner Name) *</label>
+                                        <input type="text" id="f-ownerName" required value="${editStore ? editStore.ownerName : ''}" placeholder="ഉദാ: റിയാസ്"
+                                            class="w-full mt-1 px-3 py-2.5 rounded-xl bg-[#131929] border border-slate-700 text-sm font-semibold">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="text-xs font-bold text-slate-300">ഉടമയുടെ ഫോൺ (WhatsApp) *</label>
+                                        <input type="tel" id="f-ownerPhone" required value="${editStore ? editStore.ownerPhone : ''}" placeholder="10 അക്ക നമ്പർ"
+                                            class="w-full mt-1 px-3 py-2.5 rounded-xl bg-[#131929] border border-slate-700 text-sm font-semibold">
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-bold text-slate-300">ഉടമയുടെ ഇമെയിൽ *</label>
+                                        <input type="email" id="f-ownerEmail" required value="${editStore ? editStore.ownerEmail : ''}" placeholder="owner@gmail.com"
+                                            class="w-full mt-1 px-3 py-2.5 rounded-xl bg-[#131929] border border-slate-700 text-sm font-semibold">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-300">സ്ഥലം / വിലാസം (Address)</label>
+                                    <input type="text" id="f-address" value="${editStore ? editStore.address : ''}" placeholder="നെല്ലിക്കുഴി, കോതമംഗലം"
+                                        class="w-full mt-1 px-3 py-2.5 rounded-xl bg-[#131929] border border-slate-700 text-sm">
+                                </div>
+                            </div>
+
+                            <!-- 2. Direct Gallery Uploads (Logo, Favicon, Splash Logo) -->
+                            <div class="bg-[#0b0f19] p-4 rounded-2xl border border-slate-800 space-y-3">
+                                <p class="text-xs font-extrabold text-indigo-400 uppercase">2. ലോഗോ, ഫേവിക്കോൺ & സ്പ്ലാഷ് സ്ക്രീൻ (ഗാലറിയിൽ നിന്ന്)</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div class="bg-[#131929] p-3 rounded-xl border border-slate-800">
+                                        <label class="text-[11px] font-bold text-slate-300 block mb-1">Store Logo</label>
+                                        <input type="file" accept="image/*" onchange="handleSingleImageUpload(this, 'f-logoUrl', 'prev-logo')" class="w-full text-[10px] text-slate-400">
+                                        <input type="hidden" id="f-logoUrl" value="${editStore ? editStore.logoUrl : ''}">
+                                        <img id="prev-logo" src="${editStore ? editStore.logoUrl : ''}" class="mt-2 w-12 h-12 rounded-lg object-contain bg-white p-1 ${editStore && editStore.logoUrl ? '' : 'hidden'}">
+                                    </div>
+                                    <div class="bg-[#131929] p-3 rounded-xl border border-slate-800">
+                                        <label class="text-[11px] font-bold text-slate-300 block mb-1">Favicon Icon</label>
+                                        <input type="file" accept="image/*" onchange="handleSingleImageUpload(this, 'f-faviconUrl', 'prev-fav')" class="w-full text-[10px] text-slate-400">
+                                        <input type="hidden" id="f-faviconUrl" value="${editStore ? editStore.faviconUrl : ''}">
+                                        <img id="prev-fav" src="${editStore ? editStore.faviconUrl : ''}" class="mt-2 w-12 h-12 rounded-lg object-contain bg-white p-1 ${editStore && editStore.faviconUrl ? '' : 'hidden'}">
+                                    </div>
+                                    <div class="bg-[#131929] p-3 rounded-xl border border-slate-800">
+                                        <label class="text-[11px] font-bold text-slate-300 block mb-1">Splash Screen Logo</label>
+                                        <input type="file" accept="image/*" onchange="handleSingleImageUpload(this, 'f-splashLogoUrl', 'prev-splash')" class="w-full text-[10px] text-slate-400">
+                                        <input type="hidden" id="f-splashLogoUrl" value="${editStore ? editStore.splashLogoUrl : ''}">
+                                        <img id="prev-splash" src="${editStore ? editStore.splashLogoUrl : ''}" class="mt-2 w-12 h-12 rounded-lg object-contain bg-white p-1 ${editStore && editStore.splashLogoUrl ? '' : 'hidden'}">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-300">ബ്രാൻഡ് തീം കളർ (Theme Color)</label>
+                                    <input type="color" id="f-themeColor" value="${editStore ? editStore.themeColor : '#16a34a'}" class="w-full mt-1 h-10 rounded-xl bg-[#131929] border border-slate-700 cursor-pointer">
+                                </div>
+                            </div>
+
+                            <!-- 3. Client's Own Payment QR & UPI -->
+                            <div class="bg-[#0b0f19] p-4 rounded-2xl border border-slate-800 space-y-3">
+                                <p class="text-xs font-extrabold text-indigo-400 uppercase">3. ക്ലയന്റിന്റെ പേയ്‌മെന്റ് QR കോഡും UPI ID-യും</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                                    <div>
+                                        <label class="text-xs font-bold text-slate-300">ക്ലയന്റിന്റെ UPI ID</label>
+                                        <input type="text" id="f-upiId" value="${editStore ? editStore.upiId : ''}" placeholder="shop@okicici"
+                                            class="w-full mt-1 px-3 py-2.5 rounded-xl bg-[#131929] border border-slate-700 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-bold text-slate-300 block mb-1">ക്ലയന്റിന്റെ QR Code (ഗാലറി)</label>
+                                        <input type="file" accept="image/*" onchange="handleSingleImageUpload(this, 'f-clientQr', 'prev-cqr')" class="w-full text-xs text-slate-400">
+                                        <input type="hidden" id="f-clientQr" value="${editStore ? editStore.clientQr : ''}">
+                                        <img id="prev-cqr" src="${editStore ? editStore.clientQr : ''}" class="mt-2 w-16 h-16 object-contain bg-white p-1 rounded-lg ${editStore && editStore.clientQr ? '' : 'hidden'}">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4. Staff & Delivery Boy -->
+                            <div class="bg-[#0b0f19] p-4 rounded-2xl border border-slate-800 space-y-3">
+                                <p class="text-xs font-extrabold text-indigo-400 uppercase">4. സ്റ്റാഫ് & ഡെലിവറി ബോയ് വിവരങ്ങൾ</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <input type="tel" id="f-staffPhone" value="${editStore ? editStore.staffPhone : ''}" placeholder="സ്റ്റാഫിന്റെ ഫോൺ നമ്പർ" class="px-3 py-2.5 rounded-xl bg-[#131929] border border-slate-700 text-sm">
+                                    <input type="email" id="f-staffEmail" value="${editStore ? editStore.staffEmail : ''}" placeholder="സ്റ്റാഫിന്റെ ഇമെയിൽ" class="px-3 py-2.5 rounded-xl bg-[#131929] border border-slate-700 text-sm">
+                                    <input type="tel" id="f-deliveryPhone" value="${editStore ? editStore.deliveryPhone : ''}" placeholder="ഡെലിവറി ബോയ് ഫോൺ നമ്പർ" class="px-3 py-2.5 rounded-xl bg-[#131929] border border-slate-700 text-sm">
+                                    <input type="email" id="f-deliveryEmail" value="${editStore ? editStore.deliveryEmail : ''}" placeholder="ഡെലിവറി ബോയ് ഇമെയിൽ" class="px-3 py-2.5 rounded-xl bg-[#131929] border border-slate-700 text-sm">
+                                </div>
+                            </div>
+
+                            <!-- 5. Mobile App Builder (Android Free & iOS ₹1,200/month) -->
+                            <div class="bg-[#0b0f19] p-4 rounded-2xl border border-slate-800 space-y-3">
+                                <p class="text-xs font-extrabold text-indigo-400 uppercase">5. Android & iOS ആപ്പ് ബിൽഡർ സെറ്റപ്പ്</p>
+                                <label class="flex items-center justify-between p-3 bg-[#131929] rounded-xl border border-slate-800 cursor-pointer">
+                                    <div class="flex items-center gap-2.5">
+                                        <i class="fab fa-android text-emerald-400 text-xl"></i>
+                                        <div>
+                                            <p class="text-xs font-bold text-white">Android App Build</p>
+                                            <p class="text-[11px] text-emerald-400">ക്ലയന്റുകൾക്ക് 100% സൗജന്യം (Free)</p>
+                                        </div>
+                                    </div>
+                                    <input type="checkbox" id="f-androidEnabled" ${!editStore || editStore.androidEnabled ? 'checked' : ''} class="w-5 h-5 accent-emerald-500">
+                                </label>
+                                <label class="flex items-center justify-between p-3 bg-[#131929] rounded-xl border border-slate-800 cursor-pointer">
+                                    <div class="flex items-center gap-2.5">
+                                        <i class="fab fa-apple text-white text-xl"></i>
+                                        <div>
+                                            <p class="text-xs font-bold text-white">iOS App Build (iPhone/iPad)</p>
+                                            <p class="text-[11px] text-amber-400">₹1,200 / മാസം (മറ്റുള്ളിടത്ത് ₹8,000+)</p>
+                                        </div>
+                                    </div>
+                                    <input type="checkbox" id="f-iosEnabled" ${editStore && editStore.iosEnabled ? 'checked' : ''} class="w-5 h-5 accent-indigo-500">
+                                </label>
+                            </div>
+
+                            <!-- 6. Website Plan & 1st Month Free Trial -->
+                            <div class="bg-amber-500/10 p-4 rounded-2xl border border-amber-500/30 space-y-3">
+                                <p class="text-xs font-extrabold text-amber-400 uppercase">6. വെബ്സൈറ്റ് പ്ലാൻ & ഫ്രീ ട്രയൽ</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="text-xs font-bold text-slate-300">പ്രതിമാസ പ്ലാൻ</label>
+                                        <select id="f-plan" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-[#131929] border border-slate-700 text-sm font-semibold">
+                                            <option value="Starter (₹150/month)" ${editStore && editStore.plan.includes('150') ? 'selected' : ''}>Starter - ₹150 / മാസം</option>
+                                            <option value="Pro Enterprise (₹1,300/month)" ${editStore && editStore.plan.includes('1,300') ? 'selected' : ''}>Pro Enterprise - ₹1,300 / മാസം</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-bold text-slate-300">കാലാവധി തീയതി (1st Month Free)</label>
+                                        <input type="date" id="f-expiryDate" required value="${expiryVal}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-[#131929] border border-slate-700 text-sm font-semibold">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold py-3.5 rounded-xl shadow-lg">
+                                ${isEdit ? 'മാറ്റങ്ങൾ സേവ് ചെയ്യുക' : 'വെബ്സൈറ്റ് നിർമ്മിച്ച് WhatsApp ലിങ്ക് അയക്കുക'}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-root').innerHTML = modalHtml;
+        }
+
+        function saveStoreForm(e, editId) {
+            e.preventDefault();
+            const storeObj = {
+                id: editId || 'st' + Math.floor(1000 + Math.random() * 9000),
+                storeName: document.getElementById('f-storeName').value.trim(),
+                ownerName: document.getElementById('f-ownerName').value.trim(),
+                ownerPhone: document.getElementById('f-ownerPhone').value.trim(),
+                ownerEmail: document.getElementById('f-ownerEmail').value.trim(),
+                address: document.getElementById('f-address').value.trim(),
+                logoUrl: document.getElementById('f-logoUrl').value,
+                faviconUrl: document.getElementById('f-faviconUrl').value,
+                splashLogoUrl: document.getElementById('f-splashLogoUrl').value,
+                themeColor: document.getElementById('f-themeColor').value,
+                upiId: document.getElementById('f-upiId').value.trim(),
+                clientQr: document.getElementById('f-clientQr').value,
+                staffPhone: document.getElementById('f-staffPhone').value.trim(),
+                staffEmail: document.getElementById('f-staffEmail').value.trim(),
+                deliveryPhone: document.getElementById('f-deliveryPhone').value.trim(),
+                deliveryEmail: document.getElementById('f-deliveryEmail').value.trim(),
+                androidEnabled: document.getElementById('f-androidEnabled').checked,
+                iosEnabled: document.getElementById('f-iosEnabled').checked,
+                iosPaid: editId ? (db.stores.find(s=>s.id===editId)?.iosPaid || false) : false,
+                plan: document.getElementById('f-plan').value,
+                expiryDate: document.getElementById('f-expiryDate').value
+            };
+
+            if (editId) {
+                const idx = db.stores.findIndex(s => s.id === editId);
+                if (idx !== -1) db.stores[idx] = storeObj;
+            } else {
+                db.stores.unshift(storeObj);
+            }
+            saveDB();
+            closeModal();
+            render();
+
+            if (!editId) {
+                setTimeout(() => shareCleanWhatsApp(storeObj.id), 300);
+            }
+        }
+
+        function openEditStoreModal(id) {
+            const st = db.stores.find(s => s.id === id);
+            if (st) openCreateStoreModal(st);
+        }
+
+        function deleteStore(id) {
+            if (confirm("ഈ വെബ്സൈറ്റ് ഡിലീറ്റ് ചെയ്യണോ?")) {
+                db.stores = db.stores.filter(s => s.id !== id);
+                saveDB();
+                render();
+            }
+        }
+
+        function extendDays(id, days) {
+            const st = db.stores.find(s => s.id === id);
+            if (!st) return;
+            const cur = new Date(st.expiryDate);
+            const base = cur > new Date() ? cur : new Date();
+            base.setDate(base.getDate() + days);
+            st.expiryDate = base.toISOString().split('T')[0];
+            saveDB();
+            render();
+            alert(`${st.storeName} കാലാവധി ${days} ദിവസം നീട്ടി!`);
+        }
+
+        function copyCleanLink(id) {
+            const link = getCleanStoreUrl(id);
+            navigator.clipboard.writeText(link).then(() => {
+                alert("ക്ലിക്ക് ചെയ്യാവുന്ന നീല ലിങ്ക് കോപ്പി ചെയ്തു:\n" + link);
+            });
+        }
+
+        function shareCleanWhatsApp(id) {
+            const st = db.stores.find(s => s.id === id);
+            const cleanLink = getCleanStoreUrl(id);
+            const text = `നമസ്കാരം *${st.ownerName}*,\n\nനിങ്ങളുടെ *${st.storeName}* എന്ന സ്ഥാപനത്തിന്റെ പുതിയ വെബ്സൈറ്റ് തയ്യാറായിട്ടുണ്ട്! 🎉\n\n🎁 *ആദ്യത്തെ 1 മാസം സൗജന്യ ട്രയൽ (Free Trial)* ആക്ടീവ് ആണ്.\n\nതാഴെ കാണുന്ന നീല ലിങ്കിൽ തൊട്ട് നിങ്ങളുടെ വെബ്സൈറ്റ് തുറക്കാം:\n\n${cleanLink}\n\n*(വെബ്സൈറ്റ് തുറന്ന ശേഷം Staff Login-ൽ നിങ്ങളുടെ നമ്പർ നൽകിയാൽ ഉൽപ്പന്നങ്ങൾ ആഡ് ചെയ്യാനും ഓർഡറുകൾ നിയന്ത്രിക്കാനും സാധിക്കും).*`;
+            window.open(`https://wa.me/91${st.ownerPhone.replace(/\D/g,'')}?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function openClientLive(id) {
+            const st = db.stores.find(s => s.id === id);
+            if (st) {
+                session.mode = 'client_store';
+                session.currentStore = st;
+                session.storeRole = 'customer';
+                setFavicon(st.faviconUrl || st.logoUrl);
+                triggerSplashScreen(st);
+            }
+        }
+
+        // ==========================================
+        // A-TO-Z NEW PRODUCT MODAL (Used by Both Agency Owner & Client Store Owner/Staff)
+        // ==========================================
+        function openAddProductModal(targetStoreId = null) {
+            const storeId = targetStoreId || session.currentStore.id;
+            session.tempProductImages = [];
+
+            const modalHtml = `
+                <div class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+                    <div class="bg-[#131929] border border-slate-700 text-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-6 max-h-[92vh] overflow-y-auto shadow-2xl">
+                        <div class="flex justify-between items-center pb-3 border-b border-slate-800 sticky top-0 bg-[#131929] z-10">
+                            <h3 class="text-base font-extrabold">New Product (A-to-Z Setup)</h3>
+                            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center"><i class="fas fa-times"></i></button>
+                        </div>
+
+                        <form onsubmit="saveNewProduct(event, '${storeId}')" class="mt-4 space-y-4">
+                            <!-- Pictures (Up to 6) -->
+                            <div>
+                                <label class="text-xs font-bold text-slate-300 block mb-1.5">Pictures (Up to 6 photos • First is Cover)</label>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <label class="w-16 h-16 rounded-xl border border-dashed border-indigo-500/60 bg-indigo-500/10 flex flex-col items-center justify-center text-indigo-400 cursor-pointer hover:bg-indigo-500/20">
+                                        <i class="fas fa-camera text-base"></i>
+                                        <span class="text-[10px] font-bold mt-1">+ Add</span>
+                                        <input type="file" accept="image/*" multiple onchange="handleMultiProductImages(this)" class="hidden">
+                                    </label>
+                                    <div id="prod-img-grid" class="flex gap-2 flex-wrap"></div>
+                                </div>
+                            </div>
+
+                            <!-- Basic Details -->
+                            <div>
+                                <label class="text-xs font-bold text-slate-300">Product Name *</label>
+                                <input type="text" id="np-name" required placeholder="ഉൽപ്പന്നത്തിന്റെ പേര്" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-slate-700 text-sm">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="text-xs font-bold text-slate-300">Category</label>
+                                    <input type="text" id="np-category" placeholder="ഉദാ: Electronics / Fashion" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-slate-700 text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-300">Unit</label>
+                                    <select id="np-unit" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-slate-700 text-sm">
+                                        <option value="Pieces">Pieces</option>
+                                        <option value="Kg">Kg</option>
+                                        <option value="Litre">Litre</option>
+                                        <option value="Box">Box</option>
+                                        <option value="Pack">Pack</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Summary & Description + Write with AI -->
+                            <div>
+                                <label class="text-xs font-bold text-slate-300">Summary</label>
+                                <input type="text" id="np-summary" placeholder="ചെറിയ വിവരണം (Short highlight)" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-slate-700 text-sm">
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center">
+                                    <label class="text-xs font-bold text-slate-300">Description</label>
+                                    <button type="button" onclick="autoWriteProductDesc()" class="text-[11px] bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 px-2.5 py-1 rounded-lg font-bold">
+                                        <i class="fas fa-magic mr-1"></i> Write with AI
+                                    </button>
+                                </div>
+                                <textarea id="np-desc" rows="2" placeholder="ഉൽപ്പന്നത്തിന്റെ പൂർണ്ണ വിവരങ്ങൾ..." class="w-full mt-1.5 px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-slate-700 text-sm"></textarea>
+                            </div>
+
+                            <!-- Price (Sale Price & MRP) -->
+                            <div class="bg-[#0b0f19] p-3.5 rounded-2xl border border-slate-800 space-y-2.5">
+                                <p class="text-xs font-extrabold text-indigo-400">Price Details</p>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="text-[11px] font-bold text-slate-400">Sale Price (₹) *</label>
+                                        <input type="number" id="np-salePrice" required placeholder="499" class="w-full mt-1 px-3 py-2 rounded-xl bg-[#131929] border border-slate-700 text-sm font-bold">
+                                    </div>
+                                    <div>
+                                        <label class="text-[11px] font-bold text-slate-400">MRP (₹)</label>
+                                        <input type="number" id="np-mrp" placeholder="699" class="w-full mt-1 px-3 py-2 rounded-xl bg-[#131929] border border-slate-700 text-sm">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Variants -->
+                            <div class="bg-[#0b0f19] p-3.5 rounded-2xl border border-slate-800 space-y-2">
+                                <label class="flex items-center justify-between cursor-pointer">
+                                    <div>
+                                        <p class="text-xs font-bold text-white">This product has variants</p>
+                                        <p class="text-[11px] text-slate-400">Like size, color or material</p>
+                                    </div>
+                                    <input type="checkbox" id="np-hasVariants" onchange="document.getElementById('variant-box').classList.toggle('hidden')" class="w-5 h-5 accent-indigo-500">
+                                </label>
+                                <div id="variant-box" class="hidden pt-2">
+                                    <input type="text" id="np-variants" placeholder="ഉദാ: S, M, L, XL അല്ലെങ്കിൽ Red, Black" class="w-full px-3 py-2 rounded-xl bg-[#131929] border border-slate-700 text-xs">
+                                </div>
+                            </div>
+
+                            <!-- Stock Quantity (- / +) & Online Toggle -->
+                            <div class="bg-[#0b0f19] p-3.5 rounded-2xl border border-slate-800 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-white">Stock Quantity</span>
+                                    <div class="flex items-center gap-3 bg-[#131929] px-3 py-1.5 rounded-xl border border-slate-700">
+                                        <button type="button" onclick="adjustStockInput(-1)" class="text-slate-300 font-extrabold px-1">-</button>
+                                        <input type="number" id="np-stock" value="10" class="w-12 text-center bg-transparent text-sm font-extrabold outline-none">
+                                        <button type="button" onclick="adjustStockInput(1)" class="text-slate-300 font-extrabold px-1">+</button>
+                                    </div>
+                                </div>
+                                <label class="flex items-center justify-between pt-2 border-t border-slate-800 cursor-pointer">
+                                    <div>
+                                        <p class="text-xs font-bold text-white">Online Visibility</p>
+                                        <p class="text-[11px] text-slate-400">Make this product visible to customers</p>
+                                    </div>
+                                    <input type="checkbox" id="np-online" checked class="w-5 h-5 accent-emerald-500">
+                                </label>
+                            </div>
+
+                            <!-- Other Details (Brand, Tax, Barcode, Warranty) -->
+                            <div class="bg-[#0b0f19] p-3.5 rounded-2xl border border-slate-800 space-y-2.5">
+                                <p class="text-xs font-extrabold text-slate-400">Other Details (Brand, Tax, Barcode, Warranty)</p>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <input type="text" id="np-brand" placeholder="Brand Name" class="px-3 py-2 rounded-xl bg-[#131929] border border-slate-700 text-xs">
+                                    <input type="text" id="np-warranty" placeholder="Warranty (ഉദാ: 1 Year)" class="px-3 py-2 rounded-xl bg-[#131929] border border-slate-700 text-xs">
+                                    <input type="text" id="np-tax" placeholder="Tax / GST % (ഉദാ: 18%)" class="px-3 py-2 rounded-xl bg-[#131929] border border-slate-700 text-xs">
+                                    <input type="text" id="np-barcode" placeholder="SKU / Barcode" class="px-3 py-2 rounded-xl bg-[#131929] border border-slate-700 text-xs">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold py-3.5 rounded-xl shadow-lg">
+                                Save Product
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-root').innerHTML = modalHtml;
+        }
+
+        function adjustStockInput(delta) {
+            const el = document.getElementById('np-stock');
+            const val = Math.max(0, (parseInt(el.value) || 0) + delta);
+            el.value = val;
+        }
+
+        function autoWriteProductDesc() {
+            const name = document.getElementById('np-name').value.trim() || "ഈ ഉൽപ്പന്നം";
+            const cat = document.getElementById('np-category').value.trim();
+            document.getElementById('np-summary').value = `മികച്ച ഗുണമേന്മയുള്ള ${name} - ആകർഷകമായ വിലയിൽ.`;
+            document.getElementById('np-desc').value = `${name}${cat ? ' (' + cat + ')' : ''} മികച്ച നിലവാരവും ദീർഘകാലം ഈടുനിൽക്കുന്നതുമാണ്. വേഗത്തിലുള്ള ഡെലിവറിയും വിശ്വസ്തമായ സേവനവും ഉറപ്പുനൽകുന്നു.`;
+        }
+
+        function saveNewProduct(e, storeId) {
+            e.preventDefault();
+            const prod = {
+                id: 'pr' + Date.now(),
+                storeId: storeId,
+                images: [...session.tempProductImages],
+                image: session.tempProductImages[0] || '',
+                name: document.getElementById('np-name').value.trim(),
+                category: document.getElementById('np-category').value.trim(),
+                unit: document.getElementById('np-unit').value,
+                summary: document.getElementById('np-summary').value.trim(),
+                description: document.getElementById('np-desc').value.trim(),
+                price: parseFloat(document.getElementById('np-salePrice').value),
+                mrp: parseFloat(document.getElementById('np-mrp').value) || 0,
+                variants: document.getElementById('np-hasVariants').checked ? document.getElementById('np-variants').value.trim() : '',
+                stock: parseInt(document.getElementById('np-stock').value) || 0,
+                online: document.getElementById('np-online').checked,
+                brand: document.getElementById('np-brand').value.trim(),
+                warranty: document.getElementById('np-warranty').value.trim(),
+                tax: document.getElementById('np-tax').value.trim(),
+                barcode: document.getElementById('np-barcode').value.trim()
+            };
+
+            db.products.unshift(prod);
+            saveDB();
+            closeModal();
+            render();
+            alert(`"${prod.name}" വിജയകരമായി ആഡ് ചെയ്തു!`);
+        }
+
+        // ==========================================
+        // 3. PUBLIC CLIENT STOREFRONT (Customer View + Dual WhatsApp)
+        // ==========================================
+        function renderPublicStorefront() {
+            const st = session.currentStore;
+            const daysLeft = Math.ceil((new Date(st.expiryDate) - new Date()) / (1000 * 60 * 60 * 24));
+            
+            // Subscription Lock Screen with Agency Owner's QR & UPI
+            if (daysLeft < 0) {
+                return `
+                    <div class="min-h-screen flex items-center justify-center p-4 bg-[#0b0f19] text-white">
+                        <div class="bg-[#131929] border border-slate-800 max-w-md w-full rounded-3xl p-7 text-center shadow-2xl">
+                            <div class="w-16 h-16 bg-red-500/20 text-red-400 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h2 class="text-xl font-extrabold">${st.storeName} - പ്ലാൻ കാലാവധി കഴിഞ്ഞു</h2>
+                            <p class="text-xs text-slate-400 mt-2">വെബ്സൈറ്റ് വീണ്ടും ഓൺലൈനിൽ ആകാൻ നിങ്ങളുടെ പ്രതിമാസ പ്ലാൻ (${st.plan}) താഴെ കാണുന്ന QR കോഡിലോ UPI-യിലോ റീചാർജ് ചെയ്യുക.</p>
+                            
+                            <div class="mt-5 p-4 bg-white text-slate-900 rounded-2xl">
+                                ${db.agencySettings.qrImage ? `<img src="${db.agencySettings.qrImage}" class="w-44 h-44 object-contain mx-auto mb-2">` : ''}
+                                <p class="text-xs font-extrabold">UPI ID: ${db.agencySettings.upiId}</p>
+                                <p class="text-[11px] text-slate-500 mt-1">പേയ്‌മെന്റ് ചെയ്ത ശേഷം സ്ക്രീൻഷോട്ട് WhatsApp അയക്കുക.</p>
+                            </div>
+
+                            <a href="https://wa.me/91${AGENCY.primarySupportPhone}?text=${encodeURIComponent('നമസ്കാരം, എന്റെ ' + st.storeName + ' വെബ്സൈറ്റ് പ്ലാൻ റീചാർജ് ചെയ്തിട്ടുണ്ട്.')}" 
+                               target="_blank" class="mt-5 inline-flex items-center justify-center w-full bg-emerald-600 text-white font-bold py-3.5 rounded-xl text-sm">
+                                <i class="fab fa-whatsapp mr-2 text-lg"></i> പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് അയക്കുക
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const products = db.products.filter(p => p.storeId === st.id && p.online !== false);
+            const storeWaMsg = encodeURIComponent(`നമസ്കാരം ${st.storeName}, നിങ്ങളുടെ വെബ്സൈറ്റിലെ ഉൽപ്പന്നങ്ങളെക്കുറിച്ച് അറിയാൻ താല്പര്യമുണ്ട്.`);
+            const agencyLeadMsg = encodeURIComponent(`നമസ്കാരം, ഞാൻ ${st.storeName} വെബ്സൈറ്റ് കണ്ടു. എനിക്കും ഇതുപോലെ ഒരു വെബ്സൈറ്റ്/ആപ്പ് നിർമ്മിച്ചു തരുമോ?`);
+
+            return `
+                <!-- Store Header -->
+                <header style="background-color: ${st.themeColor};" class="text-white sticky top-0 z-30 shadow-md">
+                    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <img src="${st.logoUrl || 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png'}" class="w-10 h-10 rounded-xl bg-white p-0.5 object-contain">
+                            <div>
+                                <h1 class="font-extrabold text-base leading-tight">${st.storeName}</h1>
+                                <p class="text-[11px] text-white/85">${st.address || 'Online Store'}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="openTeamLoginModal()" class="bg-black/20 hover:bg-black/30 text-white px-3 py-1.5 rounded-xl text-xs font-bold">
+                                <i class="fas fa-user-shield mr-1"></i> Staff Login
+                            </button>
+                            <button onclick="openCartModal()" class="bg-white text-slate-900 px-3 py-1.5 rounded-xl text-xs font-extrabold shadow">
+                                <i class="fas fa-shopping-bag mr-1"></i> ${session.cart.length}
+                            </button>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Main Storefront -->
+                <main class="max-w-4xl mx-auto w-full px-4 py-5 flex-1">
+                    <!-- Search -->
+                    <div class="relative mb-5">
+                        <i class="fas fa-search absolute left-4 top-3.5 text-slate-400 text-sm"></i>
+                        <input type="text" id="cust-search" onkeyup="filterCustProducts()" placeholder="ഉൽപ്പന്നങ്ങൾ തിരയുക..." 
+                            class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-slate-200 text-sm focus:outline-none shadow-sm">
+                    </div>
+
+                    <!-- Products Grid (Zero Demo Data) -->
+                    ${products.length === 0 ? `
+                        <div class="bg-white rounded-3xl p-10 text-center border border-slate-200 shadow-sm">
+                            <i class="fas fa-box-open text-4xl text-slate-300 mb-3"></i>
+                            <h3 class="text-base font-extrabold text-slate-800">ഉൽപ്പന്നങ്ങൾ ഉടൻ ലഭ്യമാകും</h3>
+                            <p class="text-xs text-slate-500 mt-1">കടയുടമ ഉൽപ്പന്നങ്ങൾ ചേർത്താലുടൻ ഇവിടെ കാണാവുന്നതാണ്.</p>
+                        </div>
+                    ` : `
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                            ${products.map(p => {
+                                const discount = (p.mrp && p.mrp > p.price) ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+                                return `
+                                <div class="cust-prod bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col" data-name="${p.name.toLowerCase()}">
+                                    <div class="aspect-square bg-slate-100 relative">
+                                        <img src="${p.image || 'https://cdn-icons-png.flaticon.com/512/679/679821.png'}" class="w-full h-full object-cover">
+                                        ${discount > 0 ? `<span class="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] px-2 py-0.5 rounded-md font-extrabold">${discount}% OFF</span>` : ''}
+                                        ${p.stock <= 0 ? `<span class="absolute inset-0 bg-black/60 text-white flex items-center justify-center text-xs font-extrabold">Out of Stock</span>` : ''}
+                                    </div>
+                                    <div class="p-3.5 flex-1 flex flex-col justify-between">
+                                        <div>
+                                            ${p.brand ? `<p class="text-[10px] font-bold text-slate-400 uppercase">${p.brand}</p>` : ''}
+                                            <h3 class="font-bold text-slate-800 text-sm line-clamp-2">${p.name}</h3>
+                                            ${p.summary ? `<p class="text-[11px] text-slate-500 line-clamp-1 mt-0.5">${p.summary}</p>` : ''}
+                                            <div class="flex items-baseline gap-1.5 mt-1">
+                                                <span class="text-base font-extrabold text-slate-900">₹${p.price}</span>
+                                                ${p.mrp > p.price ? `<span class="text-xs text-slate-400 line-through">₹${p.mrp}</span>` : ''}
+                                                <span class="text-[10px] text-slate-400">/${p.unit || 'pc'}</span>
+                                            </div>
+                                            ${p.variants ? `<p class="text-[10px] text-indigo-600 font-semibold mt-0.5">Options: ${p.variants}</p>` : ''}
+                                        </div>
+                                        <button ${p.stock <= 0 ? 'disabled' : `onclick="addToCart('${p.id}')"`} style="background-color: ${p.stock <= 0 ? '#94a3b8' : st.themeColor};" 
+                                            class="mt-3 w-full py-2.5 text-white rounded-xl text-xs font-bold shadow-sm">
+                                            ${p.stock <= 0 ? 'സ്റ്റോക്കില്ല' : '+ കാർട്ടിലേക്ക് ചേർക്കുക'}
+                                        </button>
+                                    </div>
+                                </div>
+                            `}).join('')}
+                        </div>
+                    `}
+                </main>
+
+                <!-- Floating Dual WhatsApp Support Buttons -->
+                <div class="fixed bottom-4 right-4 z-40 flex flex-col gap-2.5 items-end">
+                    <a href="https://wa.me/91${st.ownerPhone.replace(/\D/g,'')}?text=${storeWaMsg}" target="_blank"
+                       class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-extrabold">
+                        <i class="fab fa-whatsapp text-base"></i> കടയുമായി സംസാരിക്കാം
+                    </a>
+                    <a href="https://wa.me/91${AGENCY.primarySupportPhone}?text=${agencyLeadMsg}" target="_blank"
+                       class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-full shadow-lg text-[11px] font-bold border border-slate-700">
+                        <i class="fas fa-globe text-indigo-400"></i> ഇതുപോലൊരു വെബ്സൈറ്റ് വേണോ?
+                    </a>
+                </div>
+
+                <!-- Footer -->
+                <footer class="bg-white border-t border-slate-200 py-6 px-4 text-center mt-10 pb-24">
+                    <p class="text-xs font-extrabold text-slate-800">${st.storeName}</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${st.ownerPhone} • ${st.ownerEmail}</p>
+                    ${localStorage.getItem('sf_admin_logged') ? `
+                        <button onclick="exitToAgency()" class="mt-3 text-xs text-indigo-600 font-bold underline">← തിരികെ Agency Dashboard-ലേക്ക്</button>
+                    ` : ''}
+                </footer>
+            `;
+        }
+
+        function filterCustProducts() {
+            const q = document.getElementById('cust-search').value.toLowerCase();
+            document.querySelectorAll('.cust-prod').forEach(el => {
+                el.style.display = el.dataset.name.includes(q) ? 'flex' : 'none';
+            });
+        }
+
+        // ==========================================
+        // 4. CLIENT ADMIN SUITE (Dark UI Dashboard, Orders, Catalogue, Invoice, App Builder)
+        // ==========================================
+        function renderClientAdminSuite() {
+            const st = session.currentStore;
+            const daysLeft = Math.ceil((new Date(st.expiryDate) - new Date()) / (1000 * 60 * 60 * 24));
+            const orders = db.orders.filter(o => o.storeId === st.id);
+            const products = db.products.filter(p => p.storeId === st.id);
+            const totalSales = orders.reduce((s, o) => s + o.total, 0);
+            const avgOrder = orders.length ? Math.round(totalSales / orders.length) : 0;
+
+            let contentHtml = '';
+
+            if (session.adminTab === 'home') {
+                const lowStockItems = products.filter(p => (p.stock || 0) <= 1);
+                contentHtml = `
+                    <div class="bg-[#131929] border border-slate-800 rounded-2xl p-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-sm font-extrabold text-white">Plan ends in ${daysLeft} days</h3>
+                                <p class="text-xs text-slate-400 mt-0.5">${st.plan} • നിങ്ങളുടെ ഉൽപ്പന്നങ്ങളും ഓർഡറുകളും സുരക്ഷിതമാണ്.</p>
+                            </div>
+                            <i class="fas fa-hourglass-half text-indigo-400"></i>
+                        </div>
+                        <div class="mt-3 flex gap-2">
+                            <button onclick="openClientRechargeModal()" class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-bold">
+                                Subscribe / Recharge
+                            </button>
+                            <button onclick="session.adminTab='menu'; render();" class="text-indigo-400 px-3 py-2 text-xs font-bold">
+                                App Builder →
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-sm font-extrabold text-white">Dashboard</h3>
+                            <span class="text-xs bg-[#131929] border border-slate-800 px-3 py-1 rounded-lg text-slate-300">Live Report</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-[#131929] border border-slate-800 p-4 rounded-2xl">
+                                <div class="flex justify-between text-slate-400 text-xs"><span>Customers</span><i class="fas fa-user text-indigo-400"></i></div>
+                                <p class="text-2xl font-extrabold text-white mt-2">${new Set(orders.map(o=>o.customerPhone)).size}</p>
+                            </div>
+                            <div class="bg-[#131929] border border-slate-800 p-4 rounded-2xl">
+                                <div class="flex justify-between text-slate-400 text-xs"><span>Orders</span><i class="fas fa-shopping-bag text-indigo-400"></i></div>
+                                <p class="text-2xl font-extrabold text-white mt-2">${orders.length}</p>
+                            </div>
+                            <div class="bg-[#131929] border border-slate-800 p-4 rounded-2xl">
+                                <div class="flex justify-between text-slate-400 text-xs"><span>Avg. order value</span><i class="fas fa-chart-bar text-indigo-400"></i></div>
+                                <p class="text-xl font-extrabold text-white mt-2">₹${avgOrder}</p>
+                            </div>
+                            <div class="bg-[#131929] border border-slate-800 p-4 rounded-2xl">
+                                <div class="flex justify-between text-slate-400 text-xs"><span>Total Sales</span><i class="fas fa-rupee-sign text-emerald-400"></i></div>
+                                <p class="text-xl font-extrabold text-emerald-400 mt-2">₹${totalSales}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#131929] border border-slate-800 rounded-2xl p-4">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-sm font-extrabold text-white">Low stock alerts</h3>
+                            <span class="text-xs text-amber-400 font-bold">${lowStockItems.length} items</span>
+                        </div>
+                        ${lowStockItems.length === 0 ? `<p class="text-xs text-slate-400">എല്ലാ ഉൽപ്പന്നങ്ങൾക്കും ആവശ്യത്തിന് സ്റ്റോക്ക് ഉണ്ട്.</p>` : `
+                            <div class="space-y-2.5">
+                                ${lowStockItems.map(item => `
+                                    <div class="flex items-center justify-between bg-[#0b0f19] p-3 rounded-xl border border-slate-800">
+                                        <div>
+                                            <p class="text-xs font-bold text-white">${item.name}</p>
+                                            <p class="text-[11px] ${item.stock <= 0 ? 'text-red-400' : 'text-amber-400'}">
+                                                ${item.stock <= 0 ? 'Out of stock (0)' : `Only ${item.stock} left`}
+                                            </p>
+                                        </div>
+                                        <button onclick="restockProduct('${item.id}')" class="px-3 py-1.5 bg-slate-800 hover:bg-indigo-600 text-white rounded-lg text-xs font-bold">
+                                            Restock +5
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `}
+                    </div>
+
+                    <a href="https://wa.me/91${AGENCY.primarySupportPhone}?text=${encodeURIComponent('നമസ്കാരം, എനിക്ക് ' + st.storeName + ' വെബ്സൈറ്റുമായി ബന്ധപ്പെട്ട് ഒരു സഹായം ആവശ്യമുണ്ട്.')}" 
+                       target="_blank" class="block bg-[#131929] border border-slate-800 rounded-2xl p-4 hover:border-indigo-500 transition">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-indigo-500/20 text-indigo-400 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">Help and support</h4>
+                                    <p class="text-xs text-slate-400">നേരിട്ട് WhatsApp സപ്പോർട്ടുമായി ബന്ധപ്പെടുക (${AGENCY.primarySupportPhone})</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right text-slate-500"></i>
+                        </div>
+                    </a>
+                `;
+            } else if (session.adminTab === 'orders') {
+                const filteredOrders = session.orderFilter === 'All' ? orders : orders.filter(o => o.status === session.orderFilter);
+                contentHtml = `
+                    <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
+                        ${['All', 'New', 'Confirmed', 'Shipment ready'].map(tab => `
+                            <button onclick="session.orderFilter='${tab}'; render();" 
+                                class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${session.orderFilter === tab ? 'bg-indigo-600 text-white' : 'bg-[#131929] text-slate-400 border border-slate-800'}">
+                                ${tab}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    ${filteredOrders.length === 0 ? `
+                        <div class="bg-[#131929] border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">
+                            ഈ വിഭാഗത്തിൽ ഓർഡറുകൾ ഒന്നും ഇല്ല.
+                        </div>
+                    ` : `
+                        <div class="space-y-3">
+                            ${filteredOrders.map(o => `
+                                <div class="bg-[#131929] border border-slate-800 rounded-2xl p-4 space-y-2.5">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs font-extrabold text-indigo-400">${o.id}</span>
+                                        <span class="text-sm font-extrabold text-white">₹${o.total}</span>
+                                    </div>
+                                    <p class="text-xs text-slate-300 font-bold">${o.customerName} • ${o.customerPhone}</p>
+                                    <p class="text-[11px] text-slate-400">${o.customerAddress}</p>
+                                    <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+                                        <span class="text-[11px] px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold">${o.status}</span>
+                                        <div class="flex gap-2">
+                                            ${o.status === 'New' ? `<button onclick="updateOrderStatus('${o.id}', 'Confirmed')" class="px-3 py-1 bg-indigo-600 text-white rounded-lg text-xs font-bold">✓ Confirm</button>` : ''}
+                                            ${o.status === 'Confirmed' ? `<button onclick="updateOrderStatus('${o.id}', 'Shipment ready')" class="px-3 py-1 bg-purple-600 text-white rounded-lg text-xs font-bold">Ready to Ship</button>` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `}
+                `;
+            } else if (session.adminTab === 'catalogue') {
+                contentHtml = `
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-base font-extrabold text-white">Catalogue (${products.length})</h3>
+                        <button onclick="openAddProductModal()" class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-bold">
+                            + Add Product
+                        </button>
+                    </div>
+                    ${products.length === 0 ? `
+                        <div class="bg-[#131929] border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">
+                            ഉൽപ്പന്നങ്ങൾ ഒന്നും ചേർത്തിട്ടില്ല. മുകളിലുള്ള "+ Add Product" അമർത്തി ചേർക്കുക.
+                        </div>
+                    ` : `
+                        <div class="space-y-3">
+                            ${products.map(p => `
+                                <div class="bg-[#131929] border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3">
+                                        <img src="${p.image || 'https://cdn-icons-png.flaticon.com/512/679/679821.png'}" class="w-14 h-14 rounded-xl object-cover bg-slate-800">
+                                        <div>
+                                            <h4 class="text-sm font-bold text-white">${p.name}</h4>
+                                            <p class="text-xs font-extrabold text-emerald-400">₹${p.price} ${p.mrp > p.price ? `<span class="text-slate-500 line-through font-normal">₹${p.mrp}</span>` : ''}</p>
+                                            <div class="flex gap-1.5 mt-1">
+                                                <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Stock: ${p.stock || 0}</span>
+                                                <span class="text-[10px] px-2 py-0.5 rounded ${p.online ? 'bg-emerald-950 text-emerald-400' : 'bg-red-950 text-red-400'}">${p.online ? 'Online' : 'Hidden'}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button onclick="deleteProduct('${p.id}')" class="p-2 text-red-400 bg-red-500/10 rounded-xl text-xs">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `}
+                `;
+            } else if (session.adminTab === 'invoice') {
+                contentHtml = `
+                    <h3 class="text-base font-extrabold text-white">Invoices & Warranty Cards</h3>
+                    ${orders.length === 0 ? `
+                        <div class="bg-[#131929] border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">
+                            ഇൻവോയ്‌സുകൾ ഒന്നും ലഭ്യമല്ല.
+                        </div>
+                    ` : `
+                        <div class="space-y-3">
+                            ${orders.map((o, i) => `
+                                <div class="bg-[#131929] border border-slate-800 rounded-2xl p-4 flex justify-between items-center">
+                                    <div>
+                                        <p class="text-xs font-extrabold text-indigo-400">INV-00${orders.length - i}</p>
+                                        <p class="text-sm font-bold text-white mt-0.5">${o.customerName}</p>
+                                        <p class="text-xs text-slate-400">₹${o.total} • ${o.date}</p>
+                                    </div>
+                                    <button onclick='showInvoiceModal(${JSON.stringify(o)})' class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold border border-slate-700">
+                                        <i class="fas fa-print mr-1"></i> Print
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `}
+                `;
+            } else if (session.adminTab === 'menu') {
+                contentHtml = `
+                    <div class="bg-[#131929] border border-slate-800 rounded-2xl p-4 flex items-center gap-3">
+                        <img src="${st.logoUrl || 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png'}" class="w-12 h-12 rounded-xl bg-white p-1 object-contain">
+                        <div>
+                            <h3 class="text-sm font-extrabold text-white">${st.storeName}</h3>
+                            <p class="text-xs text-indigo-400 break-all">${getCleanStoreUrl(st.id)}</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#131929] border border-slate-800 rounded-2xl p-4 space-y-3">
+                        <p class="text-xs font-extrabold text-slate-400 uppercase">Mobile Apps (Android & iOS Builder)</p>
+                        
+                        <div class="bg-[#0b0f19] p-3.5 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="fab fa-android text-2xl text-emerald-400"></i>
+                                <div>
+                                    <p class="text-xs font-extrabold text-white">Android App (APK / WebApp)</p>
+                                    <p class="text-[11px] text-emerald-400">Free Plan • Ready to Install</p>
+                                </div>
+                            </div>
+                            <button onclick="alert('Android ആപ്പ് ആക്ടീവ് ആണ്! Chrome മെനുവിൽ Install App നൽകിയാൽ ഫോണിൽ ഇൻസ്റ്റാൾ ആകും.')" class="bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+                                Active
+                            </button>
+                        </div>
+
+                        <div class="bg-[#0b0f19] p-3.5 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="fab fa-apple text-2xl text-white"></i>
+                                <div>
+                                    <p class="text-xs font-extrabold text-white">iOS App (iPhone & iPad)</p>
+                                    <p class="text-[11px] text-amber-400">₹1,200 / മാസം (മറ്റുള്ളിടത്ത് ₹8,000+)</p>
+                                </div>
+                            </div>
+                            <button onclick="openIosActivateModal()" class="bg-indigo-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+                                ${st.iosPaid ? 'Active ✓' : 'Activate ₹1,200'}
+                            </button>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-800 space-y-2 text-xs">
+                            <p class="font-bold text-slate-300">App Setup Checklist (7/7 Ready):</p>
+                            <div class="grid grid-cols-2 gap-1.5 text-[11px] text-emerald-400">
+                                <span><i class="fas fa-check-circle mr-1"></i> App Icon</span>
+                                <span><i class="fas fa-check-circle mr-1"></i> Splash Screen</span>
+                                <span><i class="fas fa-check-circle mr-1"></i> Store Pages</span>
+                                <span><i class="fas fa-check-circle mr-1"></i> Bottom Bar</span>
+                                <span><i class="fas fa-check-circle mr-1"></i> Push Alerts</span>
+                                <span><i class="fas fa-check-circle mr-1"></i> Payment QR</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#131929] border border-slate-800 rounded-2xl divide-y divide-slate-800 text-xs font-bold">
+                        <button onclick="openClientRechargeModal()" class="w-full p-4 flex justify-between items-center text-left">
+                            <span><i class="fas fa-gem text-amber-400 mr-2.5"></i> Billing & Plan Renewal (Ends in ${daysLeft} days)</span>
+                            <i class="fas fa-chevron-right text-slate-500"></i>
+                        </button>
+                        <a href="https://wa.me/91${AGENCY.primarySupportPhone}" target="_blank" class="w-full p-4 flex justify-between items-center">
+                            <span><i class="fab fa-whatsapp text-emerald-400 mr-2.5"></i> Help & Support (${AGENCY.primarySupportPhone})</span>
+                            <i class="fas fa-chevron-right text-slate-500"></i>
+                        </a>
+                        <a href="https://wa.me/91${AGENCY.secondarySupportPhone}" target="_blank" class="w-full p-4 flex justify-between items-center">
+                            <span><i class="fas fa-phone-alt text-indigo-400 mr-2.5"></i> Secondary Support (${AGENCY.secondarySupportPhone})</span>
+                            <i class="fas fa-chevron-right text-slate-500"></i>
+                        </a>
+                    </div>
+                `;
+            }
+
+            return `
+                <header class="bg-[#131929] border-b border-slate-800 sticky top-0 z-30">
+                    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <img src="${st.logoUrl || 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png'}" class="w-8 h-8 rounded-lg bg-white p-0.5 object-contain">
+                            <h1 class="font-extrabold text-sm text-white">${st.storeName}</h1>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">● Online</span>
+                            <button onclick="logoutStoreTeam()" class="text-xs bg-slate-800 px-2.5 py-1.5 rounded-lg text-slate-300">Store View</button>
+                        </div>
+                    </div>
+                </header>
+
+                <main class="max-w-3xl mx-auto w-full px-4 py-5 pb-24 flex-1 space-y-4">
+                    ${contentHtml}
+                </main>
+
+                <nav class="fixed bottom-0 inset-x-0 bg-[#131929] border-t border-slate-800 z-30">
+                    <div class="max-w-3xl mx-auto grid grid-cols-5 py-2 text-center text-[11px] font-bold">
+                        <button onclick="session.adminTab='home'; render();" class="flex flex-col items-center gap-1 ${session.adminTab==='home' ? 'text-indigo-400' : 'text-slate-400'}">
+                            <i class="fas fa-home text-base"></i><span>Home</span>
+                        </button>
+                        <button onclick="session.adminTab='orders'; render();" class="flex flex-col items-center gap-1 ${session.adminTab==='orders' ? 'text-indigo-400' : 'text-slate-400'}">
+                            <i class="fas fa-shopping-bag text-base"></i><span>Orders</span>
+                        </button>
+                        <button onclick="session.adminTab='catalogue'; render();" class="flex flex-col items-center gap-1 ${session.adminTab==='catalogue' ? 'text-indigo-400' : 'text-slate-400'}">
+                            <i class="fas fa-box text-base"></i><span>Catalogue</span>
+                        </button>
+                        <button onclick="session.adminTab='invoice'; render();" class="flex flex-col items-center gap-1 ${session.adminTab==='invoice' ? 'text-indigo-400' : 'text-slate-400'}">
+                            <i class="fas fa-file-invoice-dollar text-base"></i><span>Invoice</span>
+                        </button>
+                        <button onclick="session.adminTab='menu'; render();" class="flex flex-col items-center gap-1 ${session.adminTab==='menu' ? 'text-indigo-400' : 'text-slate-400'}">
+                            <i class="fas fa-bars text-base"></i><span>Menu</span>
+                        </button>
+                    </div>
+                </nav>
+            `;
+        }
+
+        // ==========================================
+        // PAYMENT, TEAM LOGIN, CART & INVOICE HELPERS
+        // ==========================================
+        function openClientRechargeModal() {
+            const st = session.currentStore;
+            const modalHtml = `
+                <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div class="bg-[#131929] border border-slate-700 text-white w-full max-w-md rounded-3xl p-6 text-center shadow-2xl">
+                        <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+                            <h3 class="text-base font-extrabold">പ്ലാൻ റീചാർജ് ചെയ്യുക (Subscription)</h3>
+                            <button onclick="closeModal()" class="text-slate-400"><i class="fas fa-times"></i></button>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-3">നിങ്ങളുടെ പ്ലാൻ: <strong class="text-indigo-400">${st.plan}</strong></p>
+                        <div class="mt-4 bg-white text-slate-900 p-4 rounded-2xl">
+                            ${db.agencySettings.qrImage ? `<img src="${db.agencySettings.qrImage}" class="w-44 h-44 object-contain mx-auto mb-2">` : `<p class="text-xs text-slate-500 py-6">QR Code Ready</p>`}
+                            <p class="text-xs font-extrabold">UPI ID: ${db.agencySettings.upiId}</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Support: ${AGENCY.primarySupportPhone} / ${AGENCY.secondarySupportPhone}</p>
+                        </div>
+                        <a href="https://wa.me/91${AGENCY.primarySupportPhone}?text=${encodeURIComponent('നമസ്കാരം, എന്റെ ' + st.storeName + ' (' + st.plan + ') റീചാർജ് പേയ്‌മെന്റ് ചെയ്തിട്ടുണ്ട്.')}" 
+                           target="_blank" class="mt-4 w-full inline-flex items-center justify-center bg-emerald-600 text-white font-bold py-3 rounded-xl text-xs">
+                            <i class="fab fa-whatsapp mr-2 text-base"></i> പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് അയക്കുക
+                        </a>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-root').innerHTML = modalHtml;
+        }
+
+        function openIosActivateModal() {
+            const st = session.currentStore;
+            const modalHtml = `
+                <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div class="bg-[#131929] border border-slate-700 text-white w-full max-w-md rounded-3xl p-6 text-center shadow-2xl">
+                        <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+                            <h3 class="text-base font-extrabold"><i class="fab fa-apple mr-1"></i> iOS App Activation</h3>
+                            <button onclick="closeModal()" class="text-slate-400"><i class="fas fa-times"></i></button>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-3">മറ്റുള്ള പ്ലാറ്റ്‌ഫോമുകളിൽ ₹8,000+ വരുന്ന iOS ആപ്പ് നിങ്ങൾക്ക് വെറും <strong class="text-amber-400">₹1,200 / മാസം</strong> നിരക്കിൽ ആക്ടീവ് ആക്കാം.</p>
+                        <div class="mt-4 bg-white text-slate-900 p-4 rounded-2xl">
+                            ${db.agencySettings.qrImage ? `<img src="${db.agencySettings.qrImage}" class="w-44 h-44 object-contain mx-auto mb-2">` : ''}
+                            <p class="text-xs font-extrabold">Amount: ₹1,200</p>
+                            <p class="text-xs font-bold text-indigo-700 mt-0.5">UPI: ${db.agencySettings.upiId}</p>
+                        </div>
+                        <a href="https://wa.me/91${AGENCY.primarySupportPhone}?text=${encodeURIComponent('നമസ്കാരം, എന്റെ ' + st.storeName + ' iOS ആപ്പ് ആക്ടീവ് ആക്കാൻ ₹1,200 അടച്ചിട്ടുണ്ട്.')}" 
+                           target="_blank" class="mt-4 w-full inline-flex items-center justify-center bg-indigo-600 text-white font-bold py-3 rounded-xl text-xs">
+                            <i class="fab fa-whatsapp mr-2 text-base"></i> iOS ആപ്പ് ആക്ടീവ് ആക്കാൻ അയക്കുക
+                        </a>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-root').innerHTML = modalHtml;
+        }
+
+        function openTeamLoginModal() {
+            const modalHtml = `
+                <div class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+                    <div class="bg-[#131929] border border-slate-700 text-white w-full max-w-sm rounded-3xl p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-base font-extrabold">Store Admin / Staff Login</h3>
+                            <button onclick="closeModal()" class="text-slate-400"><i class="fas fa-times"></i></button>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4">Owner, Staff, അല്ലെങ്കിൽ Delivery Boy ഫോൺ നമ്പർ നൽകുക.</p>
+                        <input type="tel" id="team-phone" placeholder="ഫോൺ നമ്പർ" class="w-full px-4 py-3 rounded-xl bg-[#0b0f19] border border-slate-700 text-sm font-bold text-white mb-4">
+                        <button onclick="verifyTeam()" class="w-full bg-indigo-600 text-white font-bold py-3 rounded-xl text-xs">ലോഗിൻ ചെയ്യുക</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-root').innerHTML = modalHtml;
+        }
+
+        function verifyTeam() {
+            const ph = document.getElementById('team-phone').value.trim();
+            const st = session.currentStore;
+            if (ph === st.ownerPhone || AGENCY.exemptPhones.includes(ph)) session.storeRole = 'owner';
+            else if (st.staffPhone && ph === st.staffPhone) session.storeRole = 'staff';
+            else if (st.deliveryPhone && ph === st.deliveryPhone) session.storeRole = 'delivery';
+            else { alert("രജിസ്റ്റർ ചെയ്ത നമ്പർ അല്ല!"); return; }
+            closeModal();
+            render();
+        }
+
+        function logoutStoreTeam() { session.storeRole = 'customer'; render(); }
+        function exitToAgency() { window.history.replaceState({}, document.title, window.location.pathname); session.mode = 'agency_dashboard'; render(); }
+
+        function restockProduct(id) {
+            const p = db.products.find(x => x.id === id);
+            if (p) { p.stock = (p.stock || 0) + 5; saveDB(); render(); }
+        }
+
+        function deleteProduct(id) {
+            if (confirm("ഡിലീറ്റ് ചെയ്യണോ?")) { db.products = db.products.filter(p => p.id !== id); saveDB(); render(); }
+        }
+
+        function updateOrderStatus(id, status) {
+            const o = db.orders.find(x => x.id === id);
+            if (o) { o.status = status; saveDB(); render(); }
+        }
+
+        function addToCart(id) {
+            const p = db.products.find(x => x.id === id);
+            if (p) { session.cart.push(p); render(); alert("കാർട്ടിലേക്ക് ചേർത്തു!"); }
+        }
+
+        function openCartModal() {
+            const st = session.currentStore;
+            const total = session.cart.reduce((s, i) => s + i.price, 0);
+            const modalHtml = `
+                <div class="fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4">
+                    <div class="bg-white text-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 max-h-[90vh] overflow-y-auto">
+                        <div class="flex justify-between items-center pb-3 border-b">
+                            <h3 class="font-extrabold text-base">നിങ്ങളുടെ കാർട്ട് (${session.cart.length})</h3>
+                            <button onclick="closeModal()" class="text-slate-400"><i class="fas fa-times"></i></button>
+                        </div>
+                        ${session.cart.length === 0 ? `<p class="text-center text-xs text-slate-500 py-8">കാർട്ട് ശൂന്യമാണ്.</p>` : `
+                            <div class="my-3 space-y-2">
+                                ${session.cart.map((item, idx) => `
+                                    <div class="flex justify-between items-center bg-slate-50 p-2.5 rounded-xl text-xs">
+                                        <span class="font-bold">${item.name}</span>
+                                        <div><span class="font-extrabold mr-2">₹${item.price}</span><button onclick="session.cart.splice(${idx},1); openCartModal(); render();" class="text-red-500"><i class="fas fa-trash"></i></button></div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="py-2 border-t border-b font-extrabold text-sm flex justify-between"><span>ആകെ തുക:</span><span>₹${total}</span></div>
+                            <form onsubmit="submitOrder(event, ${total})" class="mt-3 space-y-2.5">
+                                <input type="text" id="c-name" required placeholder="നിങ്ങളുടെ പേര് *" class="w-full px-3 py-2.5 rounded-xl border text-xs">
+                                <input type="tel" id="c-phone" required placeholder="ഫോൺ നമ്പർ *" class="w-full px-3 py-2.5 rounded-xl border text-xs">
+                                <textarea id="c-addr" required rows="2" placeholder="വിലാസം *" class="w-full px-3 py-2.5 rounded-xl border text-xs"></textarea>
+                                ${st.clientQr || st.upiId ? `
+                                    <div class="bg-slate-50 p-3 rounded-xl border text-center">
+                                        <p class="text-[11px] font-bold text-slate-700 mb-1">പണമടയ്ക്കാൻ സ്കാൻ ചെയ്യുക (Pay to ${st.storeName})</p>
+                                        ${st.clientQr ? `<img src="${st.clientQr}" class="w-32 h-32 object-contain mx-auto mb-1">` : ''}
+                                        ${st.upiId ? `<p class="text-xs font-extrabold text-indigo-700">UPI: ${st.upiId}</p>` : ''}
+                                    </div>
+                                ` : ''}
+                                <button type="submit" style="background-color: ${st.themeColor};" class="w-full text-white font-extrabold py-3 rounded-xl text-xs">ഓർഡർ ഉറപ്പിക്കുക</button>
+                            </form>
+                        `}
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-root').innerHTML = modalHtml;
+        }
+
+        function submitOrder(e, total) {
+            e.preventDefault();
+            const st = session.currentStore;
+            session.cart.forEach(item => {
+                const p = db.products.find(x => x.id === item.id);
+                if (p && p.stock > 0) p.stock -= 1;
+            });
+            const order = {
+                id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+                storeId: st.id,
+                customerName: document.getElementById('c-name').value.trim(),
+                customerPhone: document.getElementById('c-phone').value.trim(),
+                customerAddress: document.getElementById('c-addr').value.trim(),
+                items: [...session.cart],
+                total: total,
+                date: new Date().toLocaleDateString('en-IN'),
+                status: 'New'
+            };
+            db.orders.unshift(order);
+            saveDB();
+            session.cart = [];
+            render();
+            showInvoiceModal(order);
+        }
+
+        function showInvoiceModal(order) {
+            const st = session.currentStore;
+            const alertMsg = encodeURIComponent(`🔔 *പുതിയ ഓർഡർ (${order.id}) - ${st.storeName}*\nകസ്റ്റമർ: ${order.customerName} (${order.customerPhone})\nവിലാസം: ${order.customerAddress}\nആകെ തുക: ₹${order.total}`);
+            const modalHtml = `
+                <div class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 overflow-y-auto">
+                    <div class="bg-white text-slate-900 w-full max-w-md rounded-3xl p-6">
+                        <div id="printable-invoice" class="border rounded-2xl p-4">
+                            <div class="flex justify-between border-b pb-2">
+                                <div><h3 class="font-extrabold text-base">${st.storeName}</h3><p class="text-[11px] text-slate-500">${st.ownerPhone}</p></div>
+                                <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-1 rounded h-fit">INVOICE & WARRANTY</span>
+                            </div>
+                            <div class="my-2 text-xs">
+                                <p><strong>Order:</strong> ${order.id} (${order.date})</p>
+                                <p><strong>Customer:</strong> ${order.customerName} (${order.customerPhone})</p>
+                                <p><strong>Address:</strong> ${order.customerAddress}</p>
+                            </div>
+                            <div class="border-t border-b py-2 my-2 text-xs space-y-1">
+                                ${order.items.map(i => `<div class="flex justify-between"><span>${i.name} (${i.warranty||'Standard'})</span><strong>₹${i.price}</strong></div>`).join('')}
+                            </div>
+                            <div class="flex justify-between font-extrabold text-sm"><span>Total:</span><span>₹${order.total}</span></div>
+                        </div>
+
+                        <div class="mt-3 grid grid-cols-2 gap-2 text-xs font-bold">
+                            <a href="https://wa.me/91${st.ownerPhone.replace(/\D/g,'')}?text=${alertMsg}" target="_blank" class="bg-emerald-600 text-white py-2.5 rounded-xl text-center">Owner Alert</a>
+                            ${st.staffPhone ? `<a href="https://wa.me/91${st.staffPhone.replace(/\D/g,'')}?text=${alertMsg}" target="_blank" class="bg-blue-600 text-white py-2.5 rounded-xl text-center">Staff Alert</a>` : ''}
+                            ${st.deliveryPhone ? `<a href="https://wa.me/91${st.deliveryPhone.replace(/\D/g,'')}?text=${alertMsg}" target="_blank" class="bg-purple-600 text-white py-2.5 rounded-xl text-center">Delivery Alert</a>` : ''}
+                            <button onclick="window.print()" class="bg-slate-900 text-white py-2.5 rounded-xl">Print Bill</button>
+                        </div>
+                        <button onclick="closeModal()" class="mt-3 w-full py-2 bg-slate-100 rounded-xl text-xs font-bold">Close</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-root').innerHTML = modalHtml;
+        }
+
+        function closeModal() { document.getElementById('modal-root').innerHTML = ''; }
+        initApp();
+    </script>
+</body>
+</html>
